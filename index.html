@@ -8,7 +8,7 @@
          bóveda (la bóveda nunca guarda el index). La meta no
          sustituye una cabecera HTTP real: la confirmación de
          qué versión corre el teléfono es el indicador visible
-         v124 en la carga, la descarga y el panel PRUEBA. -->
+         v127 en la carga, la descarga y el panel PRUEBA. -->
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
@@ -28,7 +28,7 @@
       //  · UNA sola fuente de versión: NB_EMBEDDED de aquí; el
       //    juego deriva GAME_VERSION y el indicador visible de
       //    esta constante. Al subir versión: esta constante,
-      //    data:application/json;base64,eyJ2ZXJzaW9uIjoxMjZ9 y las etiquetas vNN del HTML.
+      //    data:application/json;base64,eyJ2ZXJzaW9uIjoxMjd9Cg== y las etiquetas vNN del HTML.
       //  · Doble chequeo en paralelo, tope 4 s: nb-version.json
       //    sin caché Y la cabecera del propio documento fresco
       //    (Range de 8 KB, sin bajar el juego entero). Manda el
@@ -46,7 +46,7 @@
       //  · En la tarjeta (blob:/data:) no se auto-navega: ahí la
       //    versión nueva la tiene que servir el visor al abrir.
       (function () {
-        var NB_EMBEDDED = 126;
+        var NB_EMBEDDED = 127;
         window.__NB_EMBEDDED = NB_EMBEDDED;
         var settled = false;
         var resolveGate;
@@ -203,11 +203,11 @@
           var opts = { cache: 'no-store',
                        signal: ctl ? ctl.signal : undefined };
           // v125: si el documento va incrustado en un solo
-          // archivo, data:application/json;base64,eyJ2ZXJzaW9uIjoxMjZ9 llega como data:
+          // archivo, data:application/json;base64,eyJ2ZXJzaW9uIjoxMjd9Cg== llega como data:
           // URI; pegarle ?ts=... corrompia el base64 y cada
           // carga tiraba ERR_INVALID_URL en consola. El
           // anti-cache solo va en rutas http(s) reales
-          var nbVerUrl = 'data:application/json;base64,eyJ2ZXJzaW9uIjoxMjZ9';
+          var nbVerUrl = 'data:application/json;base64,eyJ2ZXJzaW9uIjoxMjd9Cg==';
           if (!/^(data|blob):/.test(nbVerUrl)) {
             nbVerUrl += '?ts=' + Date.now();
           }
@@ -385,7 +385,7 @@
       }
     </style>
   <link rel="manifest" href="manifest.json" />
-</head>
+  </head>
   <body>
     <!-- Aviso de carga del arranque: visible desde el primer
          cuadro, también en el visor de la app. El script corto lo
@@ -399,18 +399,18 @@
       <div class="boot-bar" aria-hidden="true"><i></i></div>
       <p class="boot-step" id="bootStep" hidden></p>
       <button class="boot-retry" id="bootRetry" type="button" hidden>Reintentar</button>
-      <p class="nb-version" aria-hidden="true">v126</p>
+      <p class="nb-version" aria-hidden="true">v127</p>
     </div>
-    <script src="assets/v126-1.js"></script>
-<script src="assets/v126-2.js"></script>
-<script src="assets/v126-3.js"></script>
-<script src="assets/v126-4.js"></script>
-<script src="assets/v126-5.js"></script>
-<script src="assets/v126-6.js"></script>
-<script src="assets/v126-7.js"></script>
-<script src="assets/v126-8.js"></script>
-<script src="assets/v126-9.js"></script>
-<script>
+<script src="assets/v127-1.js"></script>
+<script src="assets/v127-2.js"></script>
+<script src="assets/v127-3.js"></script>
+<script src="assets/v127-4.js"></script>
+<script src="assets/v127-5.js"></script>
+<script src="assets/v127-6.js"></script>
+<script src="assets/v127-7.js"></script>
+<script src="assets/v127-8.js"></script>
+<script src="assets/v127-9.js"></script>
+    <script>
       (function () {
         // FIX: vigilante del arranque. Si el script principal truena
         // al cargar, avisa en el acto con Reintentar; si solo es
@@ -5355,7 +5355,7 @@
         <p class="download-detail" id="downloadDetail">0 de 104 recursos</p>
         <button class="download-retry" id="downloadRetry" type="button" hidden>Reintentar</button>
       </div>
-      <p class="nb-version" aria-hidden="true">v126</p>
+      <p class="nb-version" aria-hidden="true">v127</p>
     </section>
 
     <!-- Title screen: the cover video plays after the G² GAMES intro and
@@ -5373,7 +5373,7 @@
         <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 6 6"/><path d="m22 9-6 6"/></svg>
         Sonido
       </button>
-      <p class="nb-version" aria-hidden="true">v126</p>
+      <p class="nb-version" aria-hidden="true">v127</p>
     </section>
 
     <!-- Main menu: the user's artwork is the background and real buttons
@@ -6129,7 +6129,7 @@
          rápido a cada zona; los botones los crea el bloque JS
          marcado PRUEBA desde su lista de zonas -->
     <div class="test-panel" id="testPanel" aria-label="Acceso rápido de prueba a cada zona">
-      <button class="test-tag" id="testToggle" type="button" aria-expanded="false" aria-label="Abrir acceso de prueba a cada zona">PRUEBA <span class="nb-version">v126</span> &#9656;</button>
+      <button class="test-tag" id="testToggle" type="button" aria-expanded="false" aria-label="Abrir acceso de prueba a cada zona">PRUEBA <span class="nb-version">v127</span> &#9656;</button>
     </div>
 
     <script>
@@ -6434,7 +6434,7 @@
         // v84: la versión vive en UN solo lugar, NB_EMBEDDED del
         // head (de ahí sale GAME_VERSION y el indicador visible;
         // antes quedó desfasada: 82 en el documento v83). Al subir
-        // versión: NB_EMBEDDED, data:application/json;base64,eyJ2ZXJzaW9uIjoxMjZ9 y las
+        // versión: NB_EMBEDDED, data:application/json;base64,eyJ2ZXJzaW9uIjoxMjd9Cg== y las
         // etiquetas vNN del HTML, a la misma versión.
         var GAME_VERSION = 'offline-' +
           (window.__NB_EMBEDDED || 84);
@@ -6860,6 +6860,25 @@
                         P('portada.mp4'));
           }
         })();
+
+        // v127 OFFLINE TOTAL (Mauri: sin internet, cambiar de
+        // escenario decia reintentar): la compuerta inicial y la
+        // boveda guardan TODAS las zonas desde la primera carga
+        // (laboratorio, pasillo, chatarra, caldera y panal), no
+        // solo el laboratorio. Las listas diferidas se quedan
+        // como estan para lo que si debe seguir perezoso: la
+        // DECODIFICACION del arte y las texturas de cada zona
+        // (applyVault/ensure*Art solo pintan la zona visible).
+        // Descargado y guardado no es decodificado: ningun
+        // cambio de escenario pide red ya en partida.
+        if (NB_LEVELS_ONLY) {
+          var nbSeen = {};
+          ASSETS.forEach(function (p) { nbSeen[p] = true; });
+          DEFERRED_ASSETS.concat(SCRAP_ASSETS, HIVE_ASSETS)
+            .forEach(function (p) {
+              if (!nbSeen[p]) { nbSeen[p] = true; ASSETS.push(p); }
+            });
+        }
 
         // URL a usar para un recurso: el blob de la bóveda si ya está
         // guardado en el teléfono; si no, su ruta normal de red.
@@ -7543,9 +7562,8 @@
               vaultStoreFailed) return;
           // v36: por etapas no se promete juego completo sin
           // internet hasta que el pasillo también esté guardado
-          savedPill.textContent = NB_LEVELS_ONLY
-            ? 'Laboratorio guardado en el teléfono ✓'
-            : 'Guardado en el teléfono ✓ · juega sin internet';
+          savedPill.textContent =
+            'Guardado en el teléfono ✓ · juega sin internet';
           savedPill.hidden = false;
           if (savedPillTimer) clearTimeout(savedPillTimer);
           savedPillTimer = setTimeout(function () {
@@ -7960,7 +7978,23 @@
         }
         function gateVerify(path, blob) {
           var type = gateType(path);
-          if (type === 'image/webp') return gateVerifyImage(blob);
+          if (type === 'image/webp') {
+            // v127: con todas las zonas en la compuerta son
+            // 200+ imagenes; decodificarlas todas en cada
+            // apertura frenaba el arranque (tambien offline).
+            // El tamano exacto ya se verifico; aqui solo se
+            // decodifica el arte critico que pinta fondos/HUD.
+            // Los sprites se decodifican al entrar a su zona
+            // (texturas perezosas), como siempre. En la tarjeta
+            // el recurso viene incrustado en el documento y su
+            // tamano exacto basta, igual que en lo diferido v91.
+            var nm = NB_NAMES[path] || path;
+            var critical = /^(nivel1-|hud-|plataforma-movil|caldera-)/.test(nm);
+            if (NB_EMBEDDED_DOC || !critical) {
+              return Promise.resolve(true);
+            }
+            return gateVerifyImage(blob);
+          }
           if (type === 'video/mp4') return gateVerifyVideo(blob);
           if (type === 'font/woff2') {
             return gateTimeout(blob.arrayBuffer().then(function (buf) {
@@ -8125,9 +8159,7 @@
             return hadBad ? gateInvalidate(path).then(go) : go();
           });
           function gateDownload(p, g, freshFirst) {
-            gateSetPhase(NB_LEVELS_ONLY
-              ? 'Descargando el laboratorio…'
-              : 'Descargando el juego completo…');
+            gateSetPhase('Descargando el juego completo…');
             var attempt = function (n) {
               return gateFetch(p, g, freshFirst || n > 0)
                 .then(function (blob) {
@@ -8254,14 +8286,12 @@
           // v36: texto honesto por etapas: esto verificó el
           // laboratorio; el pasillo se descarga la primera vez
           // que se necesita (en la tarjeta ya viene incrustado)
-          gateSetPhase(NB_LEVELS_ONLY
-            ? (/^(data|blob):/.test(ASSETS[0])
-              ? 'Laboratorio listo para jugar.'
-              : 'Laboratorio guardado en el teléfono. El pasillo ' +
-                'se descarga la primera vez que se necesita.')
-            : (vaultCache && !/^(data|blob):/.test(ASSETS[0])
-              ? 'Juego completo y guardado en el teléfono.'
-              : 'Juego completo. Listo para jugar.'));
+          // v127: la compuerta verifico TODAS las zonas; con el
+          // 100% el juego entero juega sin internet
+          gateSetPhase(vaultCache && !/^(data|blob):/.test(ASSETS[0])
+            ? 'Juego completo y guardado en el teléfono. ' +
+              'Juega sin internet.'
+            : 'Juego completo. Listo para jugar sin internet.');
           downloadRetry.hidden = true;
           setTimeout(function () {
             if (gen !== gateGen) return;
@@ -9057,11 +9087,19 @@
             // descarga diferida); antes el vigilante veia el
             // pasillo pintado, escondia el aviso y el fondo
             // oscuro quedaba mudo para siempre
+            // v127 RAIZ fondo negro del ascenso: en el panal
+            // esto comprobaba el arte del PASILLO (ya soltado,
+            // contaba el HUD) y nunca veia que el fondo rojo
+            // no habia pintado. Cada zona comprueba SU arte.
+            var hallZoneNow = typeof wolfScene !== 'undefined' &&
+              wolfScene
+              ? (wolfScene.hive ? 'hive' :
+                 wolfScene.incinerator ? 'incinerator' :
+                 wolfScene.scrap ? 'scrap' : 'hall')
+              : 'hall';
             var hallArtMissing = typeof wolfScene !== 'undefined' &&
               wolfScene && wolfScene.area === 'hall' &&
-              (!sceneArtPainted(wolfScene.incinerator ?
-                  'incinerator' : wolfScene.scrap ? 'scrap' :
-                  'hall') ||
+              (!sceneArtPainted(hallZoneNow) ||
                (wolfScene.scrap && !wolfScene.incinerator &&
                 NB_LEVELS_ONLY &&
                 !(wolfScene.enemyKindReady &&
@@ -9108,38 +9146,31 @@
             if (labArtMissing) {
               tryDecodeSceneArt('lab');
               ensureLabArt();
+              // v127: sin aviso de carga en la entrada normal
+              // (el arte ya vive en el telefono y solo
+              // decodifica); Reintentar solo si de verdad no
+              // pinto en 12 s, como salida de una falla real
               if (levelWatchVisibleMs >= 12000) {
-                showLoadRetry('Cargando laboratorio…');
+                showLoadRetry('Está tardando…');
               } else {
-                loadPillText.textContent =
-                  'Cargando laboratorio… v' +
-                  GAME_VERSION.replace('offline-', '');
-                loadRetry.hidden = true;
-                if (loadCancel) loadCancel.hidden = true;
-                loadPill.hidden = false;
+                hideLoadPill();
               }
               levelWatchTimer = setTimeout(tick, 1000);
               return;
             }
             if (hallArtMissing) {
+              // v127 (Mauri): cambiar de escenario es caminar de
+              // tramo a tramo, sin texto de carga ni Reintentar
+              // a mitad de partida. Todo el arte ya vive en el
+              // telefono (compuerta offline total); si un fondo
+              // aun decodifica, se sigue pidiendo en silencio
+              // cada segundo hasta que pinte, sin aviso demo.
               if (wolfScene.hive) ensureHiveArt();
               else if (wolfScene.incinerator) ensureIncineratorArt();
               else if (wolfScene.scrap) ensureScrapArt();
               else ensureHallArt();
-              tryDecodeSceneArt(wolfScene.incinerator ?
-                'incinerator' : wolfScene.scrap ? 'scrap' : 'hall');
-              var missingLabel = wolfScene.incinerator
-                ? 'Cargando caldera…' : wolfScene.scrap
-                ? 'Cargando chatarra…' : 'Cargando pasillo…';
-              if (levelWatchVisibleMs >= 3000) {
-                showLoadRetry(missingLabel);
-              } else {
-                loadPillText.textContent = missingLabel + ' v' +
-                  GAME_VERSION.replace('offline-', '');
-                loadRetry.hidden = true;
-                if (loadCancel) loadCancel.hidden = true;
-                loadPill.hidden = false;
-              }
+              tryDecodeSceneArt(hallZoneNow);
+              hideLoadPill();
               levelWatchTimer = setTimeout(tick, 1000);
               return;
             }
@@ -9192,14 +9223,16 @@
           }
           if (onGame && typeof wolfScene !== 'undefined' &&
               wolfScene && wolfScene.area === 'hall' &&
-              !sceneArtPainted(wolfScene.incinerator ?
-                'incinerator' : wolfScene.scrap ? 'scrap' :
-                'hall')) {
-            if (wolfScene.incinerator) ensureIncineratorArt();
+              !sceneArtPainted(wolfScene.hive ? 'hive' :
+                wolfScene.incinerator ? 'incinerator' :
+                wolfScene.scrap ? 'scrap' : 'hall')) {
+            if (wolfScene.hive) ensureHiveArt();
+            else if (wolfScene.incinerator) ensureIncineratorArt();
             else if (wolfScene.scrap) ensureScrapArt();
             else ensureHallArt();
-            tryDecodeSceneArt(wolfScene.incinerator ?
-              'incinerator' : wolfScene.scrap ? 'scrap' : 'hall');
+            tryDecodeSceneArt(wolfScene.hive ? 'hive' :
+              wolfScene.incinerator ? 'incinerator' :
+              wolfScene.scrap ? 'scrap' : 'hall');
             armLevelWatchdog();
             return;
           }
@@ -9279,7 +9312,8 @@
           // de .scrap-world, sin aviso y sin reintento si esa
           // descarga tardaba o fallaba. Ahora scrap espera SU
           // arte decodificado, igual que el pasillo en v64.
-          var sel = zone === 'hive' || zone === 'reina'
+          var sel = zone === 'hive' || zone === 'reina' ||
+              zone === 'avispa'
             ? '#hiveWorldBg .hive-floor.on img[data-asset], .hud img'
             : zone === 'chimera'
             ? '#chimeraWorld img[data-asset], .hud img'
@@ -9432,6 +9466,9 @@
           loadCancel.addEventListener('click', cancelHallWait);
         }
         function whenSceneArtPainted(zone, cb, onCancel) {
+          // v127: AVISPA es el panal; sin esto caia en la espera
+          // del laboratorio y entraba sin esperar su fondo
+          if (zone === 'avispa') zone = 'hive';
           if (zone === 'hive' || zone === 'reina') ensureHiveArt();
           if (zone === 'scrap') ensureScrapArt();
           if (zone === 'incinerator' || zone === 'chimera') {
@@ -9448,11 +9485,6 @@
           if (zone === 'hall' || zone === 'scrap' ||
               zone === 'incinerator' || zone === 'chimera' ||
               zone === 'hive' || zone === 'reina') {
-            var zoneLabel = zone === 'chimera' ? 'arena' :
-              zone === 'incinerator' ? 'caldera' :
-              zone === 'scrap' ? 'chatarra' :
-              zone === 'hive' || zone === 'reina' ? 'panal' :
-              'pasillo';
             hallWait = { cb: cb, onCancel: onCancel, zone: zone };
             if (zone === 'hive' || zone === 'reina') {
               ensureHiveArt();
@@ -9494,20 +9526,13 @@
                 markZoneArtPainted(zone); cb(); return;
               }
               if (failed) {
-                // descarga fallida: aviso con salida, sin entrar
-                loadPillText.textContent =
-                  'No se pudo descargar ' +
-                  (zone === 'chimera' ? 'la arena v' :
-                    zone === 'incinerator' ? 'la caldera v' :
-                    zone === 'scrap' ? 'la chatarra v' :
-                    zone === 'hive' || zone === 'reina'
-                    ? 'el panal v' :
-                    'el pasillo v') +
-                  GAME_VERSION.replace('offline-', '');
-                loadRetry.hidden = false;
-                if (loadCancel) loadCancel.hidden = false;
-                loadPill.hidden = false;
-                return; // Reintentar/Cancelar mandan
+                // v127: sin Reintentar a mitad de partida. Con la
+                // compuerta offline total esto no debe pasar; si
+                // un arte faltara igual, se entra y el vigilante
+                // lo sigue pidiendo en silencio hasta que pinte.
+                hallWait = null;
+                hideLoadPill();
+                cb(); return;
               }
               if (downloadedAt &&
                   Date.now() - downloadedAt > 15000) {
@@ -9517,18 +9542,15 @@
                 hallWait = null;
                 cb(); return;
               }
-              loadPillText.textContent = 'Cargando ' + zoneLabel + '… ' +
-                hallDeferredPct(zone) + '% v' +
-                GAME_VERSION.replace('offline-', '');
-              loadRetry.hidden = true;
-              if (loadCancel) loadCancel.hidden = false;
-              loadPill.hidden = false;
+              // v127: espera silenciosa de decodificacion local,
+              // sin texto de carga entre escenarios
+              hideLoadPill();
               setTimeout(hallTick, 250);
             };
             hallTick();
             return;
           }
-          showLoadPill();
+          hideLoadPill();
           var deadline = Date.now() + 6000;
           var tick = function () {
             if (gen !== sceneArtWaitGen) return;
@@ -9571,13 +9593,12 @@
           // apaga solo cuando la escena se crea (ver create). Si
           // el motor ya falló, el aviso trae Reintentar. El
           // vigilante pone el límite de espera de la entrada.
-          if (wolfReady && sceneArtPainted('lab') &&
-              !(wolfScene && wolfScene.openingTexturesReady &&
-                !wolfScene.openingTexturesReady())) {
-            hideLoadPill();
-          }
-          else if (phaserState === 'failed') showLoadRetry();
-          else showLoadPill();
+          // v127: entrada normal sin aviso de carga; el
+          // laboratorio y su letrero ya estan en pantalla y el
+          // motor termina de preparar en silencio. Reintentar
+          // solo si el motor fallo de verdad.
+          if (phaserState === 'failed') showLoadRetry();
+          else hideLoadPill();
           armLevelWatchdog();
           stopCine();
           ensureLabArt();
@@ -9679,14 +9700,19 @@
             // se quedan (1,26 MB) y al volver a necesitarlos se
             // reaplican sin descargar. Así SALIR regresa también
             // al presupuesto del laboratorio.
-            if (NB_HALL_WANTED || NB_SCRAP_WANTED) {
+            if (NB_HALL_WANTED || NB_SCRAP_WANTED ||
+                NB_HIVE_WANTED) {
               NB_HALL_WANTED = false;
               NB_SCRAP_WANTED = false;
+              NB_HIVE_WANTED = false;
               nbZoneState.hallArt = 'deferred';
               document.querySelectorAll(
                 'img[data-asset="nivel1-pasillo-alto.webp"], ' +
                 'img[data-asset="nivel1-pasillo-alto-limpio.webp"], ' +
                 'img[data-asset="nivel1-chatarra-2.webp"], ' +
+                'img[data-asset="nivel1-panal-azul-v126.webp"], ' +
+                'img[data-asset="nivel1-panal-amarillo-v126.webp"], ' +
+                'img[data-asset="nivel1-panal-rojo-v126.webp"], ' +
                 'img[data-asset="plataforma-movil.webp"]'
               ).forEach(function (img) {
                 delete img.dataset.applied;
@@ -18464,6 +18490,7 @@
               s.shieldHP = SHIELD_MAX_HITS;
               s.shieldHitT = -1;
               s.energy = 1;
+              s.labCapsuleHint = false;
               s.shootSpawnPending = false;
               if (s.clearShots) s.clearShots();
               // sin velo de salida puesto al entrar: la transición
@@ -35651,25 +35678,16 @@
                   if (typeof tryDecodeSceneArt === 'function') {
                     tryDecodeSceneArt(destZone);
                   }
-                  if (!s.doorExitHoldArt) {
-                    s.doorExitHoldArt = true;
-                    if (typeof showLoadPill === 'function') {
-                      showLoadPill();
-                    }
-                    if (typeof loadPillText !== 'undefined' &&
-                        loadPillText) {
-                      loadPillText.textContent =
-                        (destZone === 'scrap'
-                          ? 'Cargando chatarra… v'
-                          : destZone === 'hive'
-                            ? 'Cargando panal… v'
-                            : 'Cargando pasillo… v') +
-                        GAME_VERSION.replace('offline-', '');
-                    }
-                  }
+                  // v127: la oscuridad de la puerta es la
+                  // transicion, sin texto de carga encima
+                  s.doorExitHoldArt = true;
                 }
+                // v127: tope corto; el arte ya vive en el
+                // telefono y solo decodifica. Si tardara mas, se
+                // emerge igual y el fondo termina de pintar en
+                // silencio (vigilante), sin quedarse en negro
                 if (t >= holdDur && (hallArtReady ||
-                    performance.now() - s.doorExitStartAt > 7000)) {
+                    performance.now() - s.doorExitStartAt > 2500)) {
                   if (s.doorExitHoldArt) {
                     s.doorExitHoldArt = false;
                     if (typeof hideLoadPill === 'function') {
@@ -36643,7 +36661,30 @@
               s.drawArcs();
               // v82: ENERGY no se regenera sola ni con B apretado.
               // Sin recoger orbes/batería queda quieta; baja con
-              // el escudo y el megabeam (ver rama de B y guardia)
+              // el escudo y el megabeam (ver rama de B y guardia).
+              // v127 excepcion del laboratorio (bug de Mauri: si
+              // el megabeam se gasta sin apuntar a la puerta, no
+              // hay enemigos que suelten recarga y Wolf-07 queda
+              // encerrado): mientras la primera puerta siga
+              // cerrada, la capsula del laboratorio (x~0.61)
+              // recarga la ENERGY al pararse junto a ella. En
+              // cuanto la puerta se rompe/abre, la capsula deja
+              // de recargar para siempre en esa partida: fuera
+              // del lab la regla no cambia, ENERGY solo de
+              // enemigos + bateria ocasional, sin regeneracion.
+              if (s.area !== 'hall' && !s.doorBroken &&
+                  (s.doorPhase || 0) < 3 && !s.seqRunning &&
+                  s.energy != null && s.energy < 1) {
+                if (!s.labCapsuleHint && s.nbBanner) {
+                  s.labCapsuleHint = true;
+                  s.nbBanner('LA CÁPSULA RECARGA TU ENERGY',
+                    'PÁRATE JUNTO A ELLA');
+                }
+                if (Math.abs((s.wolfXF || 0) - 0.61) <= 0.10) {
+                  s.energy = Math.min(1, s.energy +
+                    0.4 * Math.min(delta || 16, 50) / 1000);
+                }
+              }
               // destello: se apaga solo, cuadro a cuadro
               if (s.flash.alpha > 0) {
                 s.flash.setAlpha(Math.max(0, s.flash.alpha - delta / 520));
@@ -41137,11 +41178,11 @@
           if (signTimer) { clearTimeout(signTimer); signTimer = null; }
           startSparks();
           hudStart();
-          if (wolfReady && sceneArtPainted(zone) &&
-              !(wolfScene && wolfScene.openingTexturesReady &&
-                !wolfScene.openingTexturesReady())) {
-            hideLoadPill();
-          }
+          // v127: ya en partida, cambiar de escenario no muestra
+          // aviso de carga; el vigilante asegura el fondo en
+          // silencio. El aviso solo queda para el primer
+          // arranque del motor.
+          if (wolfReady) hideLoadPill();
           else if (phaserState === 'failed') showLoadRetry();
           else showLoadPill();
           armLevelWatchdog();
