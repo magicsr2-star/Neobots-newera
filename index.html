@@ -38644,5 +38644,17 @@
         });
       })();
     </script>
+  <script>
+      // Instalable + autoactualizable (solo en el enlace web, no en tarjeta)
+      if (/^https?:$/.test(location.protocol) && 'serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+            .then(function (reg) {
+              reg.update().catch(function () {});
+              setInterval(function () { reg.update().catch(function () {}); }, 3600000);
+            }).catch(function () {});
+        });
+      }
+    </script>
   </body>
 </html>
