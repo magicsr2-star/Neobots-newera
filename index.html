@@ -8,7 +8,7 @@
          bóveda (la bóveda nunca guarda el index). La meta no
          sustituye una cabecera HTTP real: la confirmación de
          qué versión corre el teléfono es el indicador visible
-         v130 en la carga, la descarga y el panel PRUEBA. -->
+         v131 en la carga, la descarga y el panel PRUEBA. -->
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
@@ -28,7 +28,7 @@
       //  · UNA sola fuente de versión: NB_EMBEDDED de aquí; el
       //    juego deriva GAME_VERSION y el indicador visible de
       //    esta constante. Al subir versión: esta constante,
-      //    data:application/json;base64,eyJ2ZXJzaW9uIjoxMzB9Cg== y las etiquetas vNN del HTML.
+      //    data:application/json;base64,eyJ2ZXJzaW9uIjoxMzF9Cg== y las etiquetas vNN del HTML.
       //  · Doble chequeo en paralelo, tope 4 s: nb-version.json
       //    sin caché Y la cabecera del propio documento fresco
       //    (Range de 8 KB, sin bajar el juego entero). Manda el
@@ -46,7 +46,7 @@
       //  · En la tarjeta (blob:/data:) no se auto-navega: ahí la
       //    versión nueva la tiene que servir el visor al abrir.
       (function () {
-        var NB_EMBEDDED = 130;
+        var NB_EMBEDDED = 131;
         window.__NB_EMBEDDED = NB_EMBEDDED;
         var settled = false;
         var resolveGate;
@@ -203,11 +203,11 @@
           var opts = { cache: 'no-store',
                        signal: ctl ? ctl.signal : undefined };
           // v125: si el documento va incrustado en un solo
-          // archivo, data:application/json;base64,eyJ2ZXJzaW9uIjoxMzB9Cg== llega como data:
+          // archivo, data:application/json;base64,eyJ2ZXJzaW9uIjoxMzF9Cg== llega como data:
           // URI; pegarle ?ts=... corrompia el base64 y cada
           // carga tiraba ERR_INVALID_URL en consola. El
           // anti-cache solo va en rutas http(s) reales
-          var nbVerUrl = 'data:application/json;base64,eyJ2ZXJzaW9uIjoxMzB9Cg==';
+          var nbVerUrl = 'data:application/json;base64,eyJ2ZXJzaW9uIjoxMzF9Cg==';
           if (!/^(data|blob):/.test(nbVerUrl)) {
             nbVerUrl += '?ts=' + Date.now();
           }
@@ -399,17 +399,17 @@
       <div class="boot-bar" aria-hidden="true"><i></i></div>
       <p class="boot-step" id="bootStep" hidden></p>
       <button class="boot-retry" id="bootRetry" type="button" hidden>Reintentar</button>
-      <p class="nb-version" aria-hidden="true">v130</p>
+      <p class="nb-version" aria-hidden="true">v131</p>
     </div>
-<script src="assets/v130-1.js"></script>
-<script src="assets/v130-2.js"></script>
-<script src="assets/v130-3.js"></script>
-<script src="assets/v130-4.js"></script>
-<script src="assets/v130-5.js"></script>
-<script src="assets/v130-6.js"></script>
-<script src="assets/v130-7.js"></script>
-<script src="assets/v130-8.js"></script>
-<script src="assets/v130-9.js"></script>
+<script src="assets/v131-1.js"></script>
+<script src="assets/v131-2.js"></script>
+<script src="assets/v131-3.js"></script>
+<script src="assets/v131-4.js"></script>
+<script src="assets/v131-5.js"></script>
+<script src="assets/v131-6.js"></script>
+<script src="assets/v131-7.js"></script>
+<script src="assets/v131-8.js"></script>
+<script src="assets/v131-9.js"></script>
     <script>
       (function () {
         // FIX: vigilante del arranque. Si el script principal truena
@@ -4315,41 +4315,94 @@
         filter: drop-shadow(6px 0 8px rgba(0,0,0,.45))
           drop-shadow(-6px 0 8px rgba(0,0,0,.45));
       }
+      /* v131 lampara de ascensor del panal como la de
+         chatarra/caldera: roja = no viaja (llegada de un
+         solo sentido), verde pulsante = listo para subir */
       .hive-lift-lamp {
         position: absolute; left: 50%; top: 6%; width: 9%;
         aspect-ratio: 1; transform: translateX(-50%);
-        border-radius: 50%; background: #ffb02e;
-        box-shadow: 0 0 10px rgba(255,176,46,.9);
+        border-radius: 50%;
+        background: radial-gradient(circle at 40% 35%,
+          #ffe9e4, #e0524a 45%, #5c140d 80%);
+        box-shadow: 0 0 10px 3px rgba(224,82,74,.45);
+        z-index: 2;
       }
       .hive-lift.on .hive-lift-lamp {
-        background: #57ff8a;
-        box-shadow: 0 0 14px rgba(87,255,138,.95);
+        background: radial-gradient(circle at 40% 35%,
+          #eaffea, #51e07a 45%, #0d5c28 80%);
+        box-shadow: 0 0 14px 4px rgba(81,224,122,.5);
+        animation: scrapElevLamp 1.6s ease-in-out infinite;
       }
-      .hive-exitdoor {
-        position: absolute; top: 62%; width: 5.6%; height: 28.5%;
-        border-radius: 10px 10px 0 0;
+      /* v131 PUERTA DEL PANAL (entrada piso azul y salida
+         de la arena): marco hexagonal tecnologico integrado
+         al escenario, dos hojas con celdas de panal que
+         deslizan a los lados, interior oscuro con luz de
+         zona y lampara roja/verde segun estado. La de
+         salida abre al vencer a la Reina; la de entrada
+         abre por cercania y al emerger del pasillo */
+      .hive-door {
+        position: absolute; top: 60.5%; width: 6.2%;
+        height: 30%; pointer-events: none; overflow: hidden;
+        clip-path: polygon(16% 0, 84% 0, 100% 9%,
+          100% 100%, 0 100%, 0 9%);
         background:
-          repeating-linear-gradient(180deg,
-            transparent 0 34px, rgba(8,14,20,.5) 34px 37px),
-          radial-gradient(ellipse 52% 30% at 50% 42%,
-            rgba(255,90,50,.20), transparent 70%),
-          linear-gradient(90deg, #141d26, #3a4c5e 16%,
-            #54697c 30%, #232f3a 52%, #3a4c5e 82%,
-            #10181f);
-        box-shadow: inset 0 0 0 4px rgba(8,14,20,.85),
-          inset 0 0 0 7px rgba(160,195,220,.18),
-          inset 0 0 26px rgba(0,0,0,.7),
-          0 6px 12px rgba(0,0,0,.5);
+          radial-gradient(ellipse 70% 55% at 50% 45%,
+            rgba(255,190,80,.16), transparent 72%),
+          linear-gradient(180deg, #06090d, #0a0f14 70%,
+            #04060a);
+        box-shadow: inset 0 0 0 4px rgba(8,14,20,.9),
+          inset 0 0 0 7px rgba(255,190,80,.28),
+          inset 0 0 30px rgba(0,0,0,.85),
+          0 6px 14px rgba(0,0,0,.55);
       }
-      .hive-exitdoor::before {
-        content: ""; position: absolute; left: 50%; top: 4%;
-        width: 12%; aspect-ratio: 1; transform: translateX(-50%);
-        border-radius: 50%; background: #ff453a;
-        box-shadow: 0 0 12px rgba(255,69,58,.9);
+      .hive-door::after {
+        content: ""; position: absolute; inset: 0;
+        box-shadow: inset 0 0 0 3px rgba(255,205,110,.35),
+          inset 0 -18px 24px rgba(0,0,0,.6);
+        pointer-events: none; z-index: 3;
       }
-      .hive-exitdoor.open::before {
-        background: #57ff8a;
-        box-shadow: 0 0 14px rgba(87,255,138,.95);
+      .hive-door-leaf {
+        position: absolute; top: 0; width: 51%; height: 100%;
+        z-index: 1;
+        background:
+          repeating-linear-gradient(60deg,
+            rgba(255,190,80,.13) 0 2px, transparent 2px 26px),
+          repeating-linear-gradient(-60deg,
+            rgba(255,190,80,.13) 0 2px, transparent 2px 26px),
+          repeating-linear-gradient(0deg,
+            rgba(255,190,80,.10) 0 2px, transparent 2px 26px),
+          linear-gradient(90deg, #10181f, #2c3d4e 55%,
+            #46586a 82%, #141e28);
+        box-shadow: inset 0 0 18px rgba(0,0,0,.65);
+        transition: transform .9s cubic-bezier(.55,.06,.25,1);
+      }
+      .hive-door-leaf.left { left: 0; }
+      .hive-door-leaf.right {
+        right: 0; transform: scaleX(-1);
+      }
+      .hive-door.open .hive-door-leaf.left {
+        transform: translateX(-94%);
+      }
+      .hive-door.open .hive-door-leaf.right {
+        transform: scaleX(-1) translateX(-94%);
+      }
+      .hive-door-lamp {
+        position: absolute; left: 50%; top: 3.5%; width: 11%;
+        aspect-ratio: 1; transform: translateX(-50%);
+        border-radius: 50%; z-index: 4;
+        background: radial-gradient(circle at 40% 35%,
+          #ffe9e4, #e0524a 45%, #5c140d 80%);
+        box-shadow: 0 0 12px 3px rgba(224,82,74,.5);
+      }
+      .hive-door.open .hive-door-lamp,
+      .hive-entrydoor .hive-door-lamp {
+        background: radial-gradient(circle at 40% 35%,
+          #eaffea, #51e07a 45%, #0d5c28 80%);
+        box-shadow: 0 0 14px 4px rgba(81,224,122,.55);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .hive-door-leaf { transition: none; }
+        .hive-lift.on .hive-lift-lamp { animation: none; }
       }
       .boss-bar.queen b {
         color: #ffc93c;
@@ -4828,6 +4881,7 @@
         position: relative;
         width: min(720px, 94vw);
         max-height: 100%;
+        overflow-y: auto;
         box-sizing: border-box;
         padding: clamp(14px, 3.2vh, 28px)
           clamp(18px, 5vw, 52px)
@@ -4945,6 +4999,49 @@
         text-shadow: 0 2px 0 #8a2b08,
           0 0 18px rgba(255,170,44,.82);
       }
+      /* v131 logros reales de la partida (jefe, objeto,
+         mochila, secreto): solo entra lo ya registrado */
+      .level-complete-achievements {
+        margin: clamp(8px, 2vh, 16px) auto 0;
+        width: min(560px, 100%);
+        opacity: .28;
+        transform: translateX(-8px);
+        transition: opacity .22s ease, transform .22s ease;
+      }
+      .level-complete-achievements.on {
+        opacity: 1;
+        transform: none;
+      }
+      .level-complete-achievements-title {
+        color: #ffd76a;
+        font-family: "Rajdhani", sans-serif;
+        font-size: clamp(12px, 2.2vh, 16px);
+        font-weight: 700;
+        letter-spacing: .34em;
+        text-indent: .34em;
+        text-transform: uppercase;
+      }
+      .level-complete-achievements ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        margin: 7px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .level-complete-achievements li {
+        padding: 4px 12px;
+        border: 1px solid rgba(255,215,106,.55);
+        border-radius: 999px;
+        background: rgba(255,170,44,.10);
+        color: #ffe9a8;
+        font-family: "Rajdhani", sans-serif;
+        font-size: clamp(13px, 2.4vh, 17px);
+        font-weight: 700;
+        letter-spacing: .06em;
+        line-height: 1.25;
+      }
       .level-complete-actions {
         display: flex;
         flex-wrap: wrap;
@@ -5020,7 +5117,8 @@
       }
       @media (prefers-reduced-motion: reduce) {
         .level-complete, .level-complete-plate,
-        .level-complete-row, .level-complete-actions {
+        .level-complete-row, .level-complete-actions,
+        .level-complete-achievements {
           transition: none;
         }
       }
@@ -5388,7 +5486,7 @@
         <p class="download-detail" id="downloadDetail">0 de 104 recursos</p>
         <button class="download-retry" id="downloadRetry" type="button" hidden>Reintentar</button>
       </div>
-      <p class="nb-version" aria-hidden="true">v130</p>
+      <p class="nb-version" aria-hidden="true">v131</p>
     </section>
 
     <!-- Title screen: the cover video plays after the G² GAMES intro and
@@ -5406,7 +5504,7 @@
         <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 6 6"/><path d="m22 9-6 6"/></svg>
         Sonido
       </button>
-      <p class="nb-version" aria-hidden="true">v130</p>
+      <p class="nb-version" aria-hidden="true">v131</p>
     </section>
 
     <!-- Main menu: the user's artwork is the background and real buttons
@@ -5874,9 +5972,10 @@
                    sentido donde Wolf-07 aterriza y se para;
                    las del panal son solo las hall-plat de
                    HIVE_PLATFORMS, pintadas en su x/y exacta -->
+              <div class="hive-door hive-entrydoor" id="hiveEntryDoor" style="left:0.1%"><span class="hive-door-leaf left"></span><span class="hive-door-leaf right"></span><span class="hive-door-lamp"></span></div>
               <div class="hive-rail" style="left:49%;width:23%"></div>
               <div class="hall-plat" style="left:26.74%;top:70.00%;width:7.44%"><svg class="hall-chains" style="top:calc(-27.95% * 3.45);height:calc(27.95% * 3.45)" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="hcH1.15" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M6 0 V8" stroke="#5d7183" stroke-width="2.4" stroke-dasharray="3.4 2.6"/><path d="M3.6 2 H8.4 M3.6 6 H8.4" stroke="#33424f" stroke-width="1.6"/></pattern></defs><rect x="2" y="0" width="10" height="100" fill="url(#hcH1.15)"/><rect x="88" y="0" width="10" height="100" fill="url(#hcH1.15)"/></svg><div class="prop prop-platform"><img data-asset="caldera-props-v101.webp" alt=""></div></div><div class="hall-plat" style="left:54.65%;top:67.95%;width:7.44%"><svg class="hall-chains" style="top:calc(-25.90% * 3.45);height:calc(25.90% * 3.45)" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="hcH2.35" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M6 0 V8" stroke="#5d7183" stroke-width="2.4" stroke-dasharray="3.4 2.6"/><path d="M3.6 2 H8.4 M3.6 6 H8.4" stroke="#33424f" stroke-width="1.6"/></pattern></defs><rect x="2" y="0" width="10" height="100" fill="url(#hcH2.35)"/><rect x="88" y="0" width="10" height="100" fill="url(#hcH2.35)"/></svg><div class="prop prop-platform"><img data-asset="caldera-props-v101.webp" alt=""></div></div>
-              <div class="hive-lift hive-lift-r" style="left:93.5%"><div class="prop prop-elev-frame"><img data-asset="caldera-props-v101.webp" alt=""></div><span class="hive-lift-lamp"></span></div>
+              <div class="hive-lift hive-lift-r on" style="left:93.5%"><div class="prop prop-elev-frame"><img data-asset="caldera-props-v101.webp" alt=""></div><div class="scrap-elevator-cables"></div><span class="scrap-elevator-car prop prop-elev-car"><img data-asset="caldera-props-v101.webp" alt=""></span><span class="hive-lift-lamp"></span></div>
             </div>
             <div class="hive-floor hive-floor-1">
               <img class="open-img hive-img" data-asset="nivel1-panal-amarillo-v126.webp" alt="">
@@ -5884,16 +5983,16 @@
               <div class="hive-oil" id="hiveOil" style="left:31.4%;width:16.3%"></div>
               <div class="hive-rail" style="left:53.5%;width:24%"></div>
               <div class="hall-plat" style="left:12.79%;top:68.97%;width:7.44%"><svg class="hall-chains" style="top:calc(-26.92% * 3.45);height:calc(26.92% * 3.45)" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="hcH0.55" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M6 0 V8" stroke="#5d7183" stroke-width="2.4" stroke-dasharray="3.4 2.6"/><path d="M3.6 2 H8.4 M3.6 6 H8.4" stroke="#33424f" stroke-width="1.6"/></pattern></defs><rect x="2" y="0" width="10" height="100" fill="url(#hcH0.55)"/><rect x="88" y="0" width="10" height="100" fill="url(#hcH0.55)"/></svg><div class="prop prop-platform"><img data-asset="caldera-props-v101.webp" alt=""></div></div><div class="hall-plat" style="left:60.47%;top:66.92%;width:7.44%"><svg class="hall-chains" style="top:calc(-24.87% * 3.45);height:calc(24.87% * 3.45)" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="hcH2.6" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M6 0 V8" stroke="#5d7183" stroke-width="2.4" stroke-dasharray="3.4 2.6"/><path d="M3.6 2 H8.4 M3.6 6 H8.4" stroke="#33424f" stroke-width="1.6"/></pattern></defs><rect x="2" y="0" width="10" height="100" fill="url(#hcH2.6)"/><rect x="88" y="0" width="10" height="100" fill="url(#hcH2.6)"/></svg><div class="prop prop-platform"><img data-asset="caldera-props-v101.webp" alt=""></div></div>
-              <div class="hive-lift hive-lift-l" style="left:0.4%"><div class="prop prop-elev-frame"><img data-asset="caldera-props-v101.webp" alt=""></div><span class="hive-lift-lamp"></span></div>
-              <div class="hive-lift hive-lift-r" style="left:93.5%"><div class="prop prop-elev-frame"><img data-asset="caldera-props-v101.webp" alt=""></div><span class="hive-lift-lamp"></span></div>
+              <div class="hive-lift hive-lift-l" style="left:0.4%"><div class="prop prop-elev-frame"><img data-asset="caldera-props-v101.webp" alt=""></div><div class="scrap-elevator-cables"></div><span class="scrap-elevator-car prop prop-elev-car"><img data-asset="caldera-props-v101.webp" alt=""></span><span class="hive-lift-lamp"></span></div>
+              <div class="hive-lift hive-lift-r on" style="left:93.5%"><div class="prop prop-elev-frame"><img data-asset="caldera-props-v101.webp" alt=""></div><div class="scrap-elevator-cables"></div><span class="scrap-elevator-car prop prop-elev-car"><img data-asset="caldera-props-v101.webp" alt=""></span><span class="hive-lift-lamp"></span></div>
             </div>
             <div class="hive-floor hive-floor-2">
               <img class="open-img hive-img" data-asset="nivel1-panal-rojo-v126.webp" alt="">
               <img class="open-img hive-img hive-img-2" data-asset="nivel1-panal-rojo-v126.webp" alt="">
               <div class="hive-rail" style="left:65%;width:28%"></div>
-              <div class="hive-exitdoor" id="hiveExitDoor" style="left:93.8%"></div>
+              <div class="hive-door hive-exitdoor" id="hiveExitDoor" style="left:93.6%"><span class="hive-door-leaf left"></span><span class="hive-door-leaf right"></span><span class="hive-door-lamp"></span></div>
               <div class="hall-plat" style="left:10.47%;top:71.54%;width:7.44%"><svg class="hall-chains" style="top:calc(-29.49% * 3.45);height:calc(29.49% * 3.45)" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="hcH0.45" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M6 0 V8" stroke="#5d7183" stroke-width="2.4" stroke-dasharray="3.4 2.6"/><path d="M3.6 2 H8.4 M3.6 6 H8.4" stroke="#33424f" stroke-width="1.6"/></pattern></defs><rect x="2" y="0" width="10" height="100" fill="url(#hcH0.45)"/><rect x="88" y="0" width="10" height="100" fill="url(#hcH0.45)"/></svg><div class="prop prop-platform"><img data-asset="caldera-props-v101.webp" alt=""></div></div><div class="hall-plat" style="left:22.09%;top:58.72%;width:7.44%"><svg class="hall-chains" style="top:calc(-16.67% * 3.45);height:calc(16.67% * 3.45)" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="hcH0.95" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M6 0 V8" stroke="#5d7183" stroke-width="2.4" stroke-dasharray="3.4 2.6"/><path d="M3.6 2 H8.4 M3.6 6 H8.4" stroke="#33424f" stroke-width="1.6"/></pattern></defs><rect x="2" y="0" width="10" height="100" fill="url(#hcH0.95)"/><rect x="88" y="0" width="10" height="100" fill="url(#hcH0.95)"/></svg><div class="prop prop-platform"><img data-asset="caldera-props-v101.webp" alt=""></div></div><div class="hall-plat" style="left:33.72%;top:45.90%;width:7.44%"><svg class="hall-chains" style="top:calc(-3.85% * 3.45);height:calc(3.85% * 3.45)" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="hcH1.45" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M6 0 V8" stroke="#5d7183" stroke-width="2.4" stroke-dasharray="3.4 2.6"/><path d="M3.6 2 H8.4 M3.6 6 H8.4" stroke="#33424f" stroke-width="1.6"/></pattern></defs><rect x="2" y="0" width="10" height="100" fill="url(#hcH1.45)"/><rect x="88" y="0" width="10" height="100" fill="url(#hcH1.45)"/></svg><div class="prop prop-platform"><img data-asset="caldera-props-v101.webp" alt=""></div></div><div class="hall-plat" style="left:45.35%;top:58.72%;width:7.44%"><svg class="hall-chains" style="top:calc(-16.67% * 3.45);height:calc(16.67% * 3.45)" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="hcH1.95" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M6 0 V8" stroke="#5d7183" stroke-width="2.4" stroke-dasharray="3.4 2.6"/><path d="M3.6 2 H8.4 M3.6 6 H8.4" stroke="#33424f" stroke-width="1.6"/></pattern></defs><rect x="2" y="0" width="10" height="100" fill="url(#hcH1.95)"/><rect x="88" y="0" width="10" height="100" fill="url(#hcH1.95)"/></svg><div class="prop prop-platform"><img data-asset="caldera-props-v101.webp" alt=""></div></div><div class="hall-plat" style="left:66.28%;top:70.00%;width:7.44%"><svg class="hall-chains" style="top:calc(-27.95% * 3.45);height:calc(27.95% * 3.45)" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="hcH2.85" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M6 0 V8" stroke="#5d7183" stroke-width="2.4" stroke-dasharray="3.4 2.6"/><path d="M3.6 2 H8.4 M3.6 6 H8.4" stroke="#33424f" stroke-width="1.6"/></pattern></defs><rect x="2" y="0" width="10" height="100" fill="url(#hcH2.85)"/><rect x="88" y="0" width="10" height="100" fill="url(#hcH2.85)"/></svg><div class="prop prop-platform"><img data-asset="caldera-props-v101.webp" alt=""></div></div><div class="hall-plat" style="left:82.56%;top:70.00%;width:7.44%"><svg class="hall-chains" style="top:calc(-27.95% * 3.45);height:calc(27.95% * 3.45)" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="hcH3.55" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M6 0 V8" stroke="#5d7183" stroke-width="2.4" stroke-dasharray="3.4 2.6"/><path d="M3.6 2 H8.4 M3.6 6 H8.4" stroke="#33424f" stroke-width="1.6"/></pattern></defs><rect x="2" y="0" width="10" height="100" fill="url(#hcH3.55)"/><rect x="88" y="0" width="10" height="100" fill="url(#hcH3.55)"/></svg><div class="prop prop-platform"><img data-asset="caldera-props-v101.webp" alt=""></div></div>
-              <div class="hive-lift hive-lift-l" style="left:0.4%"><div class="prop prop-elev-frame"><img data-asset="caldera-props-v101.webp" alt=""></div><span class="hive-lift-lamp"></span></div>
+              <div class="hive-lift hive-lift-l" style="left:0.4%"><div class="prop prop-elev-frame"><img data-asset="caldera-props-v101.webp" alt=""></div><div class="scrap-elevator-cables"></div><span class="scrap-elevator-car prop prop-elev-car"><img data-asset="caldera-props-v101.webp" alt=""></span><span class="hive-lift-lamp"></span></div>
             </div>
           </div>
         <div class="wolf-stage" id="wolfStage" aria-hidden="true"></div>
@@ -6140,9 +6239,10 @@
         <button class="continue-start" id="continueStart" type="button">START</button>
         <div class="continue-credit" id="continueCredit">CREDIT 01</div>
       </div>
-      <!-- v108 cierre del Nivel 1: al subir por la salida
-           verde de la arena, negro y conteo arcade con
-           enemigos eliminados, puntos y tiempo reales -->
+      <!-- v108 cierre del Nivel 1; v131 (Mauri): NIVEL
+           SUPERADO completo al vencer al PRIMER jefe, sea
+           el Rey o la Reina, con enemigos, puntos, tiempo
+           y logros reales de la partida -->
       <div class="level-complete" id="levelComplete" role="dialog" aria-modal="true" aria-labelledby="levelCompleteTitle" aria-hidden="true">
         <div class="level-complete-plate">
           <div class="level-complete-kicker">SECTOR 4 DESPEJADO</div>
@@ -6152,6 +6252,10 @@
             <div class="level-complete-row" data-final-row="kills"><span>Enemigos eliminados</span><b id="finalKills">0</b></div>
             <div class="level-complete-row gold" data-final-row="score"><span>Puntos</span><b id="finalScore">000000</b></div>
             <div class="level-complete-row" data-final-row="time"><span>Tiempo</span><b id="finalTime">00:00</b></div>
+          </div>
+          <div class="level-complete-achievements" id="finalAchievements" hidden>
+            <div class="level-complete-achievements-title">Logros</div>
+            <ul id="finalAchievementsList"></ul>
           </div>
           <div class="level-complete-actions">
             <button class="level-complete-btn" id="levelCompleteAgain" type="button">JUGAR OTRA VEZ</button>
@@ -6167,7 +6271,7 @@
          rápido a cada zona; los botones los crea el bloque JS
          marcado PRUEBA desde su lista de zonas -->
     <div class="test-panel" id="testPanel" aria-label="Acceso rápido de prueba a cada zona">
-      <button class="test-tag" id="testToggle" type="button" aria-expanded="false" aria-label="Abrir acceso de prueba a cada zona">PRUEBA <span class="nb-version">v130</span> &#9656;</button>
+      <button class="test-tag" id="testToggle" type="button" aria-expanded="false" aria-label="Abrir acceso de prueba a cada zona">PRUEBA <span class="nb-version">v131</span> &#9656;</button>
     </div>
 
     <script>
@@ -6478,7 +6582,7 @@
         // v84: la versión vive en UN solo lugar, NB_EMBEDDED del
         // head (de ahí sale GAME_VERSION y el indicador visible;
         // antes quedó desfasada: 82 en el documento v83). Al subir
-        // versión: NB_EMBEDDED, data:application/json;base64,eyJ2ZXJzaW9uIjoxMzB9Cg== y las
+        // versión: NB_EMBEDDED, data:application/json;base64,eyJ2ZXJzaW9uIjoxMzF9Cg== y las
         // etiquetas vNN del HTML, a la misma versión.
         var GAME_VERSION = 'offline-' +
           (window.__NB_EMBEDDED || 84);
@@ -10356,6 +10460,12 @@
             finalTimeEl.textContent = hudTimeText(
               finalResult.timeMs * timeK);
           }
+          var achEl = document.getElementById(
+            'finalAchievements');
+          if (achEl) {
+            achEl.classList.toggle('on',
+              finalElapsed >= 1850);
+          }
           if (!finalDone && finalElapsed >= 2250) {
             finalDone = true;
             levelCompleteEl.classList.add('done');
@@ -10366,7 +10476,11 @@
                 finalResult.kills +
                 ' enemigos eliminados, ' +
                 finalResult.score + ' puntos, tiempo ' +
-                hudTimeText(finalResult.timeMs));
+                hudTimeText(finalResult.timeMs) +
+                (finalResult.achievements.length
+                  ? '. Logros: ' +
+                    finalResult.achievements.join(', ')
+                  : ''));
             }
             if (levelCompleteAgainBtn) {
               try {
@@ -10408,17 +10522,71 @@
               '[data-final-row]').forEach(function (row) {
                 row.classList.remove('on');
               });
+            var achHide = document.getElementById(
+              'finalAchievements');
+            if (achHide) achHide.classList.remove('on');
           }
+        }
+        // v131 logros SOLO de lo ya registrado en la
+        // partida: jefe(s) vencido(s), objeto(s) recogido(s),
+        // mochila ganada y lata dorada si se recogio. Nada
+        // se inventa: si el objeto quedo tirado en la arena,
+        // no entra en la lista
+        function buildFinalAchievements(s) {
+          var list = [];
+          if (!s) return list;
+          if (s.chimeraBossDone) {
+            list.push('Rey de la Caldera vencido');
+          }
+          if (s.queenDone) {
+            list.push('Avispa Reina vencida');
+          }
+          if (s.nbItems && s.nbItems.magma) {
+            list.push('Núcleo de Magma obtenido');
+          }
+          if (s.nbItems && s.nbItems.taladro) {
+            list.push('Taladro Aguijón obtenido');
+          }
+          if (s.nbBackpack) {
+            list.push('Mochila ganada');
+          }
+          if (s.nbGoldenCan) {
+            list.push('Secreto: lata dorada');
+          }
+          return list;
         }
         function showLevelComplete(result) {
           if (!levelCompleteEl || !result) return;
           hudStop();
           hideContinueCountdown();
+          var achievements = Array.isArray(
+              result.achievements)
+            ? result.achievements.filter(function (a) {
+                return typeof a === 'string' && a;
+              }).slice(0, 8)
+            : buildFinalAchievements(
+                typeof wolfScene !== 'undefined'
+                  ? wolfScene : null);
           finalResult = {
             kills: Math.max(0, result.kills || 0),
             score: Math.max(0, result.score || 0),
-            timeMs: Math.max(0, result.timeMs || 0)
+            timeMs: Math.max(0, result.timeMs || 0),
+            achievements: achievements
           };
+          var achBox = document.getElementById(
+            'finalAchievements');
+          var achList = document.getElementById(
+            'finalAchievementsList');
+          if (achBox && achList) {
+            achList.innerHTML = '';
+            achievements.forEach(function (a) {
+              var li = document.createElement('li');
+              li.textContent = a;
+              achList.appendChild(li);
+            });
+            achBox.hidden = !achievements.length;
+            achBox.classList.remove('on');
+          }
           finalElapsed = reduceMotion ? 9999 : 0;
           finalDone = false;
           finalActionDone = false;
@@ -10918,6 +11086,8 @@
               s.elevatorPhase = 0;
               s.levelExitPhase = 0;
               s.hiveLiftBusy = false;
+              s.hiveRide = null;
+              s.hiveExitPhase = 0;
               if (s.resetDoorExit) {
                 try { s.resetDoorExit(); }
                 catch (e) { nbWarn(e); }
@@ -15363,6 +15533,7 @@
               this.chimeraGuardT = 0;
               this.chimeraGuardDone = false;
               this.chimeraBossDone = false;
+              this.nbGoldenCan = false; // v131 secreto lata
               this.levelExitPhase = 0; // v108 salida final
               this.levelExitT = 0;
               this.levelExitStand = 0;
@@ -21671,6 +21842,8 @@
               s.hiveLiftStand = 0;
               s.hiveLiftArmed = true;
               s.hiveLiftBusy = false;
+              s.hiveRide = null;
+              s.hiveExitPhase = 0;
               s.hiveExitStand = 0;
               s.oilBurnT = 0;
               s.oilHurtCd = 0;
@@ -21679,6 +21852,7 @@
               s.nbItems = { magma: false, taladro: false };
               s.nbEquipped = null;
               s.magma = 0;
+              s.nbGoldenCan = false; // v131
               s.nbPaused = false;
               (s.hiveProps || []).forEach(function (p) {
                 p.alive = true;
@@ -24406,15 +24580,20 @@
                       Math.max(0, carTop - 5) + '%';
                   }
                   if (gameFade) {
-                    // v114 (Mauri): oscurece en cuanto se
-                    // mueve y no se ve el personaje a
-                    // medias; el negro se levanta ya
-                    // llegando completo al otro piso
+                    // v131 (Mauri): el viaje SE VE — la
+                    // plataforma sube/baja con Wolf-07 encima
+                    // y el oscurecimiento llega a mitad de
+                    // camino, como el primer elevador acordado;
+                    // al llegar, el negro se levanta mientras
+                    // la plataforma termina de asentarse
+                    var eSs = function (k) {
+                      k = Math.max(0, Math.min(1, k));
+                      return k * k * (3 - 2 * k);
+                    };
                     var eFade = s.elevatorPhase === 1
-                      ? Math.min(1, eu / 0.22)
+                      ? eSs((eu - 0.48) / 0.42)
                       : s.elevatorPhase === 2 ? 1
-                      : Math.max(0, 1 - Math.max(0,
-                          eu - 0.45) / 0.40);
+                      : 1 - eSs((eu - 0.10) / 0.55);
                     gameFade.style.opacity =
                       String(Math.min(1, eFade));
                     gameFade.classList.toggle('on',
@@ -24479,7 +24658,9 @@
                     s.levelResult = {
                       kills: hudKills,
                       score: hudScore,
-                      timeMs: hudTimeMs
+                      timeMs: hudTimeMs,
+                      achievements:
+                        buildFinalAchievements(s)
                     };
                     s._levelExitCar = null;
                     s._levelExitCables = null;
@@ -24557,40 +24738,11 @@
                     if (s.levelExitPhase === 1) {
                       s.levelExitPhase = 2;
                       s.levelExitT = 0;
-                    } else if (!s.queenDone && s.nbItems &&
-                        s.nbItems.magma) {
-                      // v126: queda la Avispa Reina; el
-                      // ascensor devuelve al pasillo con el
-                      // Nucleo en la mochila, no cierra nivel
-                      s.levelExitPhase = 0;
-                      s.levelExitT = 0;
-                      s.levelResult = null;
-                      hudResume();
-                      s.hallGroundYF = FEET_HALL;
-                      s.hallSolesYF = FEET_HALL;
-                      if (s.setArea) {
-                        s.setArea('hall', FEET_HALL, false);
-                      }
-                      s.wolfXF = 1.79;
-                      if (s.wolf) {
-                        s.wolf.x = s.wolfXF * s.W;
-                        s.wolf.setFlipX(true);
-                        s.wolf.setAlpha(1);
-                      }
-                      applyHallCamera(s, true);
-                      if (s.nbBanner) {
-                        s.nbBanner(
-                          'QUEDA LA AVISPA REINA',
-                          'PUERTA ALTA DEL PASILLO');
-                      }
-                      if (gameFade) {
-                        gameFade.style.opacity = '0';
-                        gameFade.classList.remove('on');
-                      }
-                      joy.classList.add('show');
-                      gamePad.classList.add('show');
-                      nbUnlockControl();
                     } else {
+                      // v131 (Mauri): NIVEL SUPERADO completo
+                      // al vencer al PRIMER jefe. Ya no se
+                      // exige la Reina ni haber recogido el
+                      // Nucleo para cerrar el nivel
                       s.levelExitPhase = 3;
                       s.levelExitT = 0;
                       var kickR = document.querySelector(
@@ -25343,6 +25495,13 @@
                       e.t = 0;
                       s.queenDone = true;
                       s.queenArenaLock = false;
+                      // v131 la puerta de salida abre (hojas
+                      // + lampara verde en syncHive) con aviso
+                      nbSfx('heavy', 0.18);
+                      if (s.nbBanner) {
+                        s.nbBanner('PUERTA DE SALIDA ABIERTA',
+                          'AL FONDO DE LA ARENA');
+                      }
                       hudAddKill();
                       hudAddScore(e.cfg.score);
                       if (s.spawnEnergyOrbs) {
@@ -31639,6 +31798,9 @@
                   }
                   took = true;
                 } else if (it.kind === 'lata') {
+                  // v131 queda registrada para los logros
+                  // de la pantalla final
+                  s.nbGoldenCan = true;
                   hudAddScore(5000);
                   if (s.nbBanner) {
                     s.nbBanner('¡ACEITE DORADO!',
@@ -32135,6 +32297,15 @@
               if (door) {
                 door.classList.toggle('open', !!s.queenDone);
               }
+              // v131 puerta de entrada: abierta al emerger
+              // del pasillo o con Wolf-07 cerca de ella
+              var entryDoor = document.getElementById(
+                'hiveEntryDoor');
+              if (entryDoor) {
+                entryDoor.classList.toggle('open',
+                  f === 0 && (!!s.doorExitPhase ||
+                    (s.wolfXF || 0) < 0.62));
+              }
               var oil = document.getElementById('hiveOil');
               if (oil) {
                 oil.classList.toggle('burning',
@@ -32150,6 +32321,20 @@
             },
             setHiveFloor: function (f, x) {
               var s = this;
+              // v131 cabinas a su sitio al entrar por prueba
+              // o puerta; durante el viaje manda la animacion
+              if (!s.hiveRide && hiveWorldBg) {
+                hiveWorldBg.querySelectorAll(
+                  '.hive-lift .scrap-elevator-car')
+                  .forEach(function (car) {
+                    car.style.top = '80%';
+                  });
+                hiveWorldBg.querySelectorAll(
+                  '.hive-lift .scrap-elevator-cables')
+                  .forEach(function (cab) {
+                    cab.style.height = '75%';
+                  });
+              }
               s.hiveCamMax = 0;
               s.hiveFloor = Math.max(0, Math.min(2, f || 0));
               s.area = 'hall';
@@ -32431,19 +32616,185 @@
                 }
               }
               if (s.spawnHivePickups) s.spawnHivePickups();
+              // v131 puerta de entrada: hojas abiertas con
+              // Wolf-07 cerca (o cruzando), cerradas al alejarse
+              if (!s._hiveEntryDoor) {
+                s._hiveEntryDoor = document.getElementById(
+                  'hiveEntryDoor');
+              }
+              if (s._hiveEntryDoor) {
+                s._hiveEntryDoor.classList.toggle('open',
+                  floor === 0 && (!!s.doorExitPhase ||
+                    s.wolfXF < 0.62));
+              }
+              var nbSs = function (k) {
+                k = Math.max(0, Math.min(1, k));
+                return k * k * (3 - 2 * k);
+              };
+              // v131 VIAJE EN ASCENSOR DEL PANAL, visible:
+              // la plataforma sube con Wolf-07 encima, el
+              // oscurecimiento llega a mitad de camino, el
+              // piso cambia en el negro y la plataforma de
+              // llegada entra desde abajo asentandose mientras
+              // el negro se levanta. Nada de teletransporte
+              if (s.hiveRide) {
+                var ride = s.hiveRide;
+                ride.t += dtMs;
+                var rDur = ride.phase === 2 ? 450
+                  : reduceMotion ? 700 : 1500;
+                var ru = Math.min(1, ride.t / rDur);
+                var rEase = ru * ru * ru *
+                  (ru * (ru * 6 - 15) + 10);
+                var rOffset, rFade;
+                if (ride.phase === 1) {
+                  rOffset = -0.42 * rEase;
+                  rFade = nbSs((ru - 0.48) / 0.42);
+                } else if (ride.phase === 2) {
+                  if (!ride.switched) {
+                    ride.switched = true;
+                    if (s.setHiveFloor) {
+                      s.setHiveFloor(ride.to, 0.30);
+                    }
+                    s.wolfXF = 0.30;
+                    ride.car = null;
+                    ride.cables = null;
+                    var arrRoot = hiveWorldBg &&
+                      hiveWorldBg.querySelector(
+                        '.hive-floor-' + ride.to +
+                        ' .hive-lift-l');
+                    if (arrRoot) {
+                      ride.car = arrRoot.querySelector(
+                        '.scrap-elevator-car');
+                      ride.cables = arrRoot.querySelector(
+                        '.scrap-elevator-cables');
+                    }
+                    applyHallCamera(s, true);
+                  }
+                  rOffset = 0.42;
+                  rFade = 1;
+                } else {
+                  rOffset = 0.42 * (1 - rEase);
+                  rFade = 1 - nbSs((ru - 0.10) / 0.55);
+                }
+                s.hallGroundYF = FEET_HALL + rOffset;
+                s.hallSolesYF = s.hallGroundYF;
+                s.prevSolesYF = s.hallGroundYF;
+                s.feetY = s.hallGroundYF * s.H;
+                var rCenter = ride.phase === 1 ? 4.10 : 0.30;
+                s.wolfXF += (rCenter - s.wolfXF) *
+                  Math.min(1, dtMs / 240);
+                if (s.wolf) {
+                  s.wolf.x = s.wolfXF * s.W;
+                  s.wolf.y = s.feetY;
+                  s.wolf.setAlpha(1);
+                }
+                if (s.shadow) {
+                  s.shadow.setPosition(s.wolfXF * s.W,
+                    s.feetY + s.H * 0.012);
+                }
+                var rCarTop = 80 + rOffset / 1.05 * 100;
+                if (ride.car) {
+                  ride.car.style.top = rCarTop + '%';
+                }
+                if (ride.cables) {
+                  ride.cables.style.height =
+                    Math.max(0, rCarTop - 5) + '%';
+                }
+                if (gameFade) {
+                  gameFade.style.opacity =
+                    String(Math.min(1, rFade));
+                  gameFade.classList.toggle('on',
+                    rFade > 0.01);
+                }
+                if (ru >= 1) {
+                  if (ride.phase < 3) {
+                    ride.phase++;
+                    ride.t = 0;
+                  } else {
+                    s.hiveRide = null;
+                    s.hiveLiftBusy = false;
+                    s.hallGroundYF = FEET_HALL;
+                    s.hallSolesYF = FEET_HALL;
+                    s.prevSolesYF = FEET_HALL;
+                    s.feetY = FEET_HALL * s.H;
+                    if (gameFade) {
+                      gameFade.style.opacity = '0';
+                      gameFade.classList.remove('on');
+                    }
+                    nbSfx('heavy', 0.10);
+                    nbUnlockControl();
+                    joy.classList.add('show');
+                    gamePad.classList.add('show');
+                    // no regresa solo: hay que salir de la
+                    // plataforma y volver a pararse en ella
+                    s.hiveLiftArmed = false;
+                    if (s.layoutEnemies) s.layoutEnemies();
+                  }
+                }
+                return;
+              }
+              // v131 SALIDA POR LA PUERTA DE LA ARENA: Wolf-07
+              // camina hacia la puerta abierta, se oscurece
+              // entrando y recien en el negro sale la pantalla
+              // final. NIVEL SUPERADO completo al vencer al
+              // PRIMER jefe (Mauri): no se exige tambien al Rey
+              if (s.hiveExitPhase) {
+                s.hiveExitT = (s.hiveExitT || 0) + dtMs;
+                var xDur = reduceMotion ? 400 : 900;
+                var xu = Math.min(1, s.hiveExitT / xDur);
+                var xEase = xu * xu * (3 - 2 * xu);
+                s.wolfXF = s.hiveExitFromX +
+                  (4.14 - s.hiveExitFromX) * xEase;
+                if (s.wolf) {
+                  s.wolf.x = s.wolfXF * s.W;
+                  s.wolf.y = s.feetY;
+                  s.wolf.setFlipX(false);
+                  s.wolf.setAlpha(
+                    1 - nbSs((xu - 0.45) / 0.40));
+                }
+                if (s.shadow) {
+                  s.shadow.setPosition(s.wolfXF * s.W,
+                    s.feetY + s.H * 0.012);
+                }
+                if (gameFade) {
+                  var xFade = nbSs((xu - 0.55) / 0.45);
+                  gameFade.style.opacity = String(xFade);
+                  gameFade.classList.toggle('on',
+                    xFade > 0.01);
+                }
+                if (xu >= 1) {
+                  s.hiveExitPhase = 0;
+                  s.hiveExitT = 0;
+                  var kick = document.querySelector(
+                    '.level-complete-kicker');
+                  if (kick) {
+                    kick.textContent = 'PANAL DESPEJADO';
+                  }
+                  hudFreeze();
+                  showLevelComplete({
+                    kills: hudKills, score: hudScore,
+                    timeMs: hudTimeMs,
+                    achievements:
+                      buildFinalAchievements(s)
+                  });
+                  s.hiveLiftBusy = false;
+                }
+                return;
+              }
               if (s.hiveLiftBusy || s.doorExitPhase ||
                   s.seqRunning || s.deathT >= 0) return;
-              // ascensores entre pisos (el panal si permite
-              // volver; nada amontonado junto a ellos)
+              // ascensores entre pisos (nada amontonado junto
+              // a ellos; lampara verde = listo para subir)
               var lift = null;
               if (floor === 0 && s.wolfXF >= 4.04) {
-                lift = { to: 1, x: 0.34 };
+                lift = { to: 1 };
               } else if (floor === 1 && s.wolfXF >= 4.04) {
-                lift = { to: 2, x: 0.34 };
+                lift = { to: 2 };
               }
               // sin ascensor de bajada: en el escenario no
-              // se regresa (regla MS3); la vuelta al pasillo
-              // es tras vencer al jefe
+              // se regresa (regla MS3); la llegada queda con
+              // lampara roja y la vuelta al pasillo es por la
+              // puerta de entrada del piso azul
               if (!lift || !grounded) {
                 s.hiveLiftStand = 0;
                 if (!lift) s.hiveLiftArmed = true;
@@ -32453,91 +32804,65 @@
                   s.hiveLiftStand = 0;
                   s.hiveLiftArmed = false;
                   s.hiveLiftBusy = true;
+                  var depRoot = hiveWorldBg &&
+                    hiveWorldBg.querySelector(
+                      '.hive-floor-' + floor +
+                      ' .hive-lift-r');
+                  s.hiveRide = {
+                    phase: 1, t: 0, to: lift.to,
+                    switched: false,
+                    car: depRoot && depRoot.querySelector(
+                      '.scrap-elevator-car'),
+                    cables: depRoot &&
+                      depRoot.querySelector(
+                        '.scrap-elevator-cables')
+                  };
                   nbLockControl('transition');
-                  if (gameFade) {
-                    gameFade.style.opacity = '1';
-                    gameFade.classList.add('on');
+                  joy.classList.remove('show');
+                  gamePad.classList.remove('show');
+                  jumpQueued = false; jumpHeld = false;
+                  jumpTouch = null;
+                  resetShootInput();
+                  resetGuardInput();
+                  joyReset();
+                  if (s.clearShots) s.clearShots();
+                  if (s.clearEnemyShots) {
+                    s.clearEnemyShots();
                   }
-                  setTimeout(function () {
-                    if (s.setHiveFloor) {
-                      s.setHiveFloor(lift.to, lift.x);
-                    }
-                    s.wolfXF = lift.x;
-                    if (s.wolf) {
-                      s.wolf.x = s.wolfXF * s.W;
-                      s.wolf.setAlpha(1);
-                    }
-                    applyHallCamera(s, true);
-                    setTimeout(function () {
-                      if (gameFade) {
-                        gameFade.style.opacity = '0';
-                        gameFade.classList.remove('on');
-                      }
-                      s.hiveLiftBusy = false;
-                      nbUnlockControl();
-                    }, 320);
-                  }, 340);
+                  if (s.wolf && s.wolf.anims) {
+                    s.wolf.play('parado');
+                  }
+                  nbSfx('heavy', 0.10);
                   return;
                 }
               }
-              // salida de la arena tras vencer a la Reina
+              // salida de la arena tras vencer a la Reina:
+              // la puerta ya abrio (hojas + lampara verde);
+              // pararse frente a ella inicia la caminata
               if (floor === 2 && s.queenDone && grounded &&
                   s.wolfXF >= 4.04) {
                 s.hiveExitStand = (s.hiveExitStand || 0) + dtMs;
                 if (s.hiveExitStand >= 450) {
                   s.hiveExitStand = 0;
                   s.hiveLiftBusy = true;
+                  s.hiveExitPhase = 1;
+                  s.hiveExitT = 0;
+                  s.hiveExitFromX = s.wolfXF;
                   nbLockControl('transition');
                   joy.classList.remove('show');
                   gamePad.classList.remove('show');
-                  if (gameFade) {
-                    gameFade.style.opacity = '1';
-                    gameFade.classList.add('on');
+                  jumpQueued = false; jumpHeld = false;
+                  jumpTouch = null;
+                  resetShootInput();
+                  resetGuardInput();
+                  joyReset();
+                  if (s.clearShots) s.clearShots();
+                  if (s.clearEnemyShots) {
+                    s.clearEnemyShots();
                   }
-                  var bothDone = !!s.chimeraBossDone;
-                  setTimeout(function () {
-                    if (bothDone) {
-                      var kick = document.querySelector(
-                        '.level-complete-kicker');
-                      if (kick) {
-                        kick.textContent = 'PANAL DESPEJADO';
-                      }
-                      hudFreeze();
-                      showLevelComplete({
-                        kills: hudKills, score: hudScore,
-                        timeMs: hudTimeMs
-                      });
-                      s.hiveLiftBusy = false;
-                      return;
-                    }
-                    // queda el Rey: de vuelta a la repisa
-                    s.queenArenaLock = false;
-                    if (s.setArea) {
-                      s.setArea('hall', HALL_LEDGE_Y, false);
-                    }
-                    s.wolfXF = 1.745;
-                    s.hallPlat = HALL_PLATFORMS.length - 1;
-                    if (s.wolf) {
-                      s.wolf.x = s.wolfXF * s.W;
-                      s.wolf.setFlipX(true);
-                      s.wolf.setAlpha(1);
-                    }
-                    applyHallCamera(s, true);
-                    if (s.nbBanner) {
-                      s.nbBanner('QUEDA EL REY DE LA CALDERA',
-                        'PUERTA BAJA DEL PASILLO');
-                    }
-                    setTimeout(function () {
-                      if (gameFade) {
-                        gameFade.style.opacity = '0';
-                        gameFade.classList.remove('on');
-                      }
-                      joy.classList.add('show');
-                      gamePad.classList.add('show');
-                      s.hiveLiftBusy = false;
-                      nbUnlockControl();
-                    }, 320);
-                  }, 420);
+                  if (s.wolf && s.wolf.anims) {
+                    s.wolf.play('caminar');
+                  }
                 }
               } else {
                 s.hiveExitStand = 0;
@@ -35044,11 +35369,15 @@
               s.queenDone = false;
               s.queenArenaLock = false;
               s.queenCineDone = false;
+              s.hiveRide = null;
+              s.hiveExitPhase = 0;
+              s.hiveLiftBusy = false;
               s.hiveTaken = {};
               s.nbBackpack = false;
               s.nbItems = { magma: false, taladro: false };
               s.nbEquipped = null;
               s.magma = 0;
+              s.nbGoldenCan = false; // v131
               s.nbPaused = false;
               var packElR = document.getElementById('nbPack');
               if (packElR) packElR.hidden = true;
