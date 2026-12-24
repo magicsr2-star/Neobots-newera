@@ -8,7 +8,7 @@
          bóveda (la bóveda nunca guarda el index). La meta no
          sustituye una cabecera HTTP real: la confirmación de
          qué versión corre el teléfono es el indicador visible
-         v129 en la carga, la descarga y el panel PRUEBA. -->
+         v130 en la carga, la descarga y el panel PRUEBA. -->
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
@@ -28,7 +28,7 @@
       //  · UNA sola fuente de versión: NB_EMBEDDED de aquí; el
       //    juego deriva GAME_VERSION y el indicador visible de
       //    esta constante. Al subir versión: esta constante,
-      //    data:application/json;base64,eyJ2ZXJzaW9uIjoxMjl9 y las etiquetas vNN del HTML.
+      //    data:application/json;base64,eyJ2ZXJzaW9uIjoxMzB9Cg== y las etiquetas vNN del HTML.
       //  · Doble chequeo en paralelo, tope 4 s: nb-version.json
       //    sin caché Y la cabecera del propio documento fresco
       //    (Range de 8 KB, sin bajar el juego entero). Manda el
@@ -46,7 +46,7 @@
       //  · En la tarjeta (blob:/data:) no se auto-navega: ahí la
       //    versión nueva la tiene que servir el visor al abrir.
       (function () {
-        var NB_EMBEDDED = 129;
+        var NB_EMBEDDED = 130;
         window.__NB_EMBEDDED = NB_EMBEDDED;
         var settled = false;
         var resolveGate;
@@ -203,11 +203,11 @@
           var opts = { cache: 'no-store',
                        signal: ctl ? ctl.signal : undefined };
           // v125: si el documento va incrustado en un solo
-          // archivo, data:application/json;base64,eyJ2ZXJzaW9uIjoxMjl9 llega como data:
+          // archivo, data:application/json;base64,eyJ2ZXJzaW9uIjoxMzB9Cg== llega como data:
           // URI; pegarle ?ts=... corrompia el base64 y cada
           // carga tiraba ERR_INVALID_URL en consola. El
           // anti-cache solo va en rutas http(s) reales
-          var nbVerUrl = 'data:application/json;base64,eyJ2ZXJzaW9uIjoxMjl9';
+          var nbVerUrl = 'data:application/json;base64,eyJ2ZXJzaW9uIjoxMzB9Cg==';
           if (!/^(data|blob):/.test(nbVerUrl)) {
             nbVerUrl += '?ts=' + Date.now();
           }
@@ -399,17 +399,17 @@
       <div class="boot-bar" aria-hidden="true"><i></i></div>
       <p class="boot-step" id="bootStep" hidden></p>
       <button class="boot-retry" id="bootRetry" type="button" hidden>Reintentar</button>
-      <p class="nb-version" aria-hidden="true">v129</p>
+      <p class="nb-version" aria-hidden="true">v130</p>
     </div>
-<script src="assets/v129-1.js"></script>
-<script src="assets/v129-2.js"></script>
-<script src="assets/v129-3.js"></script>
-<script src="assets/v129-4.js"></script>
-<script src="assets/v129-5.js"></script>
-<script src="assets/v129-6.js"></script>
-<script src="assets/v129-7.js"></script>
-<script src="assets/v129-8.js"></script>
-<script src="assets/v129-9.js"></script>
+<script src="assets/v130-1.js"></script>
+<script src="assets/v130-2.js"></script>
+<script src="assets/v130-3.js"></script>
+<script src="assets/v130-4.js"></script>
+<script src="assets/v130-5.js"></script>
+<script src="assets/v130-6.js"></script>
+<script src="assets/v130-7.js"></script>
+<script src="assets/v130-8.js"></script>
+<script src="assets/v130-9.js"></script>
     <script>
       (function () {
         // FIX: vigilante del arranque. Si el script principal truena
@@ -5388,7 +5388,7 @@
         <p class="download-detail" id="downloadDetail">0 de 104 recursos</p>
         <button class="download-retry" id="downloadRetry" type="button" hidden>Reintentar</button>
       </div>
-      <p class="nb-version" aria-hidden="true">v129</p>
+      <p class="nb-version" aria-hidden="true">v130</p>
     </section>
 
     <!-- Title screen: the cover video plays after the G² GAMES intro and
@@ -5406,7 +5406,7 @@
         <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 6 6"/><path d="m22 9-6 6"/></svg>
         Sonido
       </button>
-      <p class="nb-version" aria-hidden="true">v129</p>
+      <p class="nb-version" aria-hidden="true">v130</p>
     </section>
 
     <!-- Main menu: the user's artwork is the background and real buttons
@@ -6167,7 +6167,7 @@
          rápido a cada zona; los botones los crea el bloque JS
          marcado PRUEBA desde su lista de zonas -->
     <div class="test-panel" id="testPanel" aria-label="Acceso rápido de prueba a cada zona">
-      <button class="test-tag" id="testToggle" type="button" aria-expanded="false" aria-label="Abrir acceso de prueba a cada zona">PRUEBA <span class="nb-version">v129</span> &#9656;</button>
+      <button class="test-tag" id="testToggle" type="button" aria-expanded="false" aria-label="Abrir acceso de prueba a cada zona">PRUEBA <span class="nb-version">v130</span> &#9656;</button>
     </div>
 
     <script>
@@ -6433,6 +6433,12 @@
             } else if (kind === 'jump') {
               noiseHit(0.20, 1100, 0.4);
               tone('sine', 220, 420, 0.16, 0.18);
+            } else if (kind === 'punchMiss') {
+              noiseHit(0.13, 1900, 0.22);
+              tone('sine', 520, 180, 0.11, 0.10);
+            } else if (kind === 'punchHit') {
+              tone('triangle', 210, 70, 0.13, 0.65);
+              noiseHit(0.10, 950, 0.48);
             } else if (kind === 'land') {
               tone('sine', 110, 52, 0.16, 0.55);
               noiseHit(0.09, 600, 0.3);
@@ -6472,7 +6478,7 @@
         // v84: la versión vive en UN solo lugar, NB_EMBEDDED del
         // head (de ahí sale GAME_VERSION y el indicador visible;
         // antes quedó desfasada: 82 en el documento v83). Al subir
-        // versión: NB_EMBEDDED, data:application/json;base64,eyJ2ZXJzaW9uIjoxMjl9 y las
+        // versión: NB_EMBEDDED, data:application/json;base64,eyJ2ZXJzaW9uIjoxMzB9Cg== y las
         // etiquetas vNN del HTML, a la misma versión.
         var GAME_VERSION = 'offline-' +
           (window.__NB_EMBEDDED || 84);
@@ -10676,6 +10682,62 @@
                                  // el aire tras saltar con A; en
                                  // plena voltereta el toque se
                                  // descarta, sin efecto
+        var hitTapQueue = [];   // v130 cola real de X: toques
+                                 // rapidos no se colapsan; tope 3
+                                 // (uno sale y dos quedan en cola)
+        var hitTouch = null;    // dedo en X por identifier, igual
+                                 // que A/B/Y (antes solo pointer)
+        var hitPointer = null;
+        function nbQueueHit() {
+          if (!wolfControl) return;
+          var nowH = performance.now();
+          hitTapQueue = hitTapQueue.filter(function (at) {
+            return nowH - at <= 650;
+          });
+          if (hitTapQueue.length < 3) hitTapQueue.push(nowH);
+          hitQueuedAt = hitTapQueue[hitTapQueue.length - 1] || 0;
+        }
+        function nbClearHitInput() {
+          hitQueuedAt = 0;
+          hitTapQueue.length = 0;
+        }
+        function nbPruneHitInput() {
+          var nowH = performance.now();
+          hitTapQueue = hitTapQueue.filter(function (at) {
+            return nowH - at <= 650;
+          });
+          hitQueuedAt = hitTapQueue.length
+            ? hitTapQueue[hitTapQueue.length - 1] : 0;
+        }
+        // v130 cono de palanca: la diagonal natural corre; agachar
+        // y apuntar arriba exigen vertical claramente dominante,
+        // con histeresis para que el pulgar no alterne estados.
+        var nbCrouchLatch = false;
+        var nbAimUpLatch = false;
+        function nbCrouchIntent() {
+          if (keyDown) { nbCrouchLatch = true; return true; }
+          var ax = Math.abs(joyX);
+          if (nbCrouchLatch) {
+            if (joyY < 0.34 || joyY < ax * 0.92) {
+              nbCrouchLatch = false;
+            }
+          } else if (joyY > 0.54 && joyY > ax * 1.34) {
+            nbCrouchLatch = true;
+          }
+          return nbCrouchLatch;
+        }
+        function nbAimUpIntent() {
+          if (keyUp) { nbAimUpLatch = true; return true; }
+          var ax = Math.abs(joyX), ay = -joyY;
+          if (nbAimUpLatch) {
+            if (ay < 0.34 || ay < ax * 0.92) {
+              nbAimUpLatch = false;
+            }
+          } else if (ay > 0.54 && ay > ax * 1.34) {
+            nbAimUpLatch = true;
+          }
+          return nbAimUpLatch;
+        }
         var stompQueuedAt = 0;   // cuándo se apretó Y: si fue en
                                  // el aire (salto + Y) update lo
                                  // convierte en pisotón SOLO si la
@@ -10799,7 +10861,7 @@
         function nbClearAllInput() {
           jumpQueued = false; jumpQueuedAt = 0; jumpHeld = false;
           jumpPointer = null; jumpTouch = null;
-          hitQueuedAt = 0; stompQueuedAt = 0;
+          nbClearHitInput(); stompQueuedAt = 0;
           keyDir = 0; keyLeftHeld = false;
           keyRightHeld = false;
           keyDown = false; keyUp = false;
@@ -10819,7 +10881,7 @@
           // al devolver el control no hereda toques colgados de la
           // transicion; el dedo que siga puesto se re-adopta (v73)
           jumpQueued = false; jumpQueuedAt = 0;
-          hitQueuedAt = 0; stompQueuedAt = 0;
+          nbClearHitInput(); stompQueuedAt = 0;
           shootEvents.length = 0;
           nbControlLock = '';
           nbControlLockAt = 0;
@@ -10865,7 +10927,7 @@
             s.shootT = -1; s.shootNext = 0;
             s.chargeT = -1; s.chargeK = 0;
             s.chargeShotRoot = false; s.rootShootNext = 0;
-            s.hitT = -1; s.hitNext = false;
+            s.hitT = -1; s.hitNext = 0;
             s.megaT = -1; s.megaNext = 0;
             s.guardPhase = 0; s.guardT = 0;
             s.hurtT = -1; s.shieldBreakT = -1;
@@ -11030,7 +11092,7 @@
           if (!shootEvents.length) return;
           var now = performance.now();
           shootEvents = shootEvents.filter(function (ev) {
-            if (now - ev.at <= 900) return true;
+            if (now - ev.at <= 700) return true;
             if (!ev.down && sc && sc.bIgnoreRelease > 0) {
               sc.bIgnoreRelease--;
             }
@@ -11097,6 +11159,8 @@
           joyTouch = null;
           joyX = 0;
           joyY = 0;
+          nbCrouchLatch = false;
+          nbAimUpLatch = false;
           joyKnob.style.transform = '';
           joy.classList.remove('on');
         }
@@ -11248,14 +11312,14 @@
         }
         function pressShoot() {
           if (wolfControl) {
-            if (shootEvents.length < 32) {
+            if (shootEvents.length < 10) {
               shootEvents.push({ down: true, at: performance.now() });
             }
             syncShootHeld();
           }
         }
         function releaseShoot() {
-          if (shootEvents.length < 32) {
+          if (shootEvents.length < 10) {
             shootEvents.push({ down: false, at: performance.now() });
           }
           syncShootHeld();
@@ -11348,12 +11412,47 @@
         // plena voltereta X no hace nada: el giro sigue normal,
         // sin efecto. Un toque, un golpe; otro toque en pleno
         // golpe deja el siguiente en cola.
+        btnHit.addEventListener('touchstart', function (e) {
+          e.preventDefault();
+          if (hitTouch !== null) return;
+          if (wolfControl) {
+            hitTouch = e.changedTouches[0].identifier;
+            nbQueueHit();
+          }
+        }, { passive: false });
+        btnHit.addEventListener('touchmove', function (e) {
+          e.preventDefault();
+          if (hitTouch === null && wolfControl &&
+              e.changedTouches.length) {
+            hitTouch = e.changedTouches[0].identifier;
+            nbQueueHit();
+          }
+        }, { passive: false });
+        ['touchend', 'touchcancel'].forEach(function (ev) {
+          btnHit.addEventListener(ev, function (e) {
+            e.preventDefault();
+            for (var i = 0; i < e.changedTouches.length; i++) {
+              if (e.changedTouches[i].identifier === hitTouch) {
+                hitTouch = null;
+              }
+            }
+          }, { passive: false });
+        });
         btnHit.addEventListener('pointerdown', function (e) {
           e.preventDefault();
+          if (e.pointerType === 'touch') return; // manda touch
           try { btnHit.setPointerCapture(e.pointerId); } catch (err) { nbWarn(err); }
-          if (wolfControl) hitQueuedAt = performance.now();
+          hitPointer = e.pointerId;
+          nbQueueHit();
+        });
+        ['pointerup', 'pointercancel'].forEach(function (ev) {
+          btnHit.addEventListener(ev, function (e) {
+            if (e.pointerId === hitPointer) hitPointer = null;
+          });
         });
         btnHit.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+        btnHit.addEventListener('selectstart', function (e) { e.preventDefault(); });
+        btnHit.addEventListener('dragstart', function (e) { e.preventDefault(); });
         // Botón Y amarillo = cubrirse en el suelo y, en el aire
         // tras saltar con A, pisotón cuando esa habilidad se
         // aprenda (al comienzo está bloqueado: stompUnlocked).
@@ -11470,7 +11569,7 @@
           // esperarla no llena la barra
           if (e.key === 'b' || e.key === 'B' || e.key === 'j' || e.key === 'J') {
             if (wolfControl) {
-              if (!e.repeat && shootEvents.length < 32) {
+              if (!e.repeat && shootEvents.length < 10) {
                 shootEvents.push({ down: true, at: performance.now() });
               }
               shootKeyHeld = true;
@@ -11482,7 +11581,7 @@
           // que el botón X del diamante, golpe en el suelo y
           // voltereta con daño en el aire tras saltar
           if ((e.key === 'x' || e.key === 'X' || e.key === 'k' || e.key === 'K') && !e.repeat) {
-            if (wolfControl) hitQueuedAt = performance.now();
+            nbQueueHit();
             e.preventDefault();
           }
           // en computadora la tecla Y (o U) es el botón amarillo,
@@ -11516,7 +11615,7 @@
             jumpHeld = false;
           }
           if (['b', 'B', 'j', 'J'].indexOf(e.key) >= 0) {
-            if (shootKeyHeld && shootEvents.length < 32) {
+            if (shootKeyHeld && shootEvents.length < 10) {
               shootEvents.push({ down: false, at: performance.now() });
             }
             shootKeyHeld = false;
@@ -12103,7 +12202,14 @@
               return srcKey;
             }
           }
-          function nbOnCamera(s, e) {
+          // v130 gobernador de efectos: baja particulas bajo
+        // tirones sin tocar resolucion ni nitidez de Wolf
+        function nbFxCap(s, base) {
+          var lvl = s && s.nbFxLevel || 0;
+          return Math.max(8, Math.floor(base *
+            (lvl >= 2 ? 0.32 : lvl === 1 ? 0.58 : 1)));
+        }
+        function nbOnCamera(s, e) {
             if (!s || s.camXF == null) return true;
             var view = 1 / (HALL_CAM_K || 0.88);
             return e.x > s.camXF - 0.06 &&
@@ -12207,8 +12313,8 @@
               : SCRAP_PLATFORMS;
           }
           var SCRAP_SEAL_STOP_X = 0.30; // frente a la hoja
-          var SCRAP_RESPAWN_FIRST_MS = 45000; // 1a oleada
-          var SCRAP_RESPAWN_EVERY_MS = 35000; // siguientes
+          var SCRAP_RESPAWN_FIRST_MS = 20000; // v130 anti-campeo
+          var SCRAP_RESPAWN_EVERY_MS = 16000; // siguientes
           var SCRAP_BULTOS = [0.52, 0.94, 1.30, 1.72, 2.14,
             2.40, 2.80, 3.06, 3.48]; // bultos del fondo (v93
             // los ultimos tres son los espejados de la
@@ -12365,7 +12471,7 @@
             // base (activador en updateEnemies); fuera de
             // ella, no dispara
             { kind: 'robot', x: 1.44, patrol: [1.44, 1.44],
-              platY: 1.20, hp: 6, score: 300, phase: 0 },
+              platY: 1.20, hp: 5, score: 300, phase: 0 },
             // v61/v63 (decisión del usuario): DOS avispas
             // cuidan la puerta alta. La PATRULLA es la
             // función base: fuera de su área no se activan,
@@ -12388,11 +12494,11 @@
             // puerta x1.835..1.932. Resistencia 4 cada una,
             // como manda dirección
             { kind: 'avispa', x: 1.58, patrol: [1.50, 1.66],
-              hoverY: 0.34, hp: 4, score: 250, phase: 1.3,
+              hoverY: 0.34, hp: 3, score: 250, phase: 1.3,
               retreatX: 1.48, retreatY: 0.20, cdExtra: 0,
               slot: 0 },
             { kind: 'avispa', x: 1.74, patrol: [1.68, 1.79],
-              hoverY: 0.47, hp: 4, score: 250, phase: 4.1,
+              hoverY: 0.47, hp: 3, score: 250, phase: 4.1,
               retreatX: 1.60, retreatY: 0.30, cdExtra: 700,
               slot: 1 },
             { kind: 'oruga', x: 1.24, patrol: [1.06, 1.40], hp: 3,
@@ -12460,10 +12566,10 @@
             // arriba), megabeam de uno, explotan al morir
             // y no reaparecen en la misma partida
             { kind: 'turret', zone: 'scrap', x: 0.74,
-              y: 1.02, hp: 8, score: 250, phase: 0.4,
+              y: 1.02, hp: 7, score: 250, phase: 0.4,
               dropDouble: true },
             { kind: 'turret', zone: 'scrap', x: 1.16,
-              y: 1.02, hp: 8, score: 250, phase: 2.1 },
+              y: 1.02, hp: 7, score: 250, phase: 2.1 },
             // v85 BOTES DE BASURA DE CHATARRA, v86 PLATAFORMAS
             // (mecanica del usuario): CINCO despues de los
             // zombies, cada 0.24 de mundo. Wolf-07 se para
@@ -12516,22 +12622,22 @@
             // No salen de la zona de botes (1.30..2.50) ni
             // reaparecen en la misma partida
             { kind: 'crawler', zone: 'scrap', x: 1.36, patrol: [1.29, 1.43],
-              hp: 3, score: 200, phase: 0.13, speed: 0.078,
+              hp: 2, score: 200, phase: 0.13, speed: 0.078,
               dir0: -1, slot: -0.05 },
             { kind: 'crawler', zone: 'scrap', x: 1.56, patrol: [1.49, 1.63],
-              hp: 3, score: 200, phase: 0.47, speed: 0.072,
+              hp: 2, score: 200, phase: 0.47, speed: 0.072,
               dir0: 1, slot: 0.05 },
             { kind: 'crawler', zone: 'scrap', x: 1.76, patrol: [1.69, 1.83],
-              hp: 3, score: 200, phase: 0.79, speed: 0.082,
+              hp: 2, score: 200, phase: 0.79, speed: 0.082,
               dir0: -1, slot: -0.10 },
             { kind: 'crawler', zone: 'scrap', x: 1.96, patrol: [1.89, 2.03],
-              hp: 3, score: 200, phase: 0.31, speed: 0.070,
+              hp: 2, score: 200, phase: 0.31, speed: 0.070,
               dir0: 1, slot: 0.10 },
             { kind: 'crawler', zone: 'scrap', x: 2.16, patrol: [2.09, 2.23],
-              hp: 3, score: 200, phase: 0.63, speed: 0.076,
+              hp: 2, score: 200, phase: 0.63, speed: 0.076,
               dir0: -1, slot: -0.16 },
             { kind: 'crawler', zone: 'scrap', x: 2.34, patrol: [2.27, 2.41],
-              hp: 3, score: 200, phase: 0.91, speed: 0.068,
+              hp: 2, score: 200, phase: 0.91, speed: 0.068,
               dir0: 1, slot: 0.16 },
             // v116: eran ocho amontonados en el acido; quedan
             // seis, uno por bote con su tramo corto, y la
@@ -12551,15 +12657,15 @@
             // cae una (tope de dos vivas en el director)
             { kind: 'quimera', zone: 'scrap', x: 2.74,
               patrol: [2.60, 3.02], minX: 2.56, maxX: 4.02,
-              hp: 16, score: 600, phase: 0.21, speed: 0.075,
+              hp: 11, score: 600, phase: 0.21, speed: 0.075,
               dir0: -1, wave: 'quimera' },
             { kind: 'quimera', zone: 'scrap', x: 3.78,
               patrol: [3.42, 3.96], minX: 2.56, maxX: 4.02,
-              hp: 16, score: 600, phase: 0.57, speed: 0.082,
+              hp: 11, score: 600, phase: 0.57, speed: 0.082,
               dir0: -1, wave: 'quimera' },
             { kind: 'quimera', zone: 'scrap', x: 2.86,
               patrol: [2.60, 3.02], minX: 2.56, maxX: 4.02,
-              hp: 16, score: 600, phase: 0.83, speed: 0.070,
+              hp: 11, score: 600, phase: 0.83, speed: 0.070,
               dir0: -1, wave: 'quimera' },
             { kind: 'zombie', zone: 'scrap', x: 2.72,
               patrol: [2.60, 3.00], minX: 2.56, maxX: 4.02, hp: 4, score: 200,
@@ -12611,7 +12717,7 @@
             // aterrizaje tras el hoyo y la llegada al
             // ascensor, para que ese rincon no sea seguro
             { kind: 'turret', zone: 'scrap', x: 3.66,
-              y: 1.02, hp: 8, score: 250, phase: 1.2 },
+              y: 1.02, hp: 7, score: 250, phase: 1.2 },
             // v100 caldera, fase 1: Zombo-Junk primero,
             // saliendo de atras de los bultos de restos
             { kind: 'zombo', zone: 'scrap', floor: 'incinerator',
@@ -12629,12 +12735,12 @@
             // de la banda (-0.085) tambien hacia la derecha.
             // maxX sigue antes de la compuerta cerrada
             { kind: 'quimera', zone: 'scrap',
-              floor: 'incinerator', x: 1.54, hp: 16,
+              floor: 'incinerator', x: 1.54, hp: 11,
               score: 600, phase: 0.31, speed: 0.112,
               dir0: -1, wave: 'inc-quimera',
               patrol: [1.38, 1.80], minX: 1.34, maxX: 2.26 },
             { kind: 'quimera', zone: 'scrap',
-              floor: 'incinerator', x: 2.08, hp: 16,
+              floor: 'incinerator', x: 2.08, hp: 11,
               score: 600, phase: 0.73, speed: 0.120,
               dir0: -1, wave: 'inc-quimera',
               patrol: [1.86, 2.24], minX: 1.34, maxX: 2.26 },
@@ -12643,7 +12749,7 @@
             // banda es el escape y guarda el doble disparo
             { kind: 'turret', zone: 'scrap',
               floor: 'incinerator', x: 1.80,
-              y: 1.02, hp: 8, score: 250, phase: 0.9 },
+              y: 1.02, hp: 7, score: 250, phase: 0.9 },
             // fase 3: zombies robots de pie y de mitad del
             // cuerpo arrastrandose, entre bases y brasas
             // v116 orden de entrada alternado y un tramo
@@ -12661,12 +12767,12 @@
               phase: 0.59, speed: 0.115, dir0: -1,
               wave: 'inc-zombies', minX: 2.44, maxX: 3.36 },
             { kind: 'crawler', zone: 'scrap',
-              floor: 'incinerator', x: 2.74, patrol: [2.62, 2.82], hp: 3,
+              floor: 'incinerator', x: 2.74, patrol: [2.62, 2.82], hp: 2,
               score: 200, phase: 0.17, speed: 0.078,
               dir0: 1, slot: -0.05, wave: 'inc-zombies',
               minX: 2.44, maxX: 3.36 },
             { kind: 'crawler', zone: 'scrap',
-              floor: 'incinerator', x: 3.12, patrol: [3.06, 3.28], hp: 3,
+              floor: 'incinerator', x: 3.12, patrol: [3.06, 3.28], hp: 2,
               score: 200, phase: 0.83, speed: 0.082,
               dir0: -1, slot: -0.10, wave: 'inc-zombies',
               minX: 2.44, maxX: 3.36 },
@@ -12676,7 +12782,7 @@
               phase: 0.87, speed: 0.098, dir0: 1,
               wave: 'inc-zombies', minX: 2.44, maxX: 3.36 },
             { kind: 'crawler', zone: 'scrap',
-              floor: 'incinerator', x: 3.30, patrol: [3.16, 3.36], hp: 3,
+              floor: 'incinerator', x: 3.30, patrol: [3.16, 3.36], hp: 2,
               score: 200, phase: 0.51, speed: 0.072,
               dir0: -1, slot: 0.05, wave: 'inc-zombies',
               minX: 2.44, maxX: 3.36 },
@@ -12685,13 +12791,13 @@
             // la base alta guarda el botiquin
             { kind: 'turret', zone: 'scrap',
               floor: 'incinerator', x: 2.94,
-              y: 1.02, hp: 8, score: 250, phase: 1.7 },
+              y: 1.02, hp: 7, score: 250, phase: 1.7 },
             // fase 4: guardia mixta de la arena de Chimera-X.
             // El subjefe aun no tiene sprites transparentes:
             // su arena queda lista y sellada, sin improvisar
             // un cuerpo rigido con el poster frontal
             { kind: 'quimera', zone: 'scrap',
-              floor: 'incinerator', x: 3.90, hp: 16,
+              floor: 'incinerator', x: 3.90, hp: 11,
               score: 600, phase: 0.41, speed: 0.078,
               dir0: -1, wave: 'inc-arena',
               patrol: [3.64, 3.98],
@@ -12707,12 +12813,12 @@
               phase: 0.71, speed: 0.118, dir0: -1,
               wave: 'inc-arena', minX: 3.54, maxX: 4.02 },
             { kind: 'crawler', zone: 'scrap',
-              floor: 'incinerator', x: 3.66, hp: 3,
+              floor: 'incinerator', x: 3.66, hp: 2,
               score: 200, phase: 0.37, speed: 0.076,
               dir0: 1, slot: -0.06, wave: 'inc-arena',
               minX: 3.54, maxX: 4.02 },
             { kind: 'crawler', zone: 'scrap',
-              floor: 'incinerator', x: 3.90, hp: 3,
+              floor: 'incinerator', x: 3.90, hp: 2,
               score: 200, phase: 0.79, speed: 0.070,
               dir0: -1, slot: 0.08, wave: 'inc-arena',
               minX: 3.54, maxX: 4.02 },
@@ -12720,7 +12826,7 @@
             // final: el rincon del ascensor no es seguro
             { kind: 'turret', zone: 'scrap',
               floor: 'incinerator', x: 3.80,
-              y: 1.02, hp: 8, score: 250, phase: 2.6 },
+              y: 1.02, hp: 7, score: 250, phase: 2.6 },
             // v103 guardia de la arena de Chimera-X, arriba:
             // Zombo-Junk y quimera persiguen por todo el piso
             // (sin campear en la entrada), zombies de pie y
@@ -12730,7 +12836,7 @@
             // rojo sin improvisar un subjefe rigido
             { kind: 'turret', zone: 'scrap',
               floor: 'chimera', x: 0.98,
-              y: 1.02, hp: 8, score: 250, phase: 0.6 },
+              y: 1.02, hp: 7, score: 250, phase: 0.6 },
             { kind: 'zombo', zone: 'scrap', floor: 'chimera',
               x: 1.18, patrol: [0.72, 1.54],
               hp: 6, score: 1000, phase: 0.43,
@@ -12738,7 +12844,7 @@
               minX: 0.56, maxX: 2.24 },
             { kind: 'quimera', zone: 'scrap',
               floor: 'chimera', x: 2.02,
-              patrol: [1.68, 2.36], hp: 16,
+              patrol: [1.68, 2.36], hp: 11,
               score: 600, phase: 0.57, speed: 0.096,
               dir0: -1, wave: 'chimera-guard',
               minX: 1.16, maxX: 2.84 },
@@ -12749,7 +12855,7 @@
               wave: 'chimera-guard', minX: 2.40, maxX: 3.42 },
             { kind: 'crawler', zone: 'scrap',
               floor: 'chimera', x: 3.00,
-              patrol: [2.86, 3.16], hp: 3,
+              patrol: [2.86, 3.16], hp: 2,
               score: 200, phase: 0.39, speed: 0.076,
               dir0: 1, slot: -0.06, wave: 'chimera-guard',
               minX: 2.40, maxX: 3.42 },
@@ -12760,7 +12866,7 @@
               wave: 'chimera-guard', minX: 2.40, maxX: 3.42 },
             { kind: 'crawler', zone: 'scrap',
               floor: 'chimera', x: 2.78,
-              patrol: [2.62, 2.94], hp: 3,
+              patrol: [2.62, 2.94], hp: 2,
               score: 200, phase: 0.81, speed: 0.070,
               dir0: -1, slot: 0.08, wave: 'chimera-guard',
               minX: 2.40, maxX: 3.42 },
@@ -12773,7 +12879,7 @@
             // otros robots en golem. Sin wave: existe en
             // el trono desde que Wolf-07 sube a la arena
             { kind: 'chimera-x', zone: 'scrap',
-              floor: 'chimera', x: 3.70, hp: 240,
+              floor: 'chimera', x: 3.70, hp: 150,
               score: 5000, phase: 0.5, speed: 0.052,
               dir0: -1, minX: 2.86, maxX: 3.90 }
           ];
@@ -12823,19 +12929,19 @@
               hp: 3, score: 150, phase: 0.7 },
             // tramo 3 criadero A: 2 capullos + guardiana
             { kind: 'capullo', zone: 'hive', floor: 0, x: 2.25,
-              y: 0.74, hp: 4, score: 200, phase: 0.1 },
+              y: 0.74, hp: 3, score: 200, phase: 0.1 },
             { kind: 'capullo', zone: 'hive', floor: 0, x: 2.88,
-              y: 0.74, hp: 4, score: 200, phase: 0.6 },
+              y: 0.74, hp: 3, score: 200, phase: 0.6 },
             { kind: 'avispa', zone: 'hive', floor: 0, x: 2.56,
               patrol: [2.56, 2.56], hoverY: 0.98, guardian: true,
               minX: 2.05, maxX: 3.05, slot: 0,
-              hp: 5, score: 350, phase: 0.3, cdExtra: 0 },
+              hp: 4, score: 350, phase: 0.3, cdExtra: 0 },
             // tramo 4 torreta empotrada + humanoide en su base
             { kind: 'turret', zone: 'hive', floor: 0, x: 3.42,
-              y: 1.04, hp: 8, score: 400, phase: 0.5 },
+              y: 1.04, hp: 7, score: 400, phase: 0.5 },
             { kind: 'robot', zone: 'hive', floor: 0, x: 3.86,
               patrol: [3.86, 3.86], platY: 1.765,
-              hp: 6, score: 300, phase: 0.8 },
+              hp: 5, score: 300, phase: 0.8 },
             // PISO B amarillo: tramo 5 respiro con secreto
             { kind: 'avispa', zone: 'hive', floor: 1, x: 0.80,
               patrol: [0.55, 1.05], hoverY: 0.98,
@@ -12852,23 +12958,23 @@
             // tramo 7 criadero B: 3 capullos + guardiana +
             // torreta al fondo, nunca todo junto (tope 3 vivos)
             { kind: 'capullo', zone: 'hive', floor: 1, x: 2.48,
-              y: 0.74, hp: 4, score: 200, phase: 0.2 },
+              y: 0.74, hp: 3, score: 200, phase: 0.2 },
             { kind: 'capullo', zone: 'hive', floor: 1, x: 2.86,
-              y: 0.74, hp: 4, score: 200, phase: 0.7 },
+              y: 0.74, hp: 3, score: 200, phase: 0.7 },
             { kind: 'capullo', zone: 'hive', floor: 1, x: 3.20,
-              y: 0.74, hp: 4, score: 200, phase: 0.4 },
+              y: 0.74, hp: 3, score: 200, phase: 0.4 },
             { kind: 'avispa', zone: 'hive', floor: 1, x: 2.86,
               patrol: [2.86, 2.86], hoverY: 1.08, guardian: true,
               minX: 2.35, maxX: 3.35, slot: 0,
-              hp: 5, score: 350, phase: 0.6, cdExtra: 0 },
+              hp: 4, score: 350, phase: 0.6, cdExtra: 0 },
             { kind: 'turret', zone: 'hive', floor: 1, x: 3.38,
-              y: 1.04, hp: 8, score: 400, phase: 0.1 },
+              y: 1.04, hp: 7, score: 400, phase: 0.1 },
             // tramo 8 oruga tanque chica + avispa lejos
             { kind: 'tanque', zone: 'hive', floor: 1, x: 3.78,
               patrol: [3.52, 4.00], kamikaze: true,
               rollMin: 3.42, rollMax: 4.04, big: 1.55,
               speed: 0.05, rollCap: 0.30,
-              hp: 26, score: 1200, phase: 0.3 },
+              hp: 18, score: 1200, phase: 0.3 },
             { kind: 'avispa', zone: 'hive', floor: 1, x: 3.55,
               patrol: [3.38, 3.68], hoverY: 0.80,
               minX: 3.30, maxX: 4.05, slot: 1,
@@ -12886,7 +12992,7 @@
             { kind: 'reina', zone: 'hive', floor: 2, x: 3.68,
               patrol: [3.68, 3.68], hoverY: 1.02,
               minX: 2.72, maxX: 4.02,
-              hp: 180, score: 5000, phase: 0.0 }
+              hp: 135, score: 5000, phase: 0.0 }
           ];
           // avispa que nace de cada capullo (pool cerrado:
           // nunca aparece de la nada, sale del capullo visible)
@@ -12900,7 +13006,7 @@
                 x: c.x, patrol: [c.x - 0.28, c.x + 0.28],
                 hoverY: 0.98, minX: c.x - 0.45,
                 maxX: c.x + 0.45, slot: i % 2,
-                hp: 4, score: 250, phase: 0.5,
+                hp: 3, score: 250, phase: 0.5,
                 cdExtra: 200, wave: 'capullo', hatchOf: i
               });
             });
@@ -12909,7 +13015,7 @@
                 kind: 'avispa', zone: 'hive', floor: 2,
                 x: 3.45, patrol: [2.80, 3.95], hoverY: 0.92,
                 minX: 2.66, maxX: 4.06, slot: si % 2,
-                hp: 4, score: 250, phase: si * 0.17,
+                hp: 3, score: 250, phase: si * 0.17,
                 cdExtra: 150 + si * 60, wave: 'reina'
               });
             }
@@ -15164,7 +15270,7 @@
               this.shootNext = 0;
               this.hitT = -1;       // -1 sin golpear; si no, ms del golpe
               this.hitFrame = 1;    // cuadro actual del golpe (1..5)
-              this.hitNext = false; // otro golpe en cola (toque en pleno golpe)
+              this.hitNext = 0; // v130 golpes en cola, tope 2
               this.hitDir = 1;      // dirección del golpe al apretar X
               this.hitPunchAt = 0;  // toque de X que ya salió como golpe
                                     // (el mismo no golpea dos veces)
@@ -17840,6 +17946,11 @@
                   var beamAlpha = s.megaFrame === 3
                     ? 0.20 + 0.80 * beamK : 1;
                   var endX = s.megaEndXF * W;
+                  if (s.area === 'hall') {
+                    endX = Math.max((s.camXF || 0) * W,
+                      Math.min(((s.camXF || 0) + HALL_VIEW) * W,
+                        endX));
+                  }
                   // a quemarropa el extremo calculado puede quedar
                   // detrás de la boca del cañón: el haz siempre
                   // sale un tramo y pega ahí mismo, lo bastante
@@ -18669,7 +18780,7 @@
               s.chargeT = -1; s.chargeK = 0; s.megaT = -1;
               s.bPending = false; s.bPendingT = 0; s.bPendingAt = 0; s.megaNext = 0;
               s.megaObstacle = null; s.megaHitDone = false;
-              s.hitT = -1; s.hitNext = false;
+              s.hitT = -1; s.hitNext = 0;
               s.hurtT = -1; s.hurtVel = 0; s.hurtCooldown = 0;
               s.stompT = -1; s.stompPhase = ''; s.deathT = -1;
               s.continueWaiting = false;
@@ -18787,7 +18898,7 @@
               s.chargeT = -1; s.chargeK = 0; s.megaT = -1;
               s.bPending = false; s.bPendingT = 0; s.bPendingAt = 0; s.megaNext = 0;
               s.megaObstacle = null; s.megaHitDone = false;
-              s.hitT = -1; s.hitNext = false; hitQueuedAt = 0;
+              s.hitT = -1; s.hitNext = 0; nbClearHitInput();
               s.hurtT = -1; s.hurtVel = 0; s.hurtCooldown = 0;
               s.stompT = -1; s.stompPhase = ''; s.deathT = -1;
               s.continueWaiting = false;
@@ -19064,7 +19175,7 @@
                 s.aimT = -1; s.aimNext = 0;
                 s.chargeT = -1; s.chargeK = 0; s.megaT = -1; s.megaNext = 0;
                 s.bPending = false; s.bPendingT = 0; s.bPendingAt = 0;
-                s.hitT = -1; s.hitNext = false;
+                s.hitT = -1; s.hitNext = 0;
                 s.shootSpawnPending = false;
                 s.smokePending = false;
                 var guardKey = s.wolf.texture.key;
@@ -19089,7 +19200,7 @@
               s.guardT = 0;
               s.guardCrouch = false;
               var crouchIntentNow = keyDown ||
-                (joyY > 0.42 && joyY >= Math.abs(joyX) * 0.8);
+                nbCrouchIntent();
               // tras romperse el escudo parado el daño es el
               // parado, aunque la palanca siga abajo; tras
               // romperse el escudo AGACHADO el daño es el
@@ -19112,7 +19223,7 @@
               s.aimT = -1; s.aimNext = 0;
               s.chargeT = -1; s.chargeK = 0; s.megaT = -1; s.megaNext = 0;
               s.bPending = false; s.bPendingT = 0; s.bPendingAt = 0;
-              s.hitT = -1; s.hitNext = false;
+              s.hitT = -1; s.hitNext = 0;
               s.shootSpawnPending = false;
               s.smokePending = false;
               var hurtKey = s.wolf.texture.key;
@@ -21924,6 +22035,26 @@
               var scrapZone = s.area === 'hall' && !!s.scrap;
               var W = s.W, H = s.H;
               s.enemies.forEach(function (e) {
+                // v130 culling: lejos de camara no se hace
+                // layout detallado; se oculta una vez y listo
+                if (s.area === 'hall' && e.state !== 'dying' &&
+                    (e.x < (s.camXF || 0) - 0.42 ||
+                     e.x > (s.camXF || 0) + HALL_VIEW + 0.42)) {
+                  if (!e.nbCulled) {
+                    e.nbCulled = true;
+                    [e.img, e.eye, e.shadow, e.scorch,
+                     e.housing, e.cannon, e.tracks]
+                      .forEach(function (part) {
+                        if (part && part.setVisible) {
+                          part.setVisible(false);
+                        }
+                      });
+                    (e.shieldFlames || []).forEach(
+                      function (f) { f.setVisible(false); });
+                  }
+                  return;
+                }
+                e.nbCulled = false;
                 // v36: sin texturas listas no se muestra nada del
                 // enemigo (ni sombra ni ojo), nunca __MISSING.
                 // v43: listo por especie, no todo-o-nada.
@@ -22163,12 +22294,17 @@
                       e.img.setTexture(gKey);
                     }
                   }
+                  var hatchK = e.state === 'hatch'
+                    ? (e.hatchK || 0) : 1;
+                  var hatchScale = 0.30 + 0.70 * hatchK;
                   e.img.setVisible(show)
                     .setOrigin(0.5, 0.520)
                     .setPosition(cx, cy)
-                    .setDisplaySize(H * 0.511, H * 0.738)
+                    .setDisplaySize(H * 0.511 * hatchScale,
+                      H * 0.738 * hatchScale)
                     .setRotation(wRot)
-                    .setFlipX(wFlip);
+                    .setFlipX(wFlip)
+                    .setAlpha(Math.max(0.08, hatchK));
                   var hx = (wFlip ? -1 : 1) * H * 0.078;
                   var hy = -H * 0.017;
                   var eRot = e.aiming ? wRot : 0;
@@ -22225,7 +22361,7 @@
                     .setFlipX(e.dir < 0)
                     .setAlpha(e.state === 'dormant' ? 0.94
                       : e.state === 'emerge'
-                      ? 0.25 + 0.75 * (e.emergeK || 0) : 1);
+                      ? Math.max(0, ((e.emergeK || 0) - 0.16) / 0.84) : 1);
                   if (e.state === 'dormant') {
                     // v125 apagado pre-horneado (Canvas
                     // ignora setTint)
@@ -22275,7 +22411,7 @@
                     .setRotation(e.lean || 0)
                     .setFlipX(e.dir < 0)
                     .setAlpha(e.state === 'emerge'
-                      ? 0.25 + 0.75 * (e.emergeK || 0) : 1);
+                      ? Math.max(0, ((e.emergeK || 0) - 0.16) / 0.84) : 1);
                   e.img.clearTint();
                   e.eye.setVisible(show)
                     .setPosition(cx + e.dir * H * 0.045,
@@ -22311,7 +22447,7 @@
                     .setRotation(e.lean || 0)
                     .setFlipX(e.dir < 0)
                     .setAlpha(e.state === 'emerge'
-                      ? 0.25 + 0.75 * (e.emergeK || 0) : 1);
+                      ? Math.max(0, ((e.emergeK || 0) - 0.16) / 0.84) : 1);
                   e.img.clearTint();
                   // ojo cian del tanque: brilla al salir del
                   // bulto y al atacar
@@ -22512,7 +22648,7 @@
                   // que multiplica el sprite, nada dibujado
                   // encima); humo de juntas y brasas los
                   // pone updateEnemies segun la misma etapa
-                  var bxHpK0 = e.alive ? e.hp / 240 : 0;
+                  var bxHpK0 = e.alive ? e.hp / (e.cfg.hp || 150) : 0;
                   // v125 dano en el arte DE VERDAD: placas
                   // ahumadas pre-horneadas por etapa (el
                   // setTint anterior no se veia en Canvas)
@@ -23350,7 +23486,7 @@
                   s.spawnImpactFx(x, y, false, !!big);
                 }
                 if (e.hp > 0) {
-                  if (e.hp <= 132 &&
+                  if (e.hp <= (e.cfg.hp || 150) * 0.55 &&
                       s.consoleSmoke) {
                     var bxSm = s.add.image(x, y,
                         s.textures.exists('rey-humo')
@@ -23437,7 +23573,7 @@
               if (e.kind === 'bin') {
                 e.wobbleT = 520;
                 if (s.debrisBits && s.H &&
-                    s.debrisBits.length < 70) {
+                    s.debrisBits.length < nbFxCap(s, 70)) {
                   for (var bdi = 0; bdi < 3; bdi++) {
                     var bdb = s.add.image(x, y, 'debris')
                       .setDepth(12.9).setAlpha(1)
@@ -23675,6 +23811,14 @@
                   !s.seqRunning && s.deathT < 0 &&
                   (s.scrapWave === 0 || s.scrapWave >= 4)) {
                 s.scrapTimeMs = (s.scrapTimeMs || 0) + dtMs;
+                // avanzar de verdad reinicia la presion;
+                // quedarse disparando seguro la trae
+                if (s.nbCampMaxX == null ||
+                    s.wolfXF > s.nbCampMaxX + 0.22) {
+                  s.nbCampMaxX = s.wolfXF;
+                  s.scrapRespawnMs = Math.max(
+                    s.scrapRespawnMs || 0, 18000);
+                }
                 s.scrapRespawnMs =
                   (s.scrapRespawnMs == null
                     ? SCRAP_RESPAWN_FIRST_MS
@@ -24481,11 +24625,15 @@
                 // que pegan, una vez por golpe
                 if (s.hitT >= 0 && s.hitFrame >= 2 && s.hitFrame <= 3 &&
                     now >= e.punchCdUntil) {
-                  var pcx = s.wolf.x + s.hitDir * H * 0.11;
+                  var pcx = s.wolf.x + s.hitDir * H * 0.16; // v130 alcance 0.26H
                   var pcy = solesPx - H * 0.25;
                   if (pcx + H * 0.10 > b.x0 && pcx - H * 0.10 < b.x1 &&
                       pcy + H * 0.15 > b.y0 && pcy - H * 0.15 < b.y1) {
-                    e.punchCdUntil = now + 460;
+                    e.punchCdUntil = now + 360;
+                    if (!s.hitSoundDone) {
+                      s.hitSoundDone = true;
+                      nbSfx('punchHit', 0.16);
+                    }
                     s.damageEnemy(e, 2,
                       Math.max(b.x0, Math.min(b.x1, pcx)), pcy, false);
                     return;
@@ -24503,7 +24651,10 @@
                 // megabeam: el rayo gigante arrasa lo que tenga
                 // enfrente a su altura, de un impacto
                 if (s.megaT >= 100 && s.megaFrame <= 2 &&
-                    e.lastMegaSeq !== s.megaSeq) {
+                    e.lastMegaSeq !== s.megaSeq &&
+                    (s.area !== 'hall' ||
+                     (b.x1 > (s.camXF || 0) * W &&
+                      b.x0 < ((s.camXF || 0) + HALL_VIEW) * W))) {
                   var beamY = s.feetY - H * 0.27;
                   var endPx = s.megaEndXF * W;
                   var loX = Math.min(s.wolf.x, endPx);
@@ -24591,7 +24742,7 @@
                         color: 0xff8a1e });
                     }
                     if (s.consoleSmoke &&
-                        s.consoleSmoke.length < 44) {
+                        s.consoleSmoke.length < nbFxCap(s, 44)) {
                       var mSm = s.add.image(sh.x,
                           FEET_HALL * H - H * 0.06,
                           s.textures.exists('rey-humo')
@@ -24627,7 +24778,7 @@
                 }
                 if (sh.magma) {
                   if (!reduceMotion && s.hotSparks &&
-                      s.hotSparks.length < 192 &&
+                      s.hotSparks.length < nbFxCap(s, 192) &&
                       Math.random() < 0.75) {
                     var trImg = s.add.image(sh.x, sh.y,
                         'spark-hot')
@@ -24684,7 +24835,7 @@
                   }
                   var smokeDur = e.kind === 'oruga' ? 3400 : 5200;
                   if (e.deadT < smokeDur && s.consoleSmoke &&
-                      s.consoleSmoke.length < 46) {
+                      s.consoleSmoke.length < nbFxCap(s, 46)) {
                     e.smokeT -= dtMs;
                     if (e.smokeT <= 0) {
                       e.smokeT = 380 + Math.random() * 320;
@@ -24924,8 +25075,10 @@
                           hatch.respawned = true;
                           hatch.x = e.x;
                           hatch.y = (e.cfg.y || 0.74) + 0.06;
-                          hatch.state = 'patrol';
+                          hatch.state = 'hatch';
                           hatch.t = 0;
+                          hatch.hatchT = 0;
+                          hatch.hatchK = 0;
                           hatch.cooldown = 700;
                           hatch.hp = hatch.cfg.hp;
                         }
@@ -25006,8 +25159,10 @@
                       o.x = coc ? coc.x : e.x;
                       o.y = 0.78;
                       o.hp = o.cfg.hp;
-                      o.state = 'patrol';
+                      o.state = 'hatch';
                       o.t = 0;
+                      o.hatchT = 0;
+                      o.hatchK = 0;
                       o.cooldown = 800 + qi * 220;
                       o.chaseOn = true;
                       spawned++;
@@ -25498,12 +25653,16 @@
                   if (e.cfg.zone === 'hive') {
                     e.baseActive = Math.abs(rdx) < 0.62 &&
                       solesYF > 0.9;
-                  } else if (hallSupportIndex(wolfX, solesYF) === 1) {
+                  } else if (hallSupportIndex(wolfX, solesYF) === 1 ||
+                      (Math.abs(rdx) < 0.56 &&
+                       solesYF > 0.82 && solesYF < 1.86 &&
+                       nbOnCamera(s, e))) {
+                    // v130 tampoco es seguro campear bajo su base
                     e.baseActive = true;
                   } else if (e.baseActive &&
-                      (wolfX < rPlat.x0 - 0.025 ||
-                       wolfX > rPlat.x1 + 0.025 ||
-                       solesYF > rPlat.y + 0.02)) {
+                      (wolfX < rPlat.x0 - 0.30 ||
+                       wolfX > rPlat.x1 + 0.30 ||
+                       solesYF > 1.90)) {
                     e.baseActive = false;
                   }
                   var rActive = canAct && e.baseActive;
@@ -25567,7 +25726,7 @@
                     var cRel = Math.atan2(
                       Math.sin(cAim - cBase),
                       Math.cos(cAim - cBase));
-                    cRel = Math.max(-0.65, Math.min(0.65, cRel));
+                    cRel = Math.max(-0.95, Math.min(0.95, cRel));
                     cTarget = cBase + cRel;
                   } else {
                     // en calma escanea su base: barrido lento
@@ -25783,8 +25942,8 @@
                     ((groundYF <= 0.80 && wolfX > 1.58) ||
                     (solesYF <= 0.80 && wolfX > 1.70));
                   var zoneCore = hiveWasp
-                    ? wolfX >= (e.cfg.minX || 0) - 0.28 &&
-                      wolfX <= (e.cfg.maxX || 4.3) + 0.28 &&
+                    ? wolfX >= (e.cfg.minX || 0) - 0.52 &&
+                      wolfX <= (e.cfg.maxX || 4.3) + 0.52 &&
                       solesYF > 0.42
                     : groundYF > 0.80 &&
                       groundYF < 1.34 && solesYF < 1.42 &&
@@ -25852,9 +26011,19 @@
                       : Math.min(wolfX - 0.34 * H / W,
                           leadX - 0.26);
                     tx = hiveWasp
-                      ? Math.max(e.cfg.minX || 0.2,
-                          Math.min(e.cfg.maxX || 4.1, tx))
+                      ? Math.max((e.cfg.minX || 0.2) - 0.06,
+                          Math.min((e.cfg.maxX || 4.1) + 0.06, tx))
                       : Math.max(0.80, Math.min(1.80, tx));
+                    // v130 si Wolf se puso a su espalda junto al
+                    // borde, el puesto salta al otro lado: gira
+                    // y se reubica, nunca queda ciega
+                    if (Math.abs(tx - wolfX) < 0.17) {
+                      tx = wolfX + (slot === 1 ? 0.26 : -0.26);
+                      if (hiveWasp) {
+                        tx = Math.max((e.cfg.minX || 0.2) - 0.06,
+                          Math.min((e.cfg.maxX || 4.1) + 0.06, tx));
+                      }
+                    }
                     var ty = chestYF -
                       (slot === 0 ? 0.50 : 0.36);
                     ty = Math.max(0.24, Math.min(
@@ -25895,14 +26064,39 @@
                     var ddy = ty - e.y;
                     return Math.sqrt(ddx * ddx + ddy * ddy);
                   };
+                  // v130 salida del capullo: se despliega
+                  // dentro de el antes de patrullar/atacar
+                  if (e.state === 'hatch') {
+                    e.hatchT = (e.hatchT || 0) + dtMs;
+                    e.hatchK = Math.min(1, e.hatchT / 780);
+                    e.dir = aDx < 0 ? -1 : 1;
+                    e.shakeX = reduceMotion ? 0
+                      : Math.sin(now / 28) * H * 0.006 *
+                        (1 - e.hatchK);
+                    e.eye.setAlpha(0.25 + 0.65 * e.hatchK);
+                    if (e.hatchK >= 1) {
+                      e.state = 'chase';
+                      e.chaseOn = true;
+                      e.t = 0;
+                      e.shakeX = 0;
+                    }
+                    return;
+                  }
                   // activación solo al llegar Wolf-07 al
                   // área: de patrulla a persecución
                   if (e.cfg.guardian) {
                     // guardiana del criadero: percha fija,
                     // avisa y dispara aguijones; agacharse
                     // (abajo+Y) los esquiva
-                    e.x += (e.cfg.x - e.x) *
-                      Math.min(1, dtMs / 260);
+                    // v130 percha viva: si Wolf pasa a su
+                    // espalda, se corre al frente y lo encara
+                    var gPerch = Math.max(
+                      (e.cfg.minX || 0.2) + 0.10,
+                      Math.min((e.cfg.maxX || 4.1) - 0.10,
+                        wolfX + (aDx < 0 ? 0.36 : -0.36)));
+                    if (!inZone) gPerch = e.cfg.x;
+                    e.x += (gPerch - e.x) *
+                      Math.min(1, dtMs / 300);
                     var gHover = e.cfg.hoverY +
                       (reduceMotion ? 0
                         : Math.sin(now / 340 + e.cfg.phase) *
@@ -25912,7 +26106,7 @@
                     e.dir = aDx < 0 ? -1 : 1;
                     e.lean = reduceMotion ? 0 : e.dir * 0.08;
                     var gRange = canAct && inZone &&
-                      Math.abs(aDx) < 0.66 && nbOnCamera(s, e);
+                      Math.abs(aDx) < 0.80 && nbOnCamera(s, e);
                     if (e.state === 'warn') {
                       e.eye.setAlpha(0.6 + 0.4 *
                         Math.abs(Math.sin(now / 85)));
@@ -25954,7 +26148,7 @@
                         e.state = 'patrol';
                         e.t = 0;
                         e.shakeX = 0;
-                        e.cooldown = 2100;
+                        e.cooldown = 1250;
                       }
                     } else {
                       e.eye.setAlpha(gRange ? 0.55 : 0.22);
@@ -26087,7 +26281,7 @@
                         sister.state === 'chase' &&
                         sister.cooldown <= 0 &&
                         (sister.cfg.slot || 0) < slot &&
-                        e.t < 2600;
+                        e.t < 1200;
                       if (canAct && e.cooldown <= 0 &&
                           !sisterBusy && !sisterFirst &&
                           e.t >= 450 && slotDist < 0.30 &&
@@ -26111,6 +26305,14 @@
                       }
                     }
                   } else if (e.state === 'warn') {
+                    // v130 cruzaste a su espalda a medio aviso:
+                    // gira, re-apunta y el aviso se alarga un
+                    // poco; no cancela el ataque
+                    if ((aDx < 0) !== !!e.aimFlip &&
+                        Math.abs(aDx) > 0.06) {
+                      e.aimFlip = aDx < 0;
+                      e.t = Math.min(e.t, 190);
+                    }
                     e.dir = aDx < 0 ? -1 : 1;
                     e.shakeX = reduceMotion ? 0
                       : Math.sin(now / 24) * H * 0.005;
@@ -26282,7 +26484,7 @@
                         e.cfg.phase * 7)));
                     e.binSparkT -= dtMs;
                     if (e.binSparkT <= 0 && s.hotSparks &&
-                        s.hotSparks.length < 190) {
+                        s.hotSparks.length < nbFxCap(s, 190)) {
                       e.binSparkT = binStage === 2
                         ? 260 + Math.random() * 220
                         : 520 + Math.random() * 420;
@@ -26332,8 +26534,10 @@
                   // al pecho donde estaba al disparar, no lo
                   // persigue. Fuera de alcance escanea lento
                   var tDx = wolfX - e.x;
-                  var tInRange = canAct &&
-                    Math.abs(tDx) < 0.36;
+                  // v130 cubre su tramo visible completo; antes
+                  // a 0.36 Wolf disparaba seguro desde fuera
+                  var tInRange = canAct && nbOnCamera(s, e) &&
+                    Math.abs(tDx) < 0.58;
                   var tPivX = e.x * W;
                   var tPivY = e.cfg.y * H;
                   var tTarget;
@@ -26372,7 +26576,7 @@
                           (s.walkVel || 0) * H * 0.16));
                       e.aimLockY = chestPx;
                     }
-                    if (e.aimT >= 700 && e.cooldown <= 0 &&
+                    if (e.aimT >= 620 && e.cooldown <= 0 &&
                         nbOnCamera(s, e) &&
                         now >= (s.nbShotTokenUntil || 0)) {
                       var tMuzX = tPivX +
@@ -26410,7 +26614,7 @@
                       e.state = 'fire';
                       e.fireT = 0;
                       e.recoilT = 260;
-                      e.cooldown = 2100;
+                      e.cooldown = 1250;
                       s.nbShotTokenUntil = now + 450;
                       nbSfx('shoot', 0.06);
                     }
@@ -26580,7 +26784,7 @@
                             s.aimT = -1; s.aimNext = 0;
                             s.shootT = -1; s.shootNext = 0;
                             s.chargeT = -1; s.chargeK = 0;
-                            s.hitT = -1; s.hitNext = false;
+                            s.hitT = -1; s.hitNext = 0;
                             s.megaT = -1; s.megaNext = 0;
                             s.crouch = 0; s.crouchFrom = 0;
                             s.crouchTo = 0; s.crouchT = 0;
@@ -27033,7 +27237,7 @@
                     if (on && s._bossFillEl) {
                       s._bossFillEl.style.width =
                         Math.max(0, Math.min(100,
-                          e.hp / 240 * 100)) + '%';
+                          e.hp / (e.cfg.hp || 150) * 100)) + '%';
                       if (s._bossNameEl) {
                         s._bossNameEl.textContent =
                           'REY DE LA CALDERA';
@@ -27076,7 +27280,7 @@
                   var bxChimY = bxSolePx - H * 0.80;
                   if (e.alive && e.state !== 'dying' &&
                       e.smokeCd <= 0 && s.consoleSmoke &&
-                      s.consoleSmoke.length < 46) {
+                      s.consoleSmoke.length < nbFxCap(s, 46)) {
                     var bxHot = e.state === 'patwarn' ||
                       e.state === 'attack' || e.hp < 132;
                     e.smokeCd = bxHot ? 260 : 430;
@@ -27107,7 +27311,7 @@
                       spin: 0.18 });
                     if (bxHot && !reduceMotion &&
                         s.hotSparks &&
-                        s.hotSparks.length < 190) {
+                        s.hotSparks.length < nbFxCap(s, 190)) {
                       var bxEm = s.add.image(bxChimX,
                           bxChimY, 'spark-hot')
                         .setDepth(3.08).setAlpha(1)
@@ -27138,7 +27342,7 @@
                   if (bxVentStage > 0 &&
                       e.state !== 'dying' &&
                       e.ventCd <= 0 && s.consoleSmoke &&
-                      s.consoleSmoke.length < 46) {
+                      s.consoleSmoke.length < nbFxCap(s, 46)) {
                     e.ventCd = bxVentStage > 1 ? 520 : 900;
                     e.ventSide = ((e.ventSide || 0) + 1) % 3;
                     var bxVentPts = [ // v124 juntas del lateral
@@ -27168,7 +27372,7 @@
                       spin: 0.35 });
                     if (bxVentStage > 1 && !reduceMotion &&
                         s.hotSparks &&
-                        s.hotSparks.length < 190) {
+                        s.hotSparks.length < nbFxCap(s, 190)) {
                       for (var bvi = 0; bvi < 3; bvi++) {
                         var bvEm = s.add.image(bxVx, bxVy,
                             'spark-hot')
@@ -27221,7 +27425,7 @@
                         peak: 0.9, color: 0xffe2a8 });
                     }
                     if (!reduceMotion && s.hotSparks &&
-                        s.hotSparks.length < 190) {
+                        s.hotSparks.length < nbFxCap(s, 190)) {
                       for (var gi = 0; gi < 18; gi++) {
                         var gSide = gi % 2 ? 1 : -1;
                         var gA = -Math.PI / 2 + gSide *
@@ -27249,7 +27453,7 @@
                       }
                     }
                     if (s.consoleSmoke &&
-                        s.consoleSmoke.length < 46) {
+                        s.consoleSmoke.length < nbFxCap(s, 46)) {
                       for (var gp = 0; gp < 8; gp++) {
                         var pSide = gp % 2 ? 1 : -1;
                         var pX = xPx + pSide * H *
@@ -27277,7 +27481,7 @@
                       }
                     }
                     if (!reduceMotion && s.debrisBits &&
-                        s.debrisBits.length < 70) {
+                        s.debrisBits.length < nbFxCap(s, 70)) {
                       for (var gd = 0; gd < 8; gd++) {
                         var dImg = s.add.image(xPx,
                             gy - H * 0.02, 'debris')
@@ -28069,7 +28273,7 @@
                         });
                     }
                     if (!reduceMotion && s.hotSparks &&
-                        s.hotSparks.length < 190 &&
+                        s.hotSparks.length < nbFxCap(s, 190) &&
                         Math.random() < 0.8) {
                       var wA = Math.random() * Math.PI * 2;
                       var wR = H * (0.34 - 0.20 * warnK);
@@ -28190,7 +28394,7 @@
                         var flTipY = bxMouthY + flDirY * flLen;
                         // brasas a lo largo de la llama
                         if (!reduceMotion && s.hotSparks &&
-                            s.hotSparks.length < 192 &&
+                            s.hotSparks.length < nbFxCap(s, 192) &&
                             Math.random() < 0.9) {
                           var fK = Math.random() * 0.85;
                           var fSx = bxMouthX + flDirX *
@@ -28220,7 +28424,7 @@
                         // el piso
                         if (flTipY > FEET_HALL * H - H * 0.06 &&
                             s.consoleSmoke &&
-                            s.consoleSmoke.length < 44 &&
+                            s.consoleSmoke.length < nbFxCap(s, 44) &&
                             Math.random() < 0.35) {
                           var fSm = s.add.image(flTipX,
                               FEET_HALL * H - H * 0.05,
@@ -28626,7 +28830,7 @@
                       e.plantT = 180;
                       nbMetalStep(0.34, 0.58);
                       if (s.consoleSmoke &&
-                          s.consoleSmoke.length < 46) {
+                          s.consoleSmoke.length < nbFxCap(s, 46)) {
                         var stPuff = s.add.image(
                             e.x * W + bxStepDir * H * 0.14,
                             bxSolePx - H * 0.02,
@@ -28937,7 +29141,7 @@
                     e.legT -= dtMs;
                     e.legFxT -= dtMs;
                     if (e.legFxT <= 0 && s.hotSparks &&
-                        s.hotSparks.length < 200) {
+                        s.hotSparks.length < nbFxCap(s, 200)) {
                       e.legFxT = e.legT < 800 ? 90 : 190;
                       for (var zsi = 0; zsi < 3; zsi++) {
                         var zsx = e.x * W + (Math.random() - 0.5) *
@@ -28961,7 +29165,7 @@
                           w: zsw });
                       }
                       if (s.consoleSmoke &&
-                          s.consoleSmoke.length < 46 &&
+                          s.consoleSmoke.length < nbFxCap(s, 46) &&
                           Math.random() < 0.55) {
                         var zsmx = e.x * W + (Math.random() - 0.5) *
                           H * 0.08;
@@ -28985,7 +29189,7 @@
                       // piernas (3 impactos normales): se
                       // arrastra vivo hasta agotarla, no cae
                       // con el primer disparo tras la explosion
-                      e.hp = 3;
+                      e.hp = 2;
                       e.state = 'crawl';
                       e.t = 0;
                       e.crawlStun = 480;
@@ -29384,7 +29588,7 @@
                     // extendida; contado, 2 por ciclo y oruga
                     if (!reduceMotion && s.consoleSmoke &&
                         (cf === 1 || cf === 3) &&
-                        s.consoleSmoke.length < 60) {
+                        s.consoleSmoke.length < nbFxCap(s, 60)) {
                       var dustX2 = e.x * W + e.dir * H *
                         (cf === 1 ? -0.115 : 0.105);
                       var dust2 = s.add.image(dustX2,
@@ -30276,6 +30480,9 @@
                         !(s.enemyKindReady &&
                           s.enemyKindReady[en2.kind])) continue;
                     var eb = s.enemyBox(en2);
+                    if (eb.x1 <= (s.camXF || 0) * s.W ||
+                        eb.x0 >= ((s.camXF || 0) +
+                          HALL_VIEW) * s.W) continue;
                     var er = sh.size * 0.22;
                     if (sh.x > eb.x0 - er && sh.x < eb.x1 + er &&
                         sh.y > eb.y0 - er && sh.y < eb.y1 + er) {
@@ -30411,15 +30618,20 @@
                   ghost.setDisplaySize(sh.size * 1.28, sh.size * 0.54);
                   s.shotGhosts.push({ img: ghost, size: sh.size, age: 0 });
                 }
+                // v130 la bola tambien muere en el borde de
+                // camara: nada de matar desde fuera del cuadro
+                var shotMinX = s.area === 'hall'
+                  ? (s.camXF || 0) * s.W : 0;
                 var shotMaxX = s.area === 'hall'
-                  ? s.W * ((s.scrap || s.hive) ? SCRAP_WW
-                      : HALL_WW) : s.W;
+                  ? ((s.camXF || 0) + HALL_VIEW) * s.W : s.W;
+                var shotMinY = s.area === 'hall'
+                  ? (s.camYF || 0) * s.H : 0;
                 var shotMaxY = s.area === 'hall'
-                  ? s.H * HALL_WH : s.H;
-                if (sh.x < -sh.size * 2.2 ||
-                    sh.x > shotMaxX + sh.size * 2.2 ||
-                    sh.y < -sh.size * 2.2 ||
-                    sh.y > shotMaxY + sh.size * 2.2) {
+                  ? ((s.camYF || 0) + HALL_VIEW) * s.H : s.H;
+                if (sh.x < shotMinX - sh.size * 0.4 ||
+                    sh.x > shotMaxX + sh.size * 0.4 ||
+                    sh.y < shotMinY - sh.size * 0.4 ||
+                    sh.y > shotMaxY + sh.size * 0.4) {
                   sh.ball.destroy();
                   sh.tail.destroy();
                   sh.flare.destroy();
@@ -31162,16 +31374,59 @@
               img.setDisplaySize(s.H * pkSize[0],
                 s.H * pkSize[1]);
               var toward = s.wolf && s.wolf.x < x ? -1 : 1;
+              // v130 recompensas con arco al centro visible:
+              // nunca aterrizan bajo joystick ni botones
+              var pkVx = null, pkVy = null;
+              var bigReward = kind === 'nucleo' ||
+                kind === 'taladro' || kind === 'lata';
+              if (!opts.fixed && s.area === 'hall' &&
+                  (bigReward || kind === 'medkit' ||
+                   kind === 'double' || kind === 'battery')) {
+                var camL = s.camXF || 0;
+                var frac = bigReward ? 0.50
+                  : 0.42 + Math.random() * 0.16;
+                var targetXf = camL + HALL_VIEW * frac;
+                var dangerZones = [];
+                if (s.scrap && !s.incinerator) {
+                  dangerZones = [[1.30, 2.36],
+                    [SCRAP_HOLE.x0 - 0.04, SCRAP_HOLE.x1 + 0.04]];
+                } else if (s.incinerator && !s.chimera) {
+                  dangerZones = [[INC_PIT.x0 - 0.04,
+                    INC_PIT.x1 + 0.04]];
+                }
+                dangerZones.forEach(function (dz) {
+                  if (targetXf > dz[0] && targetXf < dz[1]) {
+                    targetXf = Math.abs(targetXf - dz[0]) <
+                      Math.abs(targetXf - dz[1])
+                      ? dz[0] : dz[1];
+                  }
+                });
+                var flightT = bigReward ? 1.0 : 0.82;
+                var groundY0 = FEET_HALL * s.H - s.H * 0.062;
+                pkVx = (targetXf * s.W - x) / flightT;
+                pkVy = ((groundY0 - y) -
+                  0.5 * s.H * 1.55 * flightT * flightT) /
+                  flightT;
+              }
+              if (bigReward && !opts.fixed && s.nbBanner) {
+                s.nbBanner(kind === 'nucleo'
+                  ? '¡NÚCLEO DE MAGMA!'
+                  : kind === 'taladro'
+                  ? '¡TALADRO AGUIJÓN!' : '¡ACEITE DORADO!',
+                  'RECOGELO EN EL CENTRO');
+              }
               s.scrapPickups.push({
                 kind: kind, img: img, glow: glow,
                 shadow: shadow, x: x, y: y,
                 vx: opts.fixed ? 0
+                  : pkVx != null ? pkVx
                   : kind === 'medkit'
                   ? toward * s.H * 0.34
                   : kind === 'lata'
                   ? toward * s.H * 0.30
                   : (Math.random() - 0.5) * s.H * 0.20,
                 vy: opts.fixed ? 0
+                  : pkVy != null ? pkVy
                   : kind === 'lata' ? -s.H * 0.72
                   : -s.H * 0.44,
                 age: opts.fixed ? 1000 : 0, bounces: 0,
@@ -31771,7 +32026,7 @@
                 });
                 // chispas mientras se juntan
                 if (inZone && grp.t > 1200 && grp.sparkT <= 0 &&
-                    s.hotSparks && s.hotSparks.length < 200) {
+                    s.hotSparks && s.hotSparks.length < nbFxCap(s, 200)) {
                   grp.sparkT = 130;
                   var sp = grp.parts[Math.floor(
                     Math.random() * grp.parts.length)];
@@ -31803,7 +32058,7 @@
                   // aguantando mucho (10); el zombie vuelve
                   // arrastrandose debil (2), como siempre
                   e.hp = e.kind === 'zombo' ? 3
-                    : e.kind === 'quimera' ? 10 : 2;
+                    : e.kind === 'quimera' ? 6 : 2;
                   e.crawl = e.kind !== 'quimera' &&
                     e.kind !== 'zombo';
                   e.legT = -1;
@@ -32857,7 +33112,7 @@
               // ---- brasas y resplandor calido sobre Wolf-07
               s.incEmberT = (s.incEmberT || 0) - dtMs;
               if (s.incEmberT <= 0 && s.hotSparks &&
-                  s.hotSparks.length < 170) {
+                  s.hotSparks.length < nbFxCap(s, 170)) {
                 s.incEmberT = reduceMotion ? 520 : 190;
                 var mouths = [1.26, 2.03, 3.17, 3.94,
                   2.94, INC_VENTS[0], INC_VENTS[1],
@@ -33012,7 +33267,7 @@
               // ---- brasas y resplandor calido sobre Wolf-07
               s.incEmberT = (s.incEmberT || 0) - dtMs;
               if (s.incEmberT <= 0 && s.hotSparks &&
-                  s.hotSparks.length < 170) {
+                  s.hotSparks.length < nbFxCap(s, 170)) {
                 s.incEmberT = reduceMotion ? 520 : 190;
                 var mouths = [1.26, 2.03, 3.17, 3.94,
                   CHIMERA_VENTS[0], CHIMERA_VENTS[1]];
@@ -33227,7 +33482,7 @@
               jumpQueued = false;
               jumpHeld = false;
               jumpTouch = null;
-              hitQueuedAt = 0;
+              nbClearHitInput();
               stompQueuedAt = 0;
               resetShootInput();
               resetGuardInput();
@@ -33283,11 +33538,10 @@
                 e.cfg.floor === 'chimera' ? 'chimera'
                 : e.cfg.floor === 'incinerator');
               var cands = [];
+              // v130 solo bultos reales: nada de nacer en
+              // piso abierto desplazado del bulto
               bultos.forEach(function (bx) {
                 cands.push(bx);
-                if (bultos.length === 1) {
-                  cands.push(bx - 0.42, bx + 0.42);
-                }
               });
               var bulto = cands[0], bestScore = -99;
               cands.forEach(function (bx) {
@@ -33388,7 +33642,7 @@
                   var dw = H * (0.05 + Math.random() * 0.05) *
                     (big ? 1.4 : 1);
                   dust.setDisplaySize(dw, dw);
-                  if (s.consoleSmoke.length < 46) {
+                  if (s.consoleSmoke.length < nbFxCap(s, 46)) {
                     s.consoleSmoke.push({ img: dust, x: dx,
                       y: dy, vx: H * 0.02, vy: -H * 0.15,
                       age: 0, life: 1600, w0: dw,
@@ -33398,7 +33652,7 @@
                   }
                 }
               }
-              if (s.debrisBits && s.debrisBits.length < 70) {
+              if (s.debrisBits && s.debrisBits.length < nbFxCap(s, 70)) {
                 for (var bi = 0; bi < (big ? 10 : 6); bi++) {
                   var bx2 = bulto * W +
                     (Math.random() - 0.5) * H *
@@ -33504,7 +33758,7 @@
                     .setRotation(Math.random() * 6.28);
                   var dw = H * (0.05 + Math.random() * 0.05);
                   dust.setDisplaySize(dw, dw);
-                  if (s.consoleSmoke.length < 46) {
+                  if (s.consoleSmoke.length < nbFxCap(s, 46)) {
                     s.consoleSmoke.push({ img: dust, x: dx,
                       y: dy, vx: H * 0.02, vy: -H * 0.15,
                       age: 0, life: 1600, w0: dw,
@@ -33514,7 +33768,7 @@
                   }
                 }
               }
-              if (s.debrisBits && s.debrisBits.length < 70) {
+              if (s.debrisBits && s.debrisBits.length < nbFxCap(s, 70)) {
                 for (var bi = 0; bi < 6; bi++) {
                   var bx2 = bulto * W +
                     (Math.random() - 0.5) * H * 0.16;
@@ -34397,7 +34651,7 @@
                   // negro de la transición)
                   if (!reduceMotion && !s.doorExitPhase &&
                       s.consoleSmoke &&
-                      s.consoleSmoke.length < 40 && s.W) {
+                      s.consoleSmoke.length < nbFxCap(s, 40) && s.W) {
                     for (var di = 0; di < 3; di++) {
                       var dust = s.add.image(
                         rnd(door.D.x0, door.D.x1) * s.W,
@@ -35740,7 +35994,7 @@
               s.aimT = -1; s.aimNext = 0;
               s.chargeT = -1; s.chargeK = 0; s.megaT = -1; s.megaNext = 0;
               s.bPending = false; s.bPendingT = 0; s.bPendingAt = 0;
-              s.hitT = -1; s.hitNext = false;
+              s.hitT = -1; s.hitNext = 0;
               s.guardPhase = 0; s.guardT = 0;
               s.guardCrouch = false;
               s.crouch = 0; s.crouchFrom = 0;
@@ -36586,7 +36840,7 @@
                 // una hebra ocasional ya frío; con tope para que no
                 // se acumule en el teléfono
                 s.doorSmokeT -= delta;
-                if (s.doorSmokeT <= 0 && s.consoleSmoke.length < 30) {
+                if (s.doorSmokeT <= 0 && s.consoleSmoke.length < nbFxCap(s, 30)) {
                   s.doorSmokeT = s.doorRuinT < 1500 ? rnd(180, 300)
                     : s.doorRuinT < 4000 ? rnd(350, 550)
                     : s.doorRuinT < 9000 ? rnd(700, 1100)
@@ -36788,6 +37042,16 @@
               // volver de visibilitychange/pageshow ningun cuadro
               // teletransporta entidades; el hitstop frena el dt
               // sin frenar la lectura de toques (horas reales)
+              var nbRawDelta = delta || 16;
+              s.nbFrameEma = s.nbFrameEma == null ? nbRawDelta
+                : s.nbFrameEma * 0.92 +
+                  Math.min(nbRawDelta, 80) * 0.08;
+              if (s.nbFrameEma > 27) s.nbFxLevel = 2;
+              else if (s.nbFrameEma > 21) {
+                s.nbFxLevel = Math.max(s.nbFxLevel || 0, 1);
+              } else if (s.nbFrameEma < 17.5) {
+                s.nbFxLevel = 0;
+              }
               delta = Math.max(0, Math.min(delta || 16, 50));
               var nbNow = performance.now();
               if (nbNow < nbHitstopUntil) delta *= 0.07;
@@ -36850,7 +37114,7 @@
                 s.nbTrailT -= delta;
                 if (nbDash && !reduceMotion &&
                     s.nbTrailT <= 0 && s.wolf.alpha > 0) {
-                  s.nbTrailT = 42;
+                  s.nbTrailT = s.nbFxLevel >= 2 ? 110 : s.nbFxLevel === 1 ? 70 : 42;
                   var nbSlot = s.nbMicroGhosts[s.nbMicroNext];
                   s.nbMicroNext =
                     (s.nbMicroNext + 1) % s.nbMicroGhosts.length;
@@ -37110,9 +37374,7 @@
               // voltereta en el aire) sale al instante de
               // apretarlo (más abajo); si no salió (agachado,
               // cubierto o recibiendo daño), el toque se descarta
-              if (hitQueuedAt && performance.now() - hitQueuedAt > 240) {
-                hitQueuedAt = 0;
-              }
+              nbPruneHitInput(); // v130 cola X caduca por reloj real
               if (stompQueuedAt &&
                   performance.now() - stompQueuedAt > 240) {
                 stompQueuedAt = 0;
@@ -37130,7 +37392,7 @@
               if (s.doorExitPhase > 0) {
                 jumpQueued = false;
                 shootEvents.length = 0;
-                hitQueuedAt = 0;
+                nbClearHitInput();
                 stompQueuedAt = 0;
                 if (s.updateDoorExit) s.updateDoorExit(delta);
                 if (s.updateEnergyPickups) {
@@ -37481,7 +37743,7 @@
                 s.chargeT = -1; s.chargeK = 0;
                 s.megaT = -1; s.megaNext = 0;
                 s.bPending = false; s.bPendingT = 0; s.bPendingAt = 0;
-                s.hitT = -1; s.hitNext = false;
+                s.hitT = -1; s.hitNext = 0;
                 s.falling = false; s.fallVY = 0; s.jumpAir = 0;
                 s.crouch = 0; s.crouchFrom = 0;
                 s.crouchTo = 0; s.crouchT = 0;
@@ -37496,7 +37758,7 @@
               if (s.deathT >= 0) {
                 jumpQueued = false;
                 shootEvents.length = 0;
-                hitQueuedAt = 0;
+                nbClearHitInput();
                 stompQueuedAt = 0;
                 s.deathT += Math.min(delta, 50);
                 if (s.deathT >= DEATH_TOTAL + REVIVE_MS &&
@@ -38010,7 +38272,7 @@
                 // toque se pierde, como en la reacción al daño
                 jumpQueued = false;
                 shootEvents.length = 0;
-                hitQueuedAt = 0;
+                nbClearHitInput();
                 stompQueuedAt = 0;
                 s.shieldBreakT += Math.min(delta, 50);
                 if (s.shieldBreakT >= SHIELD_BREAK_TOTAL) {
@@ -38074,7 +38336,7 @@
                 // actúan al recuperarse, como siempre)
                 jumpQueued = false;
                 nbRetainShootBuffer(); // v115 buffer disparo
-                hitQueuedAt = 0;
+                nbClearHitInput();
                 stompQueuedAt = 0;
                 s.hurtT += Math.min(delta, 50);
                 if (s.hurtT >= HURT_TOTAL) {
@@ -38212,7 +38474,7 @@
               var guardWant = guardHeld && !s.guardBrokenLatch &&
                 !guardAirLatch;
               var guardCrouchIntent = keyDown ||
-                (joyY > 0.42 && joyY >= Math.abs(joyX) * 0.8);
+                nbCrouchIntent();
               // la guardia agachada se sostiene solo con la
               // palanca abajo e Y apretado; la parada, solo con Y
               var guardHoldWant = guardWant &&
@@ -38245,7 +38507,7 @@
                 // mantener B; ahora la gasta el escudo si se levanta
                 s.chargeT = -1; s.chargeK = 0;
                 s.chargeShotRoot = false; s.rootShootNext = 0;
-                s.hitT = -1; s.hitNext = false;
+                s.hitT = -1; s.hitNext = 0;
                 s.shootSpawnPending = false;
                 s.smokePending = false;
                 var guardInKey = s.wolf.texture.key;
@@ -38271,7 +38533,7 @@
                 // bajar la guardia, no se pierde
                 jumpQueued = false;
                 nbRetainShootBuffer();
-                hitQueuedAt = 0;
+                nbClearHitInput();
                 stompQueuedAt = 0;
                 // el escudo gasta energía mientras está arriba
                 // (levantándose o completo; disipándose ya no).
@@ -38746,7 +39008,7 @@
                   s.jumpT = JUMP_TOTAL - JUMP_MS[5];
                   // polvo del aterrizaje (v39): los propulsores
                   // levantan el polvo del piso al plantar
-                  if (s.consoleSmoke && s.consoleSmoke.length < 44) {
+                  if (s.consoleSmoke && s.consoleSmoke.length < nbFxCap(s, 44)) {
                     for (var di3 = 0; di3 < 5; di3++) {
                       var dSide = di3 % 2 ? 1 : -1;
                       var dX = s.wolf.x + dSide * s.H *
@@ -38791,7 +39053,7 @@
                 if (s.aimT < 0) {
                   s.shootT = -1; s.shootNext = 0;
                   s.chargeT = -1; s.chargeK = 0;
-                  s.hitT = -1; s.hitNext = false;
+                  s.hitT = -1; s.hitNext = 0;
                   s.megaT = -1; s.megaNext = 0;
                 }
                 s.crouch = 0; s.crouchFrom = 0;
@@ -38804,9 +39066,9 @@
                 s.prevSolesYF = s.hallGroundYF;
               }
               var aimUpIntent = keyUp ||
-                (joyY < -0.42 && -joyY >= Math.abs(joyX) * 0.8);
+                nbAimUpIntent();
               var aimDownIntent = keyDown ||
-                (joyY > 0.42 && joyY >= Math.abs(joyX) * 0.8);
+                nbCrouchIntent();
               var startAim = function (dir) {
                 s.aimT = 0;
                 s.aimWallAt = performance.now(); // v129
@@ -38872,7 +39134,7 @@
                   s.aimT = -1; s.aimNext = 0;
                   s.chargeT = -1; s.chargeK = 0;
                   s.chargeShotRoot = false; s.rootShootNext = 0;
-                  s.hitT = -1; s.hitNext = false;
+                  s.hitT = -1; s.hitNext = 0;
                   // saltar cancela el agacharse: la preparación
                   // del cuadro 1 ya es la agachada del salto
                   s.crouch = 0; s.crouchFrom = 0;
@@ -38933,7 +39195,7 @@
                 s.shootT = -1; s.shootNext = 0;
                 s.chargeT = -1; s.chargeK = 0;
                 s.chargeShotRoot = false; s.rootShootNext = 0;
-                s.hitT = -1; s.hitNext = false;
+                s.hitT = -1; s.hitNext = 0;
                 s.crouch = 0; s.crouchFrom = 0;
                 s.crouchTo = 0; s.crouchT = 0;
                 s.shootSpawnPending = false;
@@ -38948,7 +39210,7 @@
               if (s.stompT >= 0) {
                 jumpQueued = false;
                 nbRetainShootBuffer(); // v115 buffer disparo
-                hitQueuedAt = 0;
+                nbClearHitInput();
                 stompQueuedAt = 0;
                 var stompDtMs = Math.min(delta, 50);
                 var stompDt = stompDtMs / 1000;
@@ -39134,8 +39396,8 @@
               if (hitQueuedAt && s.aimT < 0 &&
                   s.jumpT >= JUMP_MS[0] &&
                   s.jumpT < JUMP_TOTAL - JUMP_MS[5]) {
-                s.hitPunchAt = hitQueuedAt;
-                hitQueuedAt = 0;
+                s.hitPunchAt = hitTapQueue.shift() || hitQueuedAt;
+                nbClearHitInput();
                 s.jumpT = -1;
                 s.flipT = 0;
                 s.flipFrame = 1;
@@ -39167,7 +39429,7 @@
                 // X en pleno giro no hace nada: el toque se
                 // descarta para que tampoco salga como golpe
                 // al aterrizar
-                hitQueuedAt = 0;
+                nbClearHitInput();
                 s.flipT += Math.min(delta, 50);
                 if (s.flipT >= FLIP_TOTAL) {
                   s.flipT = -1;
@@ -39309,6 +39571,22 @@
               // empujar la palanca, el toque espera en cola y el
               // disparo sale en cuanto apunta, todavía en el aire.
               nbPruneShootEvents(s); // v129 toques viejos fuera
+              // v130 ninguna cola B vive tras un tiron: caduca
+              // desde el toque real, sin renovarse al refire
+              if (s.shootNext > 0 && s.shootNextAt &&
+                  performance.now() - s.shootNextAt > 900) {
+                s.shootNext = 0; s.rootShootNext = 0;
+              }
+              if (s.megaNext > 0 && s.megaNextAt &&
+                  performance.now() - s.megaNextAt > 900) {
+                s.megaNext = 0;
+              }
+              if (s.bPending && !shootHeld &&
+                  s.bPendingAt &&
+                  performance.now() - s.bPendingAt > 900) {
+                s.bPending = false; s.bPendingT = 0;
+                s.bPendingAt = 0;
+              }
               while (shootEvents.length && !shootEvents[0].down &&
                      s.bIgnoreRelease > 0) {
                 shootEvents.shift();
@@ -39749,7 +40027,7 @@
                   // de preparación los propulsores levantan el
                   // polvo del piso hacia los lados
                   if (jFrame === 2 && s.prevJumpFrame === 1 &&
-                      s.consoleSmoke && s.consoleSmoke.length < 44) {
+                      s.consoleSmoke && s.consoleSmoke.length < nbFxCap(s, 44)) {
                     var groundPx = (hallAir ? s.jumpFromYF * s.H
                       : s.feetY);
                     for (var ti3 = 0; ti3 < 6; ti3++) {
@@ -39945,7 +40223,7 @@
               // cancela la carga (sin disparar), y en pleno
               // megabeam A, X e Y esperan a que el rayo termine.
               var crouchIntent = keyDown ||
-                (joyY > 0.42 && joyY >= Math.abs(joyX) * 0.8);
+                nbCrouchIntent();
               var SHOOT_MS = [70, 70, 110, 85, 90, 80];
               var SHOOT_TOTAL = 505;
               // entra el cuadro 3 (destello): nace la bola
@@ -40088,8 +40366,11 @@
                   // en el pasillo el rayo llega hasta el borde:
                   // las puertas del pasillo no se rompen y las
                   // consolas del laboratorio quedan atrás
-                  s.megaEndXF = s.megaDir > 0
-                      ? (s.scrap ? SCRAP_WW : HALL_WW) + 0.06 : -0.06;
+                  // v130 el rayo muere en el borde de camara:
+                  // nunca limpia enemigos que no se ven
+                  var megaCamL = s.camXF || 0;
+                  var megaCamR = megaCamL + HALL_VIEW;
+                  s.megaEndXF = s.megaDir > 0 ? megaCamR : megaCamL;
                 } else if (s.megaDir > 0) {
                   // hasta la puerta si está enfrente: el haz pega
                   // en la hoja cerrada (o apenas levantándose) y la
@@ -40325,11 +40606,13 @@
                       (s.energy || 0) >= 0.999) {
                     // mantuvo B en cola con la barra ya llena:
                     // megabeam en cuanto haya hueco
-                    s.megaNext++;
+                    s.megaNext = Math.min(1, s.megaNext + 1);
+                    s.megaNextAt = bev.at;
                   } else {
                     // esperar en cola no suma ENERGY; la bola
                     // normal tampoco la gasta
-                    s.shootNext++;
+                    s.shootNext = Math.min(3, s.shootNext + 1);
+                    s.shootNextAt = bev.at;
                     if (pendMs >= CHARGE_ROOT_MS) {
                       s.rootShootNext++;
                     }
@@ -40512,16 +40795,21 @@
               // megabeam X no interrumpe el rayo (el toque caduca)
               // Un toque, un golpe; otro toque en pleno golpe deja
               // el siguiente en cola y sale en cuanto termina este.
-              var HIT_MS = [90, 60, 120, 90, 80];
-              var HIT_TOTAL = 440;
-              if (hitQueuedAt && hitQueuedAt !== s.hitPunchAt) {
+              var HIT_MS = [55, 55, 90, 70, 60];
+              var HIT_TOTAL = 330;
+              var HIT_CANCEL_AT = 270;
+              if (hitTapQueue.length) {
                 if (s.hitT < 0 && s.megaT < 0 &&
                     s.crouch === 0 && !crouchIntent) {
-                  s.hitPunchAt = hitQueuedAt;
+                  s.hitPunchAt = hitTapQueue.shift();
+                  hitQueuedAt = hitTapQueue.length
+                    ? hitTapQueue[hitTapQueue.length - 1] : 0;
                   s.hitT = 0;
+                  s.hitSeq = (s.hitSeq || 0) + 1;
+                  s.hitSoundDone = false;
+                  s.hitStepDone = false;
                   s.hitWallAt = performance.now(); // v129
                   s.hitFrame = 1;
-                  s.hitNext = false;
                   var hitPush = Math.abs(joyX) > 0.16 ? joyX : keyDir;
                   s.hitDir = Math.abs(s.walkVel) > 0.08
                     ? (s.walkVel < 0 ? -1 : 1)
@@ -40578,23 +40866,56 @@
                   s.chargeT = -1; s.chargeK = 0;
                   s.chargeShotRoot = false; s.rootShootNext = 0;
                 } else if (s.hitT >= 0) {
-                  s.hitPunchAt = hitQueuedAt;
-                  s.hitNext = true;
+                  while (hitTapQueue.length &&
+                      s.hitNext < 2) {
+                    s.hitPunchAt = hitTapQueue.shift();
+                    s.hitNext++;
+                  }
+                  if (s.hitNext >= 2) hitTapQueue.length = 0;
+                  hitQueuedAt = hitTapQueue.length
+                    ? hitTapQueue[hitTapQueue.length - 1] : 0;
                 }
               }
               if (s.hitT >= 0) {
+                var prevHitT = s.hitT;
                 s.hitT = Math.max(s.hitT + Math.min(delta, 50),
                   s.hitWallAt
                     ? performance.now() - s.hitWallAt : 0);
-                if (s.hitT >= HIT_TOTAL) {
-                  if (s.hitNext && s.crouch === 0 && !crouchIntent) {
+                // v130 paso de avance al golpear parado y sonido
+                // de puno al aire al salir el cuadro que pega
+                if (!s.hitStepDone && prevHitT < 55 &&
+                    s.hitT >= 55) {
+                  s.hitStepDone = true;
+                  if (Math.abs(s.walkVel || 0) < 0.18 &&
+                      s.jumpT < 0 && !s.falling) {
+                    s.wolfXF = Phaser.Math.Clamp(
+                      s.wolfXF + s.hitDir * 0.018,
+                      WALK_MIN, WALK_MAX);
+                    s.walkVel = s.hitDir * 0.16;
+                  }
+                  nbSfx('punchMiss', 0.10);
+                }
+                var hitCancelWant = s.hitT >= HIT_CANCEL_AT &&
+                  (s.hitNext > 0 || jumpQueued || jumpHeld ||
+                   Math.abs(joyX) > 0.42 || keyDir ||
+                   shootEvents.length);
+                if (s.hitT >= HIT_TOTAL || hitCancelWant) {
+                  if (s.hitNext > 0 && s.crouch === 0 &&
+                      !crouchIntent) {
+                    s.hitNext--;
                     s.hitT = 0;
                     s.hitWallAt = performance.now();
-                    s.hitNext = false;
-                    s.hitDir = s.wolf.flipX ? -1 : 1;
+                    s.hitSeq = (s.hitSeq || 0) + 1;
+                    s.hitSoundDone = false;
+                    s.hitStepDone = false;
+                    var nextHitPush =
+                      Math.abs(joyX) > 0.16 ? joyX : keyDir;
+                    s.hitDir = nextHitPush
+                      ? (nextHitPush < 0 ? -1 : 1)
+                      : (s.wolf.flipX ? -1 : 1);
                   } else {
                     s.hitT = -1;
-                    s.hitNext = false;
+                    s.hitNext = 0;
                     // si quedó en solo-piernas, vuelve el cuadro
                     // completo de caminar/correr de inmediato
                     var hitEndKey = s.wolf.texture.key;
@@ -40664,7 +40985,7 @@
                   s.shootT = -1; s.shootNext = 0;
                   s.aimNext = 0;
                   s.chargeT = -1; s.chargeK = 0;
-                  s.hitT = -1; s.hitNext = false;
+                  s.hitT = -1; s.hitNext = 0;
                 }
                 // frena el caminado sin tirón y se planta a agacharse
                 s.walkVel += (0 - s.walkVel) * Math.min(1, delta / 75);
@@ -40717,7 +41038,15 @@
               // Como es el mismo sprite en el mismo canvas, corriendo
               // pasa por detrás de la pila de chatarra y del primer
               // plano y lleva la misma luz del laboratorio.
-              var dir = Math.abs(joyX) > 0.16 ? joyX : keyDir;
+              // v130 fuerza radial: diagonal natural a fondo corre;
+              // solo vertical dominante (apuntar/agachar) no empuja
+              var stickMag = Math.min(1, Math.sqrt(
+                joyX * joyX + joyY * joyY));
+              var dir = Math.abs(joyX) > 0.16
+                ? (joyX < 0 ? -1 : 1) *
+                  (nbAimUpLatch || nbCrouchLatch
+                    ? Math.abs(joyX) : stickMag)
+                : keyDir;
               // CARGANDO NO SE MUEVE: mientras carga (chargeT) y
               // durante el disparo que salió de mantener B
               // (chargeShotRoot: bola tras cargar o megabeam),
@@ -40759,8 +41088,8 @@
               // vuelve a caminar; en medio se queda como iba, sin
               // parpadear entre animaciones si el dedo tiembla
               var push = Math.abs(dir);
-              if (push >= 0.84) s.runTarget = 1;
-              else if (push < 0.70) s.runTarget = 0;
+              if (push >= 0.78) s.runTarget = 1;
+              else if (push < 0.62) s.runTarget = 0;
               var runStep = Math.min(delta, 50) / 260;
               if (s.runBlend < s.runTarget) {
                 s.runBlend = Math.min(s.runTarget, s.runBlend + runStep);
@@ -40772,13 +41101,18 @@
               // a la palanca y del 75% al borde acelera hasta
               // correr (~1.55× la velocidad plena de caminar)
               var velTarget = dir;
-              if (push > 0.75) {
+              if (push > 0.68) {
                 velTarget = (dir < 0 ? -1 : 1) *
-                  (0.75 + (push - 0.75) / 0.25 * 0.80);
+                  (0.68 + (push - 0.68) / 0.32 * 0.87);
               }
               // la velocidad persigue a la palanca con inercia suave;
               // al soltar frena un poco más rápido, sin clavarse
-              var easeMs = dir ? 120 : 75;
+              // v130 frenada de giro: invertir a velocidad frena
+              // fuerte y luego acelera, sin deslizarse de largo
+              var turning = dir && s.walkVel &&
+                ((dir < 0) !== (s.walkVel < 0)) &&
+                Math.abs(s.walkVel) > 0.22;
+              var easeMs = turning ? 52 : dir ? 105 : 70;
               s.walkVel += (velTarget - s.walkVel) * Math.min(1, delta / easeMs);
               if (!dir && Math.abs(s.walkVel) < 0.04) s.walkVel = 0;
               if (s.walkVel && s.aimT < 0) {
@@ -40797,19 +41131,20 @@
                 // palanca suave = pasos cortos y lentos, palanca
                 // plena = zancada plena, siempre plantando el pie
                 // donde el avance lo deja. Correr no se toca
+                // v130 cadencia unica caminar/correr atada al
+                // avance real: zancada crece con runBlend y la
+                // fase no se reinicia al cambiar de hoja
+                var strideH = 0.19 + 0.11 * runE;
                 var walkCycles = Math.abs(s.walkVel) * 0.30 *
-                  s.W / (s.H * 0.19);
-                s.wolf.anims.timeScale = running
-                  ? 0.85 + 0.30 * runE
-                  : Math.max(0.18, Math.min(1.25,
-                      walkCycles * 5 / 11));
+                  s.W / (s.H * strideH);
+                s.wolf.anims.timeScale = Math.max(0.18,
+                  Math.min(1.38, walkCycles /
+                    (running ? 15 / 6 : 11 / 5)));
                 // fase en ciclos sincronizada con la animación
                 // que se ve (caminar: 5 cuadros a la cadencia de
                 // arriba; correr 15/6 como siempre), para que el
                 // rebote caiga en las pisadas y no a destiempo
-                s.walkPhase += (delta / 1000) *
-                  (running ? (15 / 6) * s.wolf.anims.timeScale
-                           : walkCycles);
+                s.walkPhase += (delta / 1000) * walkCycles;
                 // avanza entre las computadoras (izquierda) y la
                 // puerta (derecha), sin pasar de ninguno de los dos
                 s.wolfXF = Phaser.Math.Clamp(
@@ -40893,11 +41228,11 @@
                 var moveAnim = running ? 'correr' : 'caminar';
                 if (!s.wolf.anims.isPlaying || !s.wolf.anims.currentAnim ||
                     s.wolf.anims.currentAnim.key !== moveAnim) {
-                  s.wolf.play(moveAnim);
-                  // al (re)entrar a caminar la animación arranca
-                  // en su cuadro 1: la fase del rebote arranca
-                  // con ella, en la pisada, sin desfase
-                  if (moveAnim === 'caminar') s.walkPhase = 0;
+                  var moveFrames = running ? 6 : 5;
+                  var moveStart = Math.floor(
+                    ((s.walkPhase % 1) + 1) % 1 * moveFrames);
+                  s.wolf.play({ key: moveAnim,
+                    startFrame: moveStart });
                 }
               } else if (s.hitT >= 0) {
                 // golpeando parado: el cuadro completo de golpe en
@@ -41413,7 +41748,7 @@
           nbLockControl('transition'); // v115
           keyDown = false; keyUp = false;
           jumpQueued = false; jumpHeld = false; jumpPointer = null;
-          hitQueuedAt = 0;
+          nbClearHitInput();
           resetShootInput();
           resetGuardInput();
           joyReset();
