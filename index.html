@@ -8,7 +8,7 @@
          bóveda (la bóveda nunca guarda el index). La meta no
          sustituye una cabecera HTTP real: la confirmación de
          qué versión corre el teléfono es el indicador visible
-         v128 en la carga, la descarga y el panel PRUEBA. -->
+         v129 en la carga, la descarga y el panel PRUEBA. -->
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
@@ -28,7 +28,7 @@
       //  · UNA sola fuente de versión: NB_EMBEDDED de aquí; el
       //    juego deriva GAME_VERSION y el indicador visible de
       //    esta constante. Al subir versión: esta constante,
-      //    data:application/json;base64,eyJ2ZXJzaW9uIjoxMjh9 y las etiquetas vNN del HTML.
+      //    data:application/json;base64,eyJ2ZXJzaW9uIjoxMjl9 y las etiquetas vNN del HTML.
       //  · Doble chequeo en paralelo, tope 4 s: nb-version.json
       //    sin caché Y la cabecera del propio documento fresco
       //    (Range de 8 KB, sin bajar el juego entero). Manda el
@@ -46,7 +46,7 @@
       //  · En la tarjeta (blob:/data:) no se auto-navega: ahí la
       //    versión nueva la tiene que servir el visor al abrir.
       (function () {
-        var NB_EMBEDDED = 128;
+        var NB_EMBEDDED = 129;
         window.__NB_EMBEDDED = NB_EMBEDDED;
         var settled = false;
         var resolveGate;
@@ -203,11 +203,11 @@
           var opts = { cache: 'no-store',
                        signal: ctl ? ctl.signal : undefined };
           // v125: si el documento va incrustado en un solo
-          // archivo, data:application/json;base64,eyJ2ZXJzaW9uIjoxMjh9 llega como data:
+          // archivo, data:application/json;base64,eyJ2ZXJzaW9uIjoxMjl9 llega como data:
           // URI; pegarle ?ts=... corrompia el base64 y cada
           // carga tiraba ERR_INVALID_URL en consola. El
           // anti-cache solo va en rutas http(s) reales
-          var nbVerUrl = 'data:application/json;base64,eyJ2ZXJzaW9uIjoxMjh9';
+          var nbVerUrl = 'data:application/json;base64,eyJ2ZXJzaW9uIjoxMjl9';
           if (!/^(data|blob):/.test(nbVerUrl)) {
             nbVerUrl += '?ts=' + Date.now();
           }
@@ -399,17 +399,17 @@
       <div class="boot-bar" aria-hidden="true"><i></i></div>
       <p class="boot-step" id="bootStep" hidden></p>
       <button class="boot-retry" id="bootRetry" type="button" hidden>Reintentar</button>
-      <p class="nb-version" aria-hidden="true">v128</p>
+      <p class="nb-version" aria-hidden="true">v129</p>
     </div>
-<script src="assets/v128-1.js"></script>
-<script src="assets/v128-2.js"></script>
-<script src="assets/v128-3.js"></script>
-<script src="assets/v128-4.js"></script>
-<script src="assets/v128-5.js"></script>
-<script src="assets/v128-6.js"></script>
-<script src="assets/v128-7.js"></script>
-<script src="assets/v128-8.js"></script>
-<script src="assets/v128-9.js"></script>
+<script src="assets/v129-1.js"></script>
+<script src="assets/v129-2.js"></script>
+<script src="assets/v129-3.js"></script>
+<script src="assets/v129-4.js"></script>
+<script src="assets/v129-5.js"></script>
+<script src="assets/v129-6.js"></script>
+<script src="assets/v129-7.js"></script>
+<script src="assets/v129-8.js"></script>
+<script src="assets/v129-9.js"></script>
     <script>
       (function () {
         // FIX: vigilante del arranque. Si el script principal truena
@@ -5388,7 +5388,7 @@
         <p class="download-detail" id="downloadDetail">0 de 104 recursos</p>
         <button class="download-retry" id="downloadRetry" type="button" hidden>Reintentar</button>
       </div>
-      <p class="nb-version" aria-hidden="true">v128</p>
+      <p class="nb-version" aria-hidden="true">v129</p>
     </section>
 
     <!-- Title screen: the cover video plays after the G² GAMES intro and
@@ -5406,7 +5406,7 @@
         <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 6 6"/><path d="m22 9-6 6"/></svg>
         Sonido
       </button>
-      <p class="nb-version" aria-hidden="true">v128</p>
+      <p class="nb-version" aria-hidden="true">v129</p>
     </section>
 
     <!-- Main menu: the user's artwork is the background and real buttons
@@ -6167,7 +6167,7 @@
          rápido a cada zona; los botones los crea el bloque JS
          marcado PRUEBA desde su lista de zonas -->
     <div class="test-panel" id="testPanel" aria-label="Acceso rápido de prueba a cada zona">
-      <button class="test-tag" id="testToggle" type="button" aria-expanded="false" aria-label="Abrir acceso de prueba a cada zona">PRUEBA <span class="nb-version">v128</span> &#9656;</button>
+      <button class="test-tag" id="testToggle" type="button" aria-expanded="false" aria-label="Abrir acceso de prueba a cada zona">PRUEBA <span class="nb-version">v129</span> &#9656;</button>
     </div>
 
     <script>
@@ -6472,7 +6472,7 @@
         // v84: la versión vive en UN solo lugar, NB_EMBEDDED del
         // head (de ahí sale GAME_VERSION y el indicador visible;
         // antes quedó desfasada: 82 en el documento v83). Al subir
-        // versión: NB_EMBEDDED, data:application/json;base64,eyJ2ZXJzaW9uIjoxMjh9 y las
+        // versión: NB_EMBEDDED, data:application/json;base64,eyJ2ZXJzaW9uIjoxMjl9 y las
         // etiquetas vNN del HTML, a la misma versión.
         var GAME_VERSION = 'offline-' +
           (window.__NB_EMBEDDED || 84);
@@ -11002,6 +11002,39 @@
           var now = performance.now();
           shootEvents = shootEvents.filter(function (ev) {
             return now - ev.at <= NB_BUFFER_MS;
+          });
+        }
+        // v129 RAIZ del trabado disparando arriba al panal
+        // agrietado (captura de Mauri en v128; el vigilante de
+        // bloqueos no lo destrababa): no era un bloqueo de
+        // control, era la COLA de disparo dirigido renovandose
+        // sola. queueAim no tenia tope fuera de la rama aim,
+        // el refire y startQueuedB renovaban aimNextAt (la
+        // caducidad de 900 ms nunca llegaba) y los toques de B
+        // acumulados mientras otra rama regresaba antes
+        // (salto/caida/voltereta) se reproducian todos al
+        // aterrizar, sin caducar. La rama aim regresa antes de
+        // caminar y del golpe X, asi que Wolf-07 quedaba
+        // plantado disparando arriba sin responder a la
+        // palanca; el vigilante v128 solo mira nbControlLock y
+        // aim no es bloqueo: nunca rescataba. Correccion en la
+        // causa, sin otro vigilante: 1) toques de B de mas de
+        // 900 ms caducan; 2) queueAim con tope 3 en todos sus
+        // caminos; 3) refire/startQueuedB ya no renuevan
+        // aimNextAt, la cola caduca desde el ultimo toque
+        // real; 4) aim/disparo/megabeam/golpe avanzan por
+        // reloj real, no por delta capado a 50 ms (con
+        // tirones el disparo se estiraba a segundos);
+        // 5) palanca de lado o toque X cancelan la cola.
+        function nbPruneShootEvents(sc) {
+          if (!shootEvents.length) return;
+          var now = performance.now();
+          shootEvents = shootEvents.filter(function (ev) {
+            if (now - ev.at <= 900) return true;
+            if (!ev.down && sc && sc.bIgnoreRelease > 0) {
+              sc.bIgnoreRelease--;
+            }
+            return false;
           });
         }
         var phaserState = 'idle'; // idle | loading | ready | failed
@@ -30166,6 +30199,11 @@
                         hp2.floor !== (s.hiveFloor || 0)) {
                       continue;
                     }
+                    // v129 una bola, un impacto por prop (con
+                    // taladro pegaba cada cuadro y disparaba
+                    // la explosion grande en cadena)
+                    if (sh.hitSet &&
+                        sh.hitSet.indexOf(hp2) >= 0) continue;
                     if (Math.abs(sh.x / s.W - hp2.x) < 0.13 &&
                         Math.abs(sh.y / s.H - hp2.y) < 0.13) {
                       hitP = hp2;
@@ -30173,11 +30211,12 @@
                     }
                   }
                   if (hitP) {
+                    if (sh.hitSet) sh.hitSet.push(hitP);
                     hitP.hp--;
                     hitP.shakeT = 220;
                     if (s.spawnImpactFx) {
                       s.spawnImpactFx(sh.x, sh.y,
-                        sh.fire ? 'flame' : false, false);
+                        hitP.hp <= 0, false); // v129 grande solo al romperse
                     }
                     if (hitP.hp <= 0) {
                       hitP.alive = false;
@@ -32109,7 +32148,7 @@
                     (HIVE_OIL.x0 + Math.random() *
                       (HIVE_OIL.x1 - HIVE_OIL.x0)) * s.W,
                     FEET_HALL * H - H * 0.03,
-                    'flame', 2, 0.8);
+                    false, false); // v129 no explosion mega
                 }
               }
               var onOil = floor === HIVE_OIL.floor &&
@@ -32121,7 +32160,7 @@
                 if (Math.abs(s.walkVel || 0) > 0.25 &&
                     Math.random() < 0.30 && s.spawnImpactFx) {
                   s.spawnImpactFx(s.wolfXF * s.W,
-                    FEET_HALL * H - H * 0.015, 'smoke', 1, 0.5);
+                    FEET_HALL * H - H * 0.015, false, false);
                 }
                 if ((s.oilBurnT || 0) > 0) {
                   s.oilHurtCd = (s.oilHurtCd || 0) - dtMs;
@@ -32131,7 +32170,7 @@
                     if (s.spawnImpactFx) {
                       s.spawnImpactFx(s.wolfXF * s.W,
                         FEET_HALL * H - H * 0.16,
-                        'flame', 3, 1);
+                        false, false); // v129 no explosion mega
                     }
                   }
                 }
@@ -38770,6 +38809,7 @@
                 (joyY > 0.42 && joyY >= Math.abs(joyX) * 0.8);
               var startAim = function (dir) {
                 s.aimT = 0;
+                s.aimWallAt = performance.now(); // v129
                 s.aimFrame = 1;
                 s.aimDir = dir;
                 var aimPush = Math.abs(joyX) > 0.16 ? joyX : keyDir;
@@ -39268,6 +39308,7 @@
               // al aterrizar. Si B se apretó un poco antes de
               // empujar la palanca, el toque espera en cola y el
               // disparo sale en cuanto apunta, todavía en el aire.
+              nbPruneShootEvents(s); // v129 toques viejos fuera
               while (shootEvents.length && !shootEvents[0].down &&
                      s.bIgnoreRelease > 0) {
                 shootEvents.shift();
@@ -39286,15 +39327,24 @@
               }
               if (s.aimT >= 0) {
                 var prevAimT = s.aimT;
-                s.aimT += Math.min(delta, 50);
+                // v129 dura 440 ms reales aunque el cuadro tarde
+                s.aimT = Math.max(s.aimT + Math.min(delta, 50),
+                  s.aimWallAt
+                    ? performance.now() - s.aimWallAt : 0);
                 // al entrar el cuadro 2, el de la bola disparada,
                 // nace la bola de energía: syncLighting la suelta
                 // desde la boca del cañón ya colocada en pantalla,
                 // hacia arriba, hacia abajo o agachado hacia
                 // enfrente según aimDir
                 if (prevAimT < AIM_FIRE_AT &&
-                    s.aimT >= AIM_FIRE_AT && s.aimT < AIM_TOTAL) {
+                    s.aimT >= AIM_FIRE_AT) {
                   s.shootSpawnPending = true;
+                  if (s.aimT >= AIM_TOTAL) {
+                    // la bola nace en postupdate: un cuadro en
+                    // el ultimo marco, no se pierde el disparo
+                    s.aimT = AIM_TOTAL - 1;
+                    s.aimWallAt = performance.now() - s.aimT;
+                  }
                 }
                 // RÁFAGA POR PRESIÓN en el disparo dirigido: los
                 // toques de B en pleno disparo (esta rama regresa
@@ -39308,6 +39358,13 @@
                 // shootEvents y sale como toque normal al terminar.
                 var aimIntentNow = s.aimDir === 'up'
                   ? aimUpIntent : aimDownIntent;
+                // v129 palanca de lado o X cancelan la cola;
+                // el disparo en curso termina y vuelve el control
+                if (!aimIntentNow &&
+                    (Math.abs(joyX) > 0.55 || keyDir ||
+                     hitQueuedAt)) {
+                  s.aimNext = 0;
+                }
                 if (aimIntentNow) {
                   while (shootEvents.length) {
                     if (shootEvents[0].down) {
@@ -39337,11 +39394,13 @@
                      (s.scrap && s.hallPlat >= BIN_PLAT_IDX &&
                       !s.falling))) {
                   s.aimNext--;
-                  s.aimNextAt = performance.now();
+                  // v129 NO renovar aimNextAt: caduca desde el
+                  // ultimo toque real de B
                   var refireDir = s.aimDir;
                   startAim(refireDir);
                   // entra directo al cuadro de la bola: sale ya
                   s.aimT = AIM_FIRE_AT;
+                  s.aimWallAt = performance.now() - AIM_FIRE_AT;
                   s.aimFrame = 2;
                   s.shootSpawnPending = true;
                 }
@@ -39994,6 +40053,7 @@
                 // en ráfaga entra al cuadro 2: el cañón ya está
                 // extendido y la bola sale enseguida
                 s.shootT = refire ? SHOOT_MS[0] : 0;
+                s.shootWallAt = performance.now() - s.shootT;
                 s.shootFrame = refire ? 2 : 1;
                 s.shootLooped = false;
                 s.smokePending = false;
@@ -40011,6 +40071,7 @@
                 s.energy = 0;
                 s.chargeShotRoot = true;
                 s.megaT = 0;
+                s.megaWallAt = performance.now(); // v129
                 s.megaFrame = 1;
                 s.megaHitDone = false;
                 s.megaObstacle = null;
@@ -40073,10 +40134,12 @@
               // carga si B sigue apretado) en cuanto hay hueco:
               // al terminar disparo/golpe/megabeam o, en ráfaga,
               // en cuanto la bola anterior ya salió.
-              var queueAim = function (dir) {
-                s.aimNext++;
+              var queueAim = function (dir, at) {
+                // v129 tope en todos los caminos (antes solo
+                // la rama aim lo tenia)
+                if (s.aimNext < 3) s.aimNext++;
                 s.aimNextDir = dir;
-                s.aimNextAt = performance.now();
+                s.aimNextAt = at || performance.now();
               };
               var startQueuedB = function (refire) {
                 if (s.megaNext > 0 && bCanAct) {
@@ -40098,7 +40161,7 @@
                   }
                   if (qDir === 'crouch' || bCanAct) {
                     s.aimNext--;
-                    s.aimNextAt = performance.now();
+                    // v129 sin renovar aimNextAt (ver refire)
                     if (qDir === 'front') startShoot(refire);
                     else startAim(qDir);
                     return true;
@@ -40165,6 +40228,7 @@
               //    megabeam; soltado en pleno disparo/golpe/
               //    megabeam, el toque suma a la cola y sale en
               //    cuanto la bola anterior ya salió (ráfaga)
+              nbPruneShootEvents(s); // v129 toques viejos fuera
               var bEventGuard = 0;
               while (shootEvents.length && bEventGuard++ < 32) {
                 var bev = shootEvents.shift();
@@ -40190,7 +40254,7 @@
                       s.bIgnoreRelease++;
                       startAim('up');
                     } else {
-                      queueAim('up');
+                      queueAim('up', bev.at);
                       s.bIgnoreRelease++;
                     }
                   } else if (crouchIntent && s.aimT < 0 &&
@@ -40256,7 +40320,7 @@
                       ? (s.scrap &&
                           s.hallPlat >= BIN_PLAT_IDX &&
                           !s.falling ? 'down' : 'crouch')
-                      : 'up');
+                      : 'up', bev.at);
                   } else if (pendMs >= MEGA_HOLD_MS &&
                       (s.energy || 0) >= 0.999) {
                     // mantuvo B en cola con la barra ya llena:
@@ -40317,7 +40381,9 @@
                 s.chargeFrame = chargeFrameFor(s.chargeK);
               }
               if (s.megaT >= 0) {
-                s.megaT += Math.min(delta, 50);
+                s.megaT = Math.max(s.megaT + Math.min(delta, 50),
+                  s.megaWallAt
+                    ? performance.now() - s.megaWallAt : 0);
                 // el haz llega a su blanco casi al salir: la
                 // puerta cerrada se destruye y la consola cae,
                 // una sola vez por rayo, con su efecto de impacto
@@ -40361,14 +40427,19 @@
               }
               if (s.shootT >= 0) {
                 var prevShootT = s.shootT;
-                s.shootT += Math.min(delta, 50);
+                s.shootT = Math.max(s.shootT + Math.min(delta, 50),
+                  s.shootWallAt
+                    ? performance.now() - s.shootWallAt : 0);
                 // al entrar el cuadro 3, el del destello, nace la
                 // bola de energía: syncLighting la suelta desde la
                 // boca del cañón ya colocada en pantalla
                 if (prevShootT < SHOOT_FIRE_AT &&
-                    s.shootT >= SHOOT_FIRE_AT &&
-                    s.shootT < SHOOT_TOTAL) {
+                    s.shootT >= SHOOT_FIRE_AT) {
                   s.shootSpawnPending = true;
+                  if (s.shootT >= SHOOT_TOTAL) {
+                    s.shootT = SHOOT_TOTAL - 1;
+                    s.shootWallAt = performance.now() - s.shootT;
+                  }
                 }
                 if (prevShootT < SHOOT_LOOP_AT &&
                     s.shootT >= SHOOT_LOOP_AT && !crouchIntent) {
@@ -40448,6 +40519,7 @@
                     s.crouch === 0 && !crouchIntent) {
                   s.hitPunchAt = hitQueuedAt;
                   s.hitT = 0;
+                  s.hitWallAt = performance.now(); // v129
                   s.hitFrame = 1;
                   s.hitNext = false;
                   var hitPush = Math.abs(joyX) > 0.16 ? joyX : keyDir;
@@ -40511,10 +40583,13 @@
                 }
               }
               if (s.hitT >= 0) {
-                s.hitT += Math.min(delta, 50);
+                s.hitT = Math.max(s.hitT + Math.min(delta, 50),
+                  s.hitWallAt
+                    ? performance.now() - s.hitWallAt : 0);
                 if (s.hitT >= HIT_TOTAL) {
                   if (s.hitNext && s.crouch === 0 && !crouchIntent) {
                     s.hitT = 0;
+                    s.hitWallAt = performance.now();
                     s.hitNext = false;
                     s.hitDir = s.wolf.flipX ? -1 : 1;
                   } else {
