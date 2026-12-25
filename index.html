@@ -28,7 +28,7 @@
       //  · UNA sola fuente de versión: NB_EMBEDDED de aquí; el
       //    juego deriva GAME_VERSION y el indicador visible de
       //    esta constante. Al subir versión: esta constante,
-      //    data:application/json;base64,eyJ2ZXJzaW9uIjoxMzF9Cg== y las etiquetas vNN del HTML.
+      //    data:application/json;base64,eyJ2ZXJzaW9uIjoxMzJ9Cg== y las etiquetas vNN del HTML.
       //  · Doble chequeo en paralelo, tope 4 s: nb-version.json
       //    sin caché Y la cabecera del propio documento fresco
       //    (Range de 8 KB, sin bajar el juego entero). Manda el
@@ -46,7 +46,7 @@
       //  · En la tarjeta (blob:/data:) no se auto-navega: ahí la
       //    versión nueva la tiene que servir el visor al abrir.
       (function () {
-        var NB_EMBEDDED = 131;
+        var NB_EMBEDDED = 132;
         window.__NB_EMBEDDED = NB_EMBEDDED;
         var settled = false;
         var resolveGate;
@@ -203,11 +203,11 @@
           var opts = { cache: 'no-store',
                        signal: ctl ? ctl.signal : undefined };
           // v125: si el documento va incrustado en un solo
-          // archivo, data:application/json;base64,eyJ2ZXJzaW9uIjoxMzF9Cg== llega como data:
+          // archivo, data:application/json;base64,eyJ2ZXJzaW9uIjoxMzJ9Cg== llega como data:
           // URI; pegarle ?ts=... corrompia el base64 y cada
           // carga tiraba ERR_INVALID_URL en consola. El
           // anti-cache solo va en rutas http(s) reales
-          var nbVerUrl = 'data:application/json;base64,eyJ2ZXJzaW9uIjoxMzF9Cg==';
+          var nbVerUrl = 'data:application/json;base64,eyJ2ZXJzaW9uIjoxMzJ9Cg==';
           if (!/^(data|blob):/.test(nbVerUrl)) {
             nbVerUrl += '?ts=' + Date.now();
           }
@@ -399,17 +399,17 @@
       <div class="boot-bar" aria-hidden="true"><i></i></div>
       <p class="boot-step" id="bootStep" hidden></p>
       <button class="boot-retry" id="bootRetry" type="button" hidden>Reintentar</button>
-      <p class="nb-version" aria-hidden="true">v131</p>
+      <p class="nb-version" aria-hidden="true">v132</p>
     </div>
-<script src="assets/v131-1.js"></script>
-<script src="assets/v131-2.js"></script>
-<script src="assets/v131-3.js"></script>
-<script src="assets/v131-4.js"></script>
-<script src="assets/v131-5.js"></script>
-<script src="assets/v131-6.js"></script>
-<script src="assets/v131-7.js"></script>
-<script src="assets/v131-8.js"></script>
-<script src="assets/v131-9.js"></script>
+<script src="assets/v132-1.js"></script>
+<script src="assets/v132-2.js"></script>
+<script src="assets/v132-3.js"></script>
+<script src="assets/v132-4.js"></script>
+<script src="assets/v132-5.js"></script>
+<script src="assets/v132-6.js"></script>
+<script src="assets/v132-7.js"></script>
+<script src="assets/v132-8.js"></script>
+<script src="assets/v132-9.js"></script>
     <script>
       (function () {
         // FIX: vigilante del arranque. Si el script principal truena
@@ -5486,7 +5486,7 @@
         <p class="download-detail" id="downloadDetail">0 de 104 recursos</p>
         <button class="download-retry" id="downloadRetry" type="button" hidden>Reintentar</button>
       </div>
-      <p class="nb-version" aria-hidden="true">v131</p>
+      <p class="nb-version" aria-hidden="true">v132</p>
     </section>
 
     <!-- Title screen: the cover video plays after the G² GAMES intro and
@@ -5504,7 +5504,7 @@
         <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 6 6"/><path d="m22 9-6 6"/></svg>
         Sonido
       </button>
-      <p class="nb-version" aria-hidden="true">v131</p>
+      <p class="nb-version" aria-hidden="true">v132</p>
     </section>
 
     <!-- Main menu: the user's artwork is the background and real buttons
@@ -6271,7 +6271,7 @@
          rápido a cada zona; los botones los crea el bloque JS
          marcado PRUEBA desde su lista de zonas -->
     <div class="test-panel" id="testPanel" aria-label="Acceso rápido de prueba a cada zona">
-      <button class="test-tag" id="testToggle" type="button" aria-expanded="false" aria-label="Abrir acceso de prueba a cada zona">PRUEBA <span class="nb-version">v131</span> &#9656;</button>
+      <button class="test-tag" id="testToggle" type="button" aria-expanded="false" aria-label="Abrir acceso de prueba a cada zona">PRUEBA <span class="nb-version">v132</span> &#9656;</button>
     </div>
 
     <script>
@@ -6582,7 +6582,7 @@
         // v84: la versión vive en UN solo lugar, NB_EMBEDDED del
         // head (de ahí sale GAME_VERSION y el indicador visible;
         // antes quedó desfasada: 82 en el documento v83). Al subir
-        // versión: NB_EMBEDDED, data:application/json;base64,eyJ2ZXJzaW9uIjoxMzF9Cg== y las
+        // versión: NB_EMBEDDED, data:application/json;base64,eyJ2ZXJzaW9uIjoxMzJ9Cg== y las
         // etiquetas vNN del HTML, a la misma versión.
         var GAME_VERSION = 'offline-' +
           (window.__NB_EMBEDDED || 84);
@@ -6824,10 +6824,7 @@
           // grande (diseno de Mauri, nucleo de fuego);
           // Chimera-X se guarda para despues y sus
           // cuadros ya no bajan ni decodifican
-          ['rey-lateral-v124.webp', 'rey-brazo-v113.webp',
-           'rey-llama-v114-1.webp', 'rey-llama-v114-2.webp',
-           'rey-llama-v114-3.webp', 'rey-magma-v113.webp',
-           'rey-humo-v113.webp'].forEach(function (f) {
+          ['rey-parado-v132-1.webp','rey-parado-v132-2.webp','rey-parado-v132-3.webp','rey-parado-v132-4.webp','rey-parado-v132-5.webp','rey-caminando-v132-1.webp','rey-caminando-v132-2.webp','rey-caminando-v132-3.webp','rey-caminando-v132-4.webp','rey-caminando-v132-5.webp','rey-caminando-v132-6.webp','rey-dano-v132-1.webp','rey-dano-v132-2.webp','rey-dano-v132-3.webp','rey-dano-v132-4.webp','rey-dano-v132-5.webp','rey-escudo-v132-1.webp','rey-escudo-v132-2.webp','rey-escudo-v132-3.webp','rey-escudo-v132-4.webp','rey-escudo-v132-5.webp','rey-disparo-v132-1.webp','rey-disparo-v132-2.webp','rey-disparo-v132-3.webp','rey-disparo-v132-4.webp','rey-disparo-v132-5.webp','rey-destruccion-v132-1.webp','rey-destruccion-v132-2.webp','rey-destruccion-v132-3.webp','rey-destruccion-v132-4.webp','rey-destruccion-v132-5.webp','rey-garra-v132-1.webp','rey-garra-v132-2.webp','rey-garra-v132-3.webp','rey-garra-v132-4.webp','rey-garra-v132-5.webp','rey-incinerador-v132-1.webp','rey-incinerador-v132-2.webp','rey-incinerador-v132-3.webp','rey-llama-v114-1.webp','rey-llama-v114-2.webp','rey-llama-v114-3.webp','rey-magma-v113.webp','rey-humo-v113.webp'].forEach(function (f) {
             SCRAP_ASSETS.push(P(f));
           });
           SCRAP_ASSETS.push(P('item-bateria-v105.webp'));
@@ -6975,13 +6972,7 @@
               }
               ASSETS.push(P('zombo-camina-v93-' + i + '.webp'));
               if (i === 1) {
-                ['rey-lateral-v124.webp',
-                 'rey-brazo-v113.webp',
-                 'rey-llama-v114-1.webp',
-                 'rey-llama-v114-2.webp',
-                 'rey-llama-v114-3.webp',
-                 'rey-magma-v113.webp',
-                 'rey-humo-v113.webp'].forEach(
+                ['rey-parado-v132-1.webp','rey-parado-v132-2.webp','rey-parado-v132-3.webp','rey-parado-v132-4.webp','rey-parado-v132-5.webp','rey-caminando-v132-1.webp','rey-caminando-v132-2.webp','rey-caminando-v132-3.webp','rey-caminando-v132-4.webp','rey-caminando-v132-5.webp','rey-caminando-v132-6.webp','rey-dano-v132-1.webp','rey-dano-v132-2.webp','rey-dano-v132-3.webp','rey-dano-v132-4.webp','rey-dano-v132-5.webp','rey-escudo-v132-1.webp','rey-escudo-v132-2.webp','rey-escudo-v132-3.webp','rey-escudo-v132-4.webp','rey-escudo-v132-5.webp','rey-disparo-v132-1.webp','rey-disparo-v132-2.webp','rey-disparo-v132-3.webp','rey-disparo-v132-4.webp','rey-disparo-v132-5.webp','rey-destruccion-v132-1.webp','rey-destruccion-v132-2.webp','rey-destruccion-v132-3.webp','rey-destruccion-v132-4.webp','rey-destruccion-v132-5.webp','rey-garra-v132-1.webp','rey-garra-v132-2.webp','rey-garra-v132-3.webp','rey-garra-v132-4.webp','rey-garra-v132-5.webp','rey-incinerador-v132-1.webp','rey-incinerador-v132-2.webp','rey-incinerador-v132-3.webp','rey-llama-v114-1.webp','rey-llama-v114-2.webp','rey-llama-v114-3.webp','rey-magma-v113.webp','rey-humo-v113.webp'].forEach(
                   function (f) { ASSETS.push(P(f)); });
               }
               if (i === 1) {
@@ -10886,7 +10877,10 @@
           if (keyDown) { nbCrouchLatch = true; return true; }
           var ax = Math.abs(joyX);
           if (nbCrouchLatch) {
-            if (joyY < 0.34 || joyY < ax * 0.92) {
+            // v132 diagonal pareja = moverse, no agachado:
+            // con 0.92 el latch sobrevivía a la diagonal
+            // y Wolf-07 no respondía de lado
+            if (joyY < 0.34 || joyY < ax * 1.05) {
               nbCrouchLatch = false;
             }
           } else if (joyY > 0.54 && joyY > ax * 1.34) {
@@ -10898,7 +10892,10 @@
           if (keyUp) { nbAimUpLatch = true; return true; }
           var ax = Math.abs(joyX), ay = -joyY;
           if (nbAimUpLatch) {
-            if (ay < 0.34 || ay < ax * 0.92) {
+            // v132 diagonal pareja = moverse, no apuntar
+            // arriba (raiz del trabado en el panal: pulgar
+            // en diagonal + toques de B = plantado)
+            if (ay < 0.34 || ay < ax * 1.05) {
               nbAimUpLatch = false;
             }
           } else if (ay > 0.54 && ay > ax * 1.34) {
@@ -11324,6 +11321,8 @@
           joyX = dx / max;
           joyY = dy / max;
         }
+        var joyIgnoredTouches = [];
+        var shootIgnoredTouches = [];
         function joyReset() {
           joyPointer = null;
           joyTouch = null;
@@ -11349,7 +11348,13 @@
         // mouse/lápiz en computadora.
         joy.addEventListener('touchstart', function (e) {
           e.preventDefault();
-          if (joyTouch !== null) return;
+          if (joyTouch !== null) {
+            // v132 segundo dedo ignorado: no se adopta
+            // despues como si fuera el pulgar de la palanca
+            joyIgnoredTouches.push(
+              e.changedTouches[0].identifier);
+            return;
+          }
           var t = e.changedTouches[0];
           joyTouch = t.identifier;
           joy.classList.add('on');
@@ -11363,7 +11368,9 @@
           // dedo quedaba muerto al emerger y Wolf-07 no
           // avanzaba hasta soltar y volver a tocar. Si no hay
           // dedo registrado, este movimiento lo adopta.
-          if (joyTouch === null && e.changedTouches.length) {
+          if (joyTouch === null && e.changedTouches.length &&
+              joyIgnoredTouches.indexOf(
+                e.changedTouches[0].identifier) < 0) {
             joyTouch = e.changedTouches[0].identifier;
             joy.classList.add('on');
           }
@@ -11378,7 +11385,10 @@
           joy.addEventListener(ev, function (e) {
             e.preventDefault();
             for (var i = 0; i < e.changedTouches.length; i++) {
-              if (e.changedTouches[i].identifier === joyTouch) {
+              var jEndId = e.changedTouches[i].identifier;
+              var jIgn = joyIgnoredTouches.indexOf(jEndId);
+              if (jIgn >= 0) joyIgnoredTouches.splice(jIgn, 1);
+              if (jEndId === joyTouch) {
                 joyReset();
               }
             }
@@ -11518,7 +11528,11 @@
         // no puede soltar una carga que trae el dedo.
         btnShoot.addEventListener('touchstart', function (e) {
           e.preventDefault();
-          if (shootTouch !== null) return;
+          if (shootTouch !== null) {
+            shootIgnoredTouches.push(
+              e.changedTouches[0].identifier);
+            return;
+          }
           if (wolfControl) {
             shootTouch = e.changedTouches[0].identifier;
             pressShoot();
@@ -11533,7 +11547,9 @@
           // movimiento lo adopta como presion (dispara/carga),
           // en vez de quedar muerto hasta soltar y re-tocar
           if (shootTouch === null && wolfControl &&
-              e.changedTouches.length) {
+              e.changedTouches.length &&
+              shootIgnoredTouches.indexOf(
+                e.changedTouches[0].identifier) < 0) {
             shootTouch = e.changedTouches[0].identifier;
             pressShoot();
           }
@@ -11542,7 +11558,12 @@
           btnShoot.addEventListener(ev, function (e) {
             e.preventDefault();
             for (var i = 0; i < e.changedTouches.length; i++) {
-              if (e.changedTouches[i].identifier === shootTouch) {
+              var bEndId = e.changedTouches[i].identifier;
+              var bIgn = shootIgnoredTouches.indexOf(bEndId);
+              if (bIgn >= 0) {
+                shootIgnoredTouches.splice(bIgn, 1);
+              }
+              if (bEndId === shootTouch) {
                 shootTouch = null;
                 releaseShoot();
               }
@@ -12294,24 +12315,198 @@
           // (40,250): vector pivote->boca 0.393H con
           // angulo de reposo 0.597 rad. Layout, llama,
           // magma y aviso usan ESTA misma cuenta
-          function nbReyArm(e, H, cx, soleY) {
+          // v132 REY DE LA CALDERA, hojas de Mauri del
+          // 2026-12-24 (parado/caminando/dano/escudo/
+          // disparo/destruccion/garra/incinerador,
+          // frontal 3/4 con el canon
+          // ya pintado): se voltea como UNA pieza, sin
+          // canon separado encima. Cada cuadro se recorto
+          // por contenido (ventana entre valles de alfa,
+          // y 150..540 de la hoja) y aqui va su medida:
+          // [ancho px, ancla x (centro de pies), ancla y
+          // (suelas)] en fraccion del recorte. El personaje
+          // mide ~270 px de la hoja y se pinta a 0.88H:
+          // la escala sale del PERSONAJE, no del recorte,
+          // asi disparo/escudo (con llama/disco arriba)
+          // no agrandan ni encogen el cuerpo
+          var NB_REY_FRAMES = {
+            'rey-parado-1': [279, 0.4672, 0.9462],
+            'rey-parado-2': [269, 0.4471, 0.9462],
+            'rey-parado-3': [260, 0.4489, 0.9462],
+            'rey-parado-4': [257, 0.4402, 0.9462],
+            'rey-parado-5': [279, 0.4344, 0.9462],
+            'rey-caminando-1': [241, 0.4704, 0.9462],
+            'rey-caminando-2': [218, 0.432, 0.9462],
+            'rey-caminando-3': [209, 0.441, 0.9462],
+            'rey-caminando-4': [237, 0.4669, 0.9462],
+            'rey-caminando-5': [206, 0.439, 0.9462],
+            'rey-caminando-6': [233, 0.4334, 0.9462],
+            'rey-dano-1': [280, 0.4647, 0.9462],
+            'rey-dano-2': [265, 0.4181, 0.9462],
+            'rey-dano-3': [289, 0.4751, 0.9462],
+            'rey-dano-4': [228, 0.3615, 0.9462],
+            'rey-dano-5': [282, 0.4412, 0.9462],
+            'rey-escudo-1': [289, 0.4513, 0.9462],
+            'rey-escudo-2': [291, 0.4081, 0.9462],
+            'rey-escudo-3': [246, 0.391, 0.9487],
+            'rey-escudo-4': [241, 0.4143, 0.9564],
+            'rey-escudo-5': [277, 0.4306, 0.9462],
+            'rey-disparo-1': [283, 0.4607, 0.9462],
+            'rey-disparo-2': [283, 0.418, 0.9462],
+            'rey-disparo-3': [201, 0.4202, 0.9462],
+            'rey-disparo-4': [300, 0.4666, 0.9462],
+            'rey-disparo-5': [277, 0.431, 0.9462],
+            'rey-destruccion-1': [279, 0.4681, 0.9462],
+            'rey-destruccion-2': [276, 0.4451, 0.9462],
+            'rey-destruccion-3': [271, 0.4154, 0.9462],
+            'rey-destruccion-4': [250, 0.4672, 0.9641],
+            'rey-destruccion-5': [268, 0.4941, 0.9641],
+            // garra.png (5 cuadros) e incinerador.png
+            // (3: chorro corto, chorro largo, apagado),
+            // subidas por Mauri el 2026-12-24 21:52 MST,
+            // mismo recorte por valles de alfa y ventana
+            // y 150..540, sin pixel-editar. Garra-4: la
+            // garra toca el piso y contamina el pie
+            // derecho; su ancla sale del pie izquierdo y
+            // el torso (estable contra garra-3). En
+            // incinerador el personaje viene ~4% mas
+            // grande en la hoja (ojo-suelas 193 px contra
+            // 185 de parado) y las suelas 5 px mas abajo:
+            // cuarto valor = escala del PERSONAJE para
+            // que mida lo mismo que en las demas hojas, y
+            // el chorro conserva su alcance real pintado
+            'rey-garra-1': [280, 0.4686, 0.9462],
+            'rey-garra-2': [274, 0.4489, 0.9462],
+            'rey-garra-3': [253, 0.3814, 0.9462],
+            'rey-garra-4': [254, 0.3937, 0.9462],
+            'rey-garra-5': [283, 0.4382, 0.9462],
+            'rey-incinerador-1': [414, 0.3884, 0.9590, 0.959],
+            'rey-incinerador-2': [502, 0.3317, 0.9590, 0.959],
+            'rey-incinerador-3': [428, 0.3925, 0.9590, 0.959]
+          };
+          var NB_REY_POSE_SEQ = [1, 2, 3, 4, 5, 4, 3, 2];
+          function nbReyPoseKey(e, now) {
+            if (e.state === 'dead') return 'rey-destruccion-5';
+            if (e.state === 'dying') {
+              var dt2 = e.t || 0;
+              return 'rey-destruccion-' + (dt2 < 700 ? 1
+                : dt2 < 1500 ? 2 : dt2 < 2300 ? 3
+                : dt2 < 3000 ? 4 : 5);
+            }
+            if (e.shieldOn || e.shieldClosing ||
+                (e.state === 'attack' &&
+                 e.bossAtk === 'llamado') ||
+                (e.state === 'patwarn' &&
+                 e.patNext === 'llamado')) {
+              var sk = Math.max(0, Math.min(1,
+                e.shieldFormK || 0));
+              return 'rey-escudo-' + (sk < 0.30 ? 1
+                : sk < 0.55 ? 2 : sk < 0.85 ? 3 : 4);
+            }
+            if (e.state === 'attack' &&
+                e.bossAtk === 'magma') {
+              var mt = e.t || 0;
+              if (mt < 260) return 'rey-disparo-1';
+              if (mt >= 2060) return 'rey-disparo-5';
+              var mph = (mt - 260) % 300;
+              return 'rey-disparo-' + (mph < 130 ? 2
+                : mph < 230 ? 3 : 4);
+            }
+            if (e.state === 'patwarn' &&
+                e.patNext === 'magma') {
+              return 'rey-disparo-1';
+            }
+            if (e.state === 'attack' &&
+                e.bossAtk === 'garra') {
+              var gt = e.t || 0;
+              return 'rey-garra-' + (gt < 260 ? 2
+                : gt < 560 ? 3 : gt < 900 ? 4 : 5);
+            }
+            if (e.state === 'patwarn' &&
+                e.patNext === 'garra') {
+              return 'rey-garra-1'; // garra levantada
+            }
+            if (e.state === 'attack' &&
+                e.bossAtk === 'incinerador') {
+              var it2 = e.t || 0;
+              return 'rey-incinerador-' + (it2 < 450 ? 1
+                : it2 < 1500 ? 2 : 3);
+            }
+            if (e.state === 'patwarn' &&
+                e.patNext === 'incinerador') {
+              if ((e.t || 0) < 520) {
+                // avanza caminando a alcance del chorro
+                var wf2 = 1 + Math.floor(
+                  ((e.stepPhase || 0) / (Math.PI * 2)) *
+                  6) % 6;
+                return 'rey-caminando-' + wf2;
+              }
+              // piloto encendido en la boca: telegrafia
+              return 'rey-incinerador-3';
+            }
+            if (e.hurtT > 0 && e.bossPhase >= 1 &&
+                e.state !== 'attack') {
+              var hp2 = 1 - e.hurtT / (e.hurtDur || 520);
+              return 'rey-dano-' + Math.max(1, Math.min(5,
+                1 + Math.floor(hp2 * 5)));
+            }
+            if (e.reyWalking ||
+                (e.state === 'attack' &&
+                 e.bossAtk === 'paso') ||
+                (e.state === 'patwarn' &&
+                 e.patNext === 'paso')) {
+              var wf = 1 + Math.floor(
+                ((e.stepPhase || 0) / (Math.PI * 2)) * 6) % 6;
+              return 'rey-caminando-' + wf;
+            }
+            return 'rey-parado-' + NB_REY_POSE_SEQ[
+              Math.floor((now || 0) / 430) %
+              NB_REY_POSE_SEQ.length];
+          }
+          // boca del canon PINTADO segun la pose: en
+          // disparo va levantado (la bola nace ahi), en
+          // parado cuelga al frente. Medido sobre las
+          // hojas: parado boca a +125 px del centro de
+          // pies y 95 px sobre las suelas; disparo a
+          // +92 px y 190 px sobre las suelas (270 px =
+          // 0.88H de personaje)
+          function nbReyMuzzle(e, H, cx, soleY) {
             var dir = e.dir < 0 ? -1 : 1;
-            var lean = e.lean || 0;
-            var sqX = e.squashX || 1, sqY = e.squashY || 1;
-            var ox = dir * H * 0.273 * sqX; // v124 pivote en el socket delantero del sprite lateral corregido
-            var oy = -H * 0.596 * sqY; // v124 centro del socket medido en el lateral
-            var cosL = Math.cos(lean), sinL = Math.sin(lean);
-            var px = cx + (e.recoilX || 0) +
-              ox * cosL - oy * sinL;
-            var py = soleY + (e.bobY || 0) +
-              ox * sinL + oy * cosL;
-            var aim = e.armAim != null ? e.armAim : 1.04;
-            var len = H * 0.304 * (sqX + sqY) / 2; // v123 boca medida sobre el sprite 0.34H: pivote->boca 0.304H
-            var aimW = aim + dir * lean;
-            return { dir: dir, px: px, py: py, aim: aim,
-              rest: 0.597, len: len,
-              mx: px + dir * Math.cos(aimW) * len,
-              my: py + Math.sin(aimW) * len };
+            var raised = (e.state === 'attack' &&
+                e.bossAtk === 'magma') ||
+              (e.state === 'patwarn' &&
+               e.patNext === 'magma');
+            var k = H * 0.88 / 270;
+            return { dir: dir, raised: raised,
+              mx: cx + (e.recoilX || 0) +
+                dir * (raised ? 92 : 125) * k,
+              my: soleY + (e.bobY || 0) -
+                (raised ? 190 : 95) * k };
+          }
+          // v132 Wolf-07 a su tamano de siempre en las
+          // transiciones (ascensores/salida): la hoja que
+          // se pone ahi (parado/caminar) es de tamano
+          // completo, asi que la compensacion vuelve a 1
+          // EN EL MISMO CUADRO; si venia disparando arriba
+          // o corriendo, sin esto el parado salia grande
+          // durante todo el viaje (reporte de Mauri)
+          function nbWolfNormalize(s, anim) {
+            if (!s || !s.wolf) return;
+            s.aimT = -1; s.aimNext = 0;
+            s.shootT = -1; s.shootNext = 0;
+            s.chargeT = -1; s.chargeK = 0;
+            s.chargeShotRoot = false; s.rootShootNext = 0;
+            s.hitT = -1; s.hitNext = 0;
+            s.megaT = -1; s.megaNext = 0;
+            s.bPending = false; s.bPendingT = 0;
+            s.bPendingAt = 0;
+            s.nbSquash = 1;
+            s.wolfFactor = 1;
+            if (s.baseScale) {
+              s.wolf.setScale(s.baseScale, s.baseScale);
+            }
+            s.wolf.setRotation(0);
+            if (anim && s.wolf.anims) s.wolf.play(anim);
           }
           // v125 tinte REAL en Canvas: Phaser.CANVAS ignora
           // setTint, asi que cada tinte que importa se
@@ -12339,25 +12534,6 @@
               cnv.height = src.height;
               var g = cnv.getContext('2d');
               g.drawImage(src, 0, 0);
-              if (srcKey === 'rey-brazo') {
-                // v125: multiplicar no vuelve calido un canon
-                // azul-gris; remapeo por luminancia a la paleta
-                // oxidada del cuerpo, conservando detalle y alfa
-                var id = g.getImageData(0, 0, cnv.width,
-                  cnv.height), px = id.data;
-                for (var i = 0; i < px.length; i += 4) {
-                  if (!px[i + 3]) continue;
-                  var lum = 0.299 * px[i] + 0.587 * px[i + 1] +
-                    0.114 * px[i + 2];
-                  px[i] = Math.min(255, px[i] * 0.35 +
-                    (lum * 1.22 + 26) * 0.65);
-                  px[i + 1] = px[i + 1] * 0.4 +
-                    (lum * 0.84 + 12) * 0.6;
-                  px[i + 2] = px[i + 2] * 0.3 +
-                    (lum * 0.46) * 0.7;
-                }
-                g.putImageData(id, 0, 0);
-              }
               g.globalCompositeOperation = 'multiply';
               g.fillStyle = 'rgb(' + ((tint >> 16) & 255) +
                 ',' + ((tint >> 8) & 255) + ',' +
@@ -16755,12 +16931,6 @@
                         // v113 los efectos pintados (llama,
                         // magma, humo) no se hornean: su
                         // color ya es el del arte
-                        if (pair[0] === 'rey-caldera' ||
-                            pair[0] === 'rey-brazo') {
-                          bakeJob({ key: pair[0], light: LAB,
-                                    red: false, noTint: true,
-                                    enemy: true });
-                        }
                         if (s.textures.exists(pair[0])) {
                           s.enemyBaked[pair[0]] = true;
                         }
@@ -16975,14 +17145,20 @@
                     s.chimeraXTexturesLoading) return;
                 s.chimeraXTexturesLoading = true;
                 ensureScrapAssets();
-                var pairs = [['rey-caldera',
-                  'rey-lateral-v124.webp'],
-                  ['rey-brazo', 'rey-brazo-v113.webp'],
+                // v132 hojas nuevas del Rey (39 cuadros
+                // recortados por contenido) + efectos
+                // pintados de siempre (llama/magma/humo)
+                var pairs = Object.keys(NB_REY_FRAMES)
+                  .map(function (key) {
+                    var base = key.replace(/-(\d+)$/,
+                      '-v132-$1');
+                    return [key, base + '.webp'];
+                  }).concat([
                   ['rey-llama-1', 'rey-llama-v114-1.webp'],
                   ['rey-llama-2', 'rey-llama-v114-2.webp'],
                   ['rey-llama-3', 'rey-llama-v114-3.webp'],
                   ['rey-magma', 'rey-magma-v113.webp'],
-                  ['rey-humo', 'rey-humo-v113.webp']];
+                  ['rey-humo', 'rey-humo-v113.webp']]);
                 var missing = pairs.filter(function (pair) {
                   return !s.textures.exists(pair[0]);
                 });
@@ -17023,8 +17199,8 @@
                     s.enemyKindReady['chimera-x'] = true;
                     (s.enemies || []).forEach(function (e) {
                       if (e.img && e.kind === 'chimera-x' &&
-                          s.textures.exists('rey-caldera')) {
-                        e.img.setTexture('rey-caldera');
+                          s.textures.exists('rey-parado-1')) {
+                        e.img.setTexture('rey-parado-1');
                       }
                     });
                     if (s.layoutEnemies) s.layoutEnemies();
@@ -21658,7 +21834,7 @@
                   : cfg.kind === 'crawler' ? 'zombie-piso-1'
                   : cfg.kind === 'quimera' ? 'quimera-1'
                   : cfg.kind === 'zombo' ? 'zombo-1'
-                  : cfg.kind === 'chimera-x' ? 'rey-caldera'
+                  : cfg.kind === 'chimera-x' ? 'rey-parado-1'
                   : cfg.kind === 'capullo' ? 'capullo-panal'
                   : cfg.kind === 'reina' ? 'reina-base-3'
                   : 'oruga-3';
@@ -22015,6 +22191,7 @@
                   e.stepPhase = 0; e.hitCd = 0;
                   e.atkStep = 0; e.riseFx = false;
                   e.garraFx = false; e.pasoFx = false;
+                  e.garraCd = 0;
                   s.bossArenaLock = false;
                   if (e.atkG) e.atkG.clear();
                   e.jumpCd = 0; e.airY = 0;
@@ -22072,7 +22249,7 @@
                     : e.kind === 'crawler' ? 'zombie-piso-1'
                     : e.kind === 'quimera' ? 'quimera-1'
                     : e.kind === 'zombo' ? 'zombo-1'
-                    : e.kind === 'chimera-x' ? 'rey-caldera'
+                    : e.kind === 'chimera-x' ? 'rey-parado-1'
                     : e.kind === 'capullo' ? 'capullo-panal'
                     : e.kind === 'reina' ? 'reina-base-3'
                     : 'oruga-3';
@@ -22163,7 +22340,7 @@
                 // arriba desde las bases le pegan
                 var bxFloor = (e.soleYF != null ? e.soleYF : FEET_HALL) * H + (e.airY || 0); // v111 puede estar sobre una base
                 var bxH = 0.88;
-                var bxW = 0.30;
+                var bxW = 0.36; // v132 frontal: torso+canon/garra
                 return { x0: cx - H * bxW, x1: cx + H * bxW,
                          y0: bxFloor - H * bxH, y1: bxFloor,
                          cx: cx, cy: bxFloor - H * bxH / 2 };
@@ -22752,47 +22929,40 @@
                   var bxTurnK = e.turnT > 0
                     ? 1 - 0.22 * Math.sin(Math.PI *
                         (1 - e.turnT / 380)) : 1;
-                  // v125 MUERTE QUE DESTRUYE: el cuerpo se
-                  // desarma y colapsa en chatarra humeante
-                  // (antes quedaba parado intacto y Wolf-07
-                  // podia pararse encima). Colapso por fases:
-                  // primero explosiones por juntas, despues
-                  // el torso cae, se aplasta y se ensancha
-                  // como monton; el canon se desprende y
-                  // queda tirado en el piso
-                  var bxDieK = e.state === 'dead' ? 1
-                    : e.state === 'dying'
-                    ? Math.min(1, (e.t || 0) / 3400) : 0;
-                  var bxCollapseRaw = Math.max(0,
-                    Math.min(1, (bxDieK - 0.42) / 0.58));
-                  var bxCollapse = bxCollapseRaw *
-                    bxCollapseRaw *
-                    (3 - 2 * bxCollapseRaw);
-                  var bxDispW = H * 0.642 * // v124 proporcion exacta del lateral 875x1200
-                    (e.squashX || 1) * bxTurnK *
-                    (1 + 0.22 * bxCollapse);
-                  var bxDispH = H * 0.88 *
-                    (e.squashY || 1) *
-                    (1 - 0.64 * bxCollapse);
+                  // v132 hojas de Mauri: la pose sale de
+                  // nbReyPoseKey (parado/caminando/dano/
+                  // escudo/disparo/destruccion/garra/
+                  // incinerador) y el tamano
+                  // del PERSONAJE medido (270 px de hoja =
+                  // 0.88H), con el ancla de pies/suelas de
+                  // cada recorte. Sin canon separado y sin
+                  // aplastado/girado de muerte: destruccion
+                  // termina en su chatarra humeante
+                  var bxNow2 = performance.now();
+                  var bxKey = nbReyPoseKey(e, bxNow2);
+                  var bxFr = NB_REY_FRAMES[bxKey] ||
+                    NB_REY_FRAMES['rey-parado-1'];
+                  var bxK = H * 0.88 / 270 *
+                    (bxFr[3] || 1); // escala del personaje
+                  var bxDispW = bxFr[0] * bxK *
+                    (e.squashX || 1) * bxTurnK;
+                  var bxDispH = 390 * bxK * (e.squashY || 1);
                   var bxPress = Math.max(0, Math.min(1,
                     (1 - (e.squashY || 1)) * 20));
                   e.shadow.setVisible(bxShow)
                     .setPosition(cx, bxSoleY + H * 0.004)
-                    .setDisplaySize(H * 0.74 *
-                      (1 + 0.10 * bxPress +
-                        0.35 * bxCollapse),
+                    .setDisplaySize(H * 0.82 *
+                      (1 + 0.10 * bxPress),
                       H * 0.062 * (1 + 0.20 * bxPress))
                     .setAlpha(0.95);
                   e.scorch.setVisible(bxShow)
                     .setPosition(cx, bxSoleY + H * 0.003)
-                    .setDisplaySize(
-                      H * (0.46 + 0.42 * bxCollapse),
-                      H * 0.030)
+                    .setDisplaySize(H * 0.62, H * 0.030)
                     .setAlpha(e.state === 'dead' ? 0.85
                       : 0.50);
                   var bxHurtP = e.hurtT > 0
                     ? Math.max(0, Math.min(1,
-                        1 - e.hurtT / (e.hurtDur || 240))) : 1;
+                        1 - e.hurtT / (e.hurtDur || 520))) : 1;
                   var bxHurtK = e.hurtT > 0
                     ? (bxHurtP < 0.16
                         ? 1 - Math.pow(1 - bxHurtP / 0.16, 2)
@@ -22804,97 +22974,48 @@
                   var bxHurtFlash = e.hurtT > 0
                     ? Math.exp(-bxHurtP * 5.5) : 0;
                   var bxRecoil = (e.hurtDir || 1) * H *
-                    (e.hurtBig ? 0.034 : 0.020) * bxHurtK +
+                    (e.hurtBig ? 0.030 : 0.016) * bxHurtK +
                     (e.recoilX || 0);
                   var bxRot = (e.lean || 0) +
-                    (e.hurtDir || 1) * 0.045 * bxHurtK;
+                    (e.hurtDir || 1) * 0.030 * bxHurtK;
+                  var bxHpK0 = e.alive
+                    ? e.hp / (e.cfg.hp || 150) : 0;
+                  // dano en el arte por etapas (tinte
+                  // pre-horneado, Canvas ignora setTint);
+                  // destruccion ya viene quemada en la hoja
+                  var bxTexKey = bxKey;
+                  if (s.textures.exists(bxKey) &&
+                      e.state !== 'dying' &&
+                      e.state !== 'dead' && bxHpK0 <= 0.68) {
+                    bxTexKey = nbTintedKey(s, bxKey,
+                      bxHpK0 > 0.38 ? 0xd9b98f : 0xb98d63);
+                  }
+                  if (s.textures.exists(bxTexKey) &&
+                      e.img.texture.key !== bxTexKey) {
+                    e.img.setTexture(bxTexKey);
+                  }
+                  // en el arte el canon va a la derecha:
+                  // mirando a la izquierda se voltea la
+                  // pieza completa (garra y canon cambian
+                  // de lado juntos, como debe ser)
                   e.img.setVisible(bxShow)
-                    .setOrigin(0.50, 0.985)
+                    .setOrigin(bxFr[1], bxFr[2])
                     .setPosition(cx + bxRecoil,
                       bxSoleY + (e.bobY || 0))
                     .setDisplaySize(bxDispW, bxDispH)
-                    .setRotation(bxRot +
-                      e.dir * 0.34 * bxCollapse)
-                    .setFlipX(e.dir > 0)
-                    .setAlpha(1 - 0.12 * bxCollapse);
-                  // v122 dano EN EL ARTE: las placas
-                  // pintadas se ahuman por etapas (tinte
-                  // que multiplica el sprite, nada dibujado
-                  // encima); humo de juntas y brasas los
-                  // pone updateEnemies segun la misma etapa
-                  var bxHpK0 = e.alive ? e.hp / (e.cfg.hp || 150) : 0;
-                  // v125 dano en el arte DE VERDAD: placas
-                  // ahumadas pre-horneadas por etapa (el
-                  // setTint anterior no se veia en Canvas)
-                  if (s.textures.exists('rey-caldera')) {
-                    e.img.setTexture(nbTintedKey(s,
-                      'rey-caldera',
-                      e.state === 'dead' ||
-                        e.state === 'dying'
-                        ? 0x7a6753
-                        : bxHpK0 > 0.68 ? 0xf6e2c8
-                        : bxHpK0 > 0.38 ? 0xd9b98f
-                        : 0xb98d63));
-                  }
-                  // v119 brazo incinerador con la geometria
-                  // unica nbReyArm: pivota en el hombro
-                  // real, mas grande para leerse en pantalla
-                  // chica (0.44H x 0.563H, proporcion exacta
-                  // del sprite) y con retroceso que levanta
-                  // la boca al disparar
-                  if (e.armImg) {
-                    // la textura tintada la pone abajo
-                    // nbTintedKey segun la etapa
-                    var armG = nbReyArm(e, H,
-                      cx + bxRecoil, bxSoleY);
-                    var armDelta = armG.rest - armG.aim +
-                      (e.armRecoil || 0) * 0.24;
-                    // v125 el canon se desprende del socket
-                    // al morir: cae girando y queda tirado
-                    // junto al monton, no flotando en el
-                    // hombro de un Rey ya destruido
-                    var bxArmFallRaw = Math.max(0,
-                      Math.min(1, (bxDieK - 0.20) / 0.45));
-                    var bxArmFall = bxArmFallRaw *
-                      bxArmFallRaw *
-                      (3 - 2 * bxArmFallRaw);
-                    e.armImg.setVisible(bxShow &&
-                        s.textures.exists('rey-brazo'))
-                      .setOrigin(0.88, 0.30)
-                      .setPosition(
-                        armG.px + e.dir * H * 0.20 *
-                          bxArmFall,
-                        armG.py + (bxSoleY - H * 0.06 -
-                          armG.py) * bxArmFall)
-                      .setDisplaySize(
-                        H * 0.34 * (e.squashX || 1) *
-                          bxTurnK,
-                        H * 0.435 * (e.squashY || 1) *
-                          (1 - 0.25 * bxArmFall))
-                      .setRotation(bxRot +
-                        (e.dir < 0 ? armDelta : -armDelta) +
-                        e.dir * 1.85 * bxArmFall)
-                      .setFlipX(e.dir > 0)
-                      .setAlpha(1 - 0.15 * bxArmFall);
-                    // v125 canon integrado: el azul frio se
-                    // recalienta a la paleta oxidada del
-                    // cuerpo con variante pre-horneada
-                    if (s.textures.exists('rey-brazo')) {
-                      e.armImg.setTexture(nbTintedKey(s,
-                        'rey-brazo',
-                        e.state === 'dead' ||
-                          e.state === 'dying'
-                          ? 0x7a6753
-                          : bxHpK0 > 0.68 ? 0xe6c493
-                          : bxHpK0 > 0.38 ? 0xc7a271
-                          : 0xa37c4e));
-                    }
-                  }
+                    .setRotation(bxRot)
+                    .setFlipX(e.dir < 0)
+                    .setAlpha(1);
+                  // sin brazo separado: el canon ya viene
+                  // pintado en cada hoja
+                  if (e.armImg) e.armImg.setVisible(false);
+                  (e.flameImgs || []).forEach(
+                    function (f) { f.setVisible(false); });
+                  // el escudo es el disco de fuego de la
+                  // hoja escudo.png, no un anillo encima
+                  (e.shieldFlames || []).forEach(
+                    function (f) { f.setVisible(false); });
                   if (!bxShow) {
-                    (e.shieldFlames || []).forEach(
-                      function (f) { f.setVisible(false); });
-                    (e.flameImgs || []).forEach(
-                      function (f) { f.setVisible(false); });
                     (e.coreFlames || []).forEach(
                       function (f) { f.setVisible(false); });
                     if (e.coreGlow) {
@@ -22904,37 +23025,32 @@
                   if (e.ghostImg) e.ghostImg.setVisible(false);
                   if (!bxShow && e.atkG) e.atkG.clear();
                   if (e.hurtImg) {
-                    if (e.hurtImg.texture.key !==
-                        e.img.texture.key) {
-                      e.hurtImg.setTexture(
-                        e.img.texture.key);
+                    if (e.hurtImg.texture.key !== bxTexKey &&
+                        s.textures.exists(bxTexKey)) {
+                      e.hurtImg.setTexture(bxTexKey);
                     }
                     e.hurtImg.setVisible(bxShow &&
                         bxHurtFlash > 0.02)
-                      .setOrigin(0.50, 0.985)
+                      .setOrigin(bxFr[1], bxFr[2])
                       .setPosition(cx + bxRecoil,
                         bxSoleY + (e.bobY || 0))
                       .setDisplaySize(bxDispW, bxDispH)
                       .setRotation(bxRot)
-                      .setFlipX(e.dir > 0)
+                      .setFlipX(e.dir < 0)
                       .setAlpha(0.50 * bxHurtFlash);
                   }
-                  // v122 SIN agrietado dibujado (capturas
-                  // v121 de Mauri: las lineas naranjas se
-                  // leian pegadas sobre el sprite). El dano
-                  // se lee en el propio arte: placas
-                  // ahumadas por etapa (tinte de arriba),
-                  // humo pintado saliendo de las juntas del
-                  // torso, brasas y el horno cada vez mas
-                  // vivo (updateEnemies + nucleo de abajo)
                   if (e.crackImg) e.crackImg.setVisible(false);
                   if (e.crackG) e.crackG.clear();
-                  // ojo cian de la calavera encendido
-                  e.eye.setVisible(bxShow && e.alive)
+                  // ojo cian de la calavera (medido en la
+                  // hoja: +45 px del centro de pies, 229 px
+                  // sobre las suelas); en destruccion se
+                  // apaga con el cuerpo
+                  e.eye.setVisible(bxShow && e.alive &&
+                      e.state !== 'dying')
                     .setPosition(cx + bxRecoil +
-                      e.dir * H * 0.138,
-                      bxSoleY - H * 0.705 + (e.bobY || 0))
-                    .setDisplaySize(H * 0.062, H * 0.062); // v124 ojo cian del lateral
+                      e.dir * H * 0.147,
+                      bxSoleY - H * 0.747 + (e.bobY || 0))
+                    .setDisplaySize(H * 0.048, H * 0.048);
                   if (!e.bossFxG) {
                     e.bossFxG = s.add.graphics()
                       .setDepth(3.02)
@@ -22943,39 +23059,27 @@
                   }
                   var bfg = e.bossFxG;
                   bfg.clear();
-                  var bxNow2 = performance.now();
-                  // v113 NUCLEO DE FUEGO integrado: el horno
-                  // ya viene pintado en su pecho; no se le
-                  // pega una bola de luz encima. Solo respira
-                  // el resplandor dentro de la ventana del
-                  // horno, suben lenguas de llama pintadas y
-                  // el marco se calienta. Expuesto (dano
-                  // doble): llamas mas altas, marco al rojo
-                  // y brasas saliendo del horno
+                  // nucleo de fuego pintado en el pecho
+                  // (centro medido: +35 px, 81 px sobre las
+                  // suelas): solo resplandor dentro de la
+                  // ventana y lenguas pintadas; expuesto =
+                  // dano doble y llamas mas altas
                   var coreOn2 = (e.coreT || 0) > 0;
                   var coreShow = bxShow && e.alive &&
                     e.state !== 'dying';
-                  // v119 SIN recuadro (Mauri): se quita el
-                  // marco trapezoidal dibujado y la elipse
-                  // de luz; el horno ya viene pintado en el
-                  // pecho. Solo un resplandor radial suave
-                  // dentro de la ventana (centro medido en
-                  // el sprite: x centro, y sole-0.331H,
-                  // ventana 0.127H x 0.110H) y las lenguas
-                  // pintadas subiendo desde su base
                   if (e.coreGlow) {
                     var corePulse2 = 0.5 + 0.5 *
                       Math.sin(bxNow2 /
                         (coreOn2 ? 150 : 380));
                     e.coreGlow.setVisible(coreShow)
                       .setPosition(cx + bxRecoil +
-                          e.dir * H * 0.096,
-                        bxSoleY - H * 0.403 * // v124 horno del lateral
+                          e.dir * H * 0.114,
+                        bxSoleY - H * 0.264 *
                           (e.squashY || 1) +
                           (e.bobY || 0))
                       .setDisplaySize(
-                        H * (coreOn2 ? 0.16 : 0.12),
-                        H * (coreOn2 ? 0.14 : 0.10))
+                        H * (coreOn2 ? 0.15 : 0.11),
+                        H * (coreOn2 ? 0.13 : 0.095))
                       .setAlpha(coreShow
                         ? (coreOn2 ? 0.30 : 0.16) +
                           0.08 * corePulse2 +
@@ -22998,73 +23102,22 @@
                       }
                       var cfFlick = 1 + 0.10 *
                         Math.sin(bxNow2 / 130 + cfi * 2.4);
-                      // base dentro de la ventana del
-                      // horno (sole-0.285H); en reposo la
-                      // punta queda dentro, expuesto lame
-                      // apenas por encima del marco pintado
                       cf.setVisible(true)
                         .setPosition(cx + bxRecoil +
-                            e.dir * H * 0.096 +
-                            (cfi ? H * 0.020 : -H * 0.020),
-                          bxSoleY - H * 0.355 * // v124 base del horno lateral
+                            e.dir * H * 0.114 +
+                            (cfi ? H * 0.018 : -H * 0.018),
+                          bxSoleY - H * 0.235 *
                             (e.squashY || 1) +
                             (e.bobY || 0))
                         .setDisplaySize(
-                          H * (coreOn2 ? 0.150 : 0.100) *
+                          H * (coreOn2 ? 0.135 : 0.090) *
                             cfFlick,
-                          H * (coreOn2 ? 0.066 : 0.048))
+                          H * (coreOn2 ? 0.060 : 0.044))
                         .setRotation(-Math.PI / 2 +
                           (cfi ? 0.12 : -0.12) +
                           0.05 * Math.sin(bxNow2 / 90 +
                             cfi))
                         .setAlpha(coreOn2 ? 0.95 : 0.78);
-                    });
-                  // v122 escudo del llamado: anillo de
-                  // llamas PINTADAS (rey-llama) girando
-                  // despacio alrededor del cuerpo, con el
-                  // naranja del horno; ningun arco
-                  // vectorial sobre el arte
-                  // v125 escudo que se FORMA: las llamas
-                  // crecen una a una alrededor del cuerpo
-                  // (shieldFormK 0..1) y al caer el ultimo
-                  // zombie se apagan en orden inverso; nada
-                  // aparece de golpe
-                  var shFormK = Math.max(0, Math.min(1,
-                    e.shieldFormK || 0));
-                  var shOn = bxShow && e.alive &&
-                    shFormK > 0.02;
-                  (e.shieldFlames || []).forEach(
-                    function (sf, sfi) {
-                      var sfKey = 'rey-llama-' +
-                        (1 + (Math.floor(bxNow2 / 165) +
-                          sfi) % 3);
-                      var sfLocal = Math.max(0, Math.min(1,
-                        shFormK * 8 - sfi));
-                      if (!shOn || sfLocal <= 0.02 ||
-                          !s.textures.exists(sfKey)) {
-                        sf.setVisible(false);
-                        return;
-                      }
-                      if (sf.texture.key !== sfKey) {
-                        sf.setTexture(sfKey);
-                      }
-                      var sfA = bxNow2 / 2400 +
-                        sfi * Math.PI / 4;
-                      var sfX = cx + bxRecoil +
-                        Math.cos(sfA) * H * 0.46;
-                      var sfY = bxSoleY - H * 0.46 +
-                        Math.sin(sfA) * H * 0.48;
-                      var sfGrow = sfLocal * sfLocal *
-                        (3 - 2 * sfLocal);
-                      sf.setVisible(true)
-                        .setPosition(sfX, sfY)
-                        .setDisplaySize(
-                          H * 0.30 * (0.35 + 0.65 * sfGrow),
-                          H * 0.13 * (0.35 + 0.65 * sfGrow))
-                        .setRotation(sfA + Math.PI / 2)
-                        .setAlpha((0.55 + 0.25 *
-                          Math.sin(bxNow2 / 210 +
-                            sfi * 1.7)) * sfGrow);
                     });
                   if (e.bossFxG) e.bossFxG.clear();
                 } else if (e.kind === 'bin') {
@@ -23650,7 +23703,9 @@
                 // solo un golpe grande o ya asentado lo
                 // vuelve a lanzar
                 if (big || !(e.hurtT > 80)) {
-                  e.hurtT = big ? 380 : 240;
+                  // v132 la hoja dano (5 cuadros) necesita
+                  // su tiempo para leerse: tambaleo entero
+                  e.hurtT = big ? 650 : 520;
                   e.hurtDur = e.hurtT;
                   e.hurtDir = x < e.x * s.W ? 1 : -1;
                   e.hurtBig = !!big;
@@ -24501,6 +24556,7 @@
                     resetShootInput();
                     resetGuardInput();
                     joyReset();
+                    nbWolfNormalize(s, 'parado');
                   }
                 } else {
                   s.elevatorT = (s.elevatorT || 0) + dtMs;
@@ -24550,6 +24606,11 @@
                     s.wolf.x = s.wolfXF * s.W;
                     s.wolf.y = s.feetY;
                     s.wolf.setAlpha(1);
+                    if (s.baseScale) {
+                      s.wolfFactor = 1;
+                      s.wolf.setScale(s.baseScale,
+                        s.baseScale);
+                    }
                   }
                   if (s.shadow) {
                     s.shadow.setPosition(s.wolfXF * s.W,
@@ -26441,11 +26502,25 @@
                         sister.cooldown <= 0 &&
                         (sister.cfg.slot || 0) < slot &&
                         e.t < 1200;
+                      // v132 RAIZ de "a la espalda dejan de
+                      // atacar": el puesto reubicado queda a
+                      // 0.26 de Wolf y 0.36-0.50 sobre su
+                      // pecho, o sea wolfDist ~0.72-0.80 ya
+                      // asentada: la compuerta wolfDist<0.66
+                      // era inalcanzable desde su propio
+                      // puesto y solo avisaba si de paso
+                      // cruzaba mas cerca. Ahora la compuerta
+                      // calza con el puesto, y si el borde
+                      // del tramo la deja lejos de su puesto
+                      // igual avisa tras perseguir un rato
                       if (canAct && e.cooldown <= 0 &&
                           !sisterBusy && !sisterFirst &&
-                          e.t >= 450 && slotDist < 0.30 &&
-                          wolfDist < 0.66 &&
-                          e.y < chestYF - 0.16) {
+                          e.t >= 450 &&
+                          e.y < chestYF - 0.16 &&
+                          ((slotDist < 0.34 &&
+                            wolfDist < 0.92) ||
+                           (e.t > 1800 && slotDist < 0.45 &&
+                            wolfDist < 1.05))) {
                         e.state = 'warn';
                         e.t = 0;
                         e.vx = 0; e.vy = 0;
@@ -27372,11 +27447,6 @@
                   var bxSolePx = (e.soleYF != null ?
                     e.soleYF : FEET_HALL) * H;
                   var bxCx = e.x * W;
-                  if (s.textures.exists('rey-caldera') &&
-                      e.img.texture.key.indexOf(
-                        'rey-caldera') !== 0) {
-                    e.img.setTexture('rey-caldera');
-                  }
                   var bxBar = function () {
                     if (!s._bossBarEl) {
                       s._bossBarEl = document.getElementById(
@@ -27405,6 +27475,8 @@
                   };
                   bxBar();
                   e.bossCd = Math.max(0, (e.bossCd || 0) - dtMs);
+                  e.garraCd = Math.max(0,
+                    (e.garraCd || 0) - dtMs);
                   e.summonCd = Math.max(0,
                     (e.summonCd || 0) - dtMs);
                   if ((e.coreT || 0) > 0) {
@@ -27435,8 +27507,8 @@
                   // grietas del torso)
                   e.smokeCd = Math.max(0,
                     (e.smokeCd || 0) - dtMs);
-                  var bxChimX = bxCx; // v124 chimeneas traseras del lateral, sobre el centro
-                  var bxChimY = bxSolePx - H * 0.80;
+                  var bxChimX = bxCx - e.dir * H * 0.20; // v132 chimeneas tras la calavera, lado contrario al canon
+                  var bxChimY = bxSolePx - H * 0.84;
                   if (e.alive && e.state !== 'dying' &&
                       e.smokeCd <= 0 && s.consoleSmoke &&
                       s.consoleSmoke.length < nbFxCap(s, 46)) {
@@ -27504,10 +27576,10 @@
                       s.consoleSmoke.length < nbFxCap(s, 46)) {
                     e.ventCd = bxVentStage > 1 ? 520 : 900;
                     e.ventSide = ((e.ventSide || 0) + 1) % 3;
-                    var bxVentPts = [ // v124 juntas del lateral
-                      [e.dir * 0.27, 0.60],
-                      [-e.dir * 0.10, 0.55],
-                      [e.dir * 0.05, 0.25]];
+                    var bxVentPts = [ // v132 juntas del frontal
+                      [e.dir * 0.24, 0.58],
+                      [-e.dir * 0.22, 0.52],
+                      [e.dir * 0.10, 0.24]];
                     var bxVp = bxVentPts[e.ventSide];
                     var bxVx = bxCx + bxVp[0] * H;
                     var bxVy = bxSolePx - bxVp[1] * H;
@@ -27885,10 +27957,20 @@
                   // (attack) -> recuperacion (walk + bossCd, nucleo
                   // expuesto); curvas bxSmooth/ease-out, sin lineal
                   // patron fijo del Rey, en orden siempre
-                  var BX_PAT = ['incinerador', 'magma',
-                    'garras', 'cadena', 'llamado'];
-                  var BX_WARN_MS = { incinerador: 680,
-                    magma: 620, garras: 620, cadena: 680,
+                  // v132 patron con las hojas nuevas, en
+                  // orden fijo siempre: magma (disparo.png),
+                  // incinerador (chorro del canon, alcance
+                  // real de la hoja) y llamado/escudo
+                  // (escudo.png). La garra es reactiva: si
+                  // Wolf-07 se mete cerca, entra fuera de
+                  // patron sin mover el orden. La cadena
+                  // sigue FUERA: su hoja nueva no se ha
+                  // subido y la vieja no empata con este
+                  // Rey; no se improvisa sustituto
+                  var BX_PAT = ['magma', 'incinerador',
+                    'llamado', 'magma', 'llamado'];
+                  var BX_WARN_MS = { magma: 620,
+                    incinerador: 900, garra: 560,
                     // v125 aviso del llamado legible: rugido
                     // largo mientras el escudo se forma
                     llamado: 1250, paso: 520 };
@@ -27926,117 +28008,20 @@
                   // sale de nbReyArm, la misma cuenta que
                   // pinta el brazo: llama y magma nacen en
                   // la boca pintada del canon
-                  var bxAiming = (e.state === 'patwarn' &&
-                      (e.patNext === 'incinerador' ||
-                       e.patNext === 'magma')) ||
-                    (e.state === 'attack' &&
-                      (e.bossAtk === 'incinerador' ||
-                       e.bossAtk === 'magma'));
-                  e.armRecoil = (e.armRecoil || 0) *
-                    Math.exp(-dtMs / 230);
-                  if (e.armAim == null) {
-                    e.armAim = 1.04; e.armAimVel = 0;
-                  }
-                  var bxArmG0 = nbReyArm(e, H, bxCx,
-                    bxSolePx);
-                  var bxAimTgt;
-                  if (bxAiming && canAct) {
-                    var bxAimDx = Math.max(H * 0.12,
-                      e.dir * (s.wolf.x - bxArmG0.px));
-                    bxAimTgt = Math.max(0.10, Math.min( // v123 tope: el canon nunca sube sobre la cara
-                      0.82, Math.atan2(
-                        chestPx - bxArmG0.py, bxAimDx)));
-                  } else {
-                    bxAimTgt = (e.state === 'dying' ||
-                        e.state === 'dead') ? 1.18
-                      : 1.04 + (reduceMotion ? 0
-                      : 0.07 * Math.sin(now / 1250) +
-                        0.04 * Math.sin(
-                          (e.stepPhase || 0)));
-                  }
-                  // v121 brazo con INERCIA (resorte
-                  // subamortiguado): arranca lento, barre
-                  // grande, pasa apenas del blanco y se
-                  // asienta oscilando una vez, como una
-                  // pieza pesada de verdad. Antes un
-                  // exponencial lo pegaba al blanco sin
-                  // peso y el barrido no se leia
-                  var bxAimK = bxAiming
-                    ? (e.state === 'patwarn' ? 34 : 24)
-                    : 9;
-                  var bxAimC = bxAiming ? 8.2 : 5.4;
-                  if (reduceMotion) {
-                    e.armAim += (bxAimTgt - e.armAim) *
-                      (1 - Math.exp(-dtMs / 420));
-                    e.armAimVel = 0;
-                  } else {
-                    var bxAimDt = Math.min(0.05,
-                      dtMs / 1000);
-                    e.armAimVel = (e.armAimVel || 0) +
-                      ((bxAimTgt - e.armAim) * bxAimK -
-                        (e.armAimVel || 0) * bxAimC) *
-                        bxAimDt;
-                    e.armAimVel = Math.max(-2.4,
-                      Math.min(2.4, e.armAimVel));
-                    e.armAim += e.armAimVel * bxAimDt;
-                  }
-                  // v123 el sobrepaso del resorte tampoco
-                  // cruza la cara ni despega el canon del
-                  // hombro: rango fijo en ambos lados
-                  e.armAim = Math.max(0.10, Math.min(
-                    1.20, e.armAim));
-                  var bxArmG = nbReyArm(e, H, bxCx,
-                    bxSolePx);
-                  var bxMouthX = bxArmG.mx;
-                  var bxMouthY = bxArmG.my;
-                  // llamas pintadas del incinerador: se
-                  // apagan cada cuadro y solo el aviso/
-                  // disparo las enciende
+                  // v132 el canon ya viene pintado y se
+                  // voltea con el cuerpo: la boca sale de
+                  // nbReyMuzzle (medida en la hoja), sin
+                  // brazo separado que apunte encima
                   (e.flameImgs || []).forEach(
                     function (f) { f.setVisible(false); });
-                  var bxFlame = function (len, hgt, alpha) {
-                    // v119 llama en tres capas pintadas
-                    // (externa ancha y tenue, principal,
-                    // interna corta y clara) con ondulacion
-                    // propia por capa: deja de leerse como
-                    // un cono rigido dibujado y respira
-                    // como fuego del arte del juego. La
-                    // base entra apenas en la boca del
-                    // canon (nbReyArm), no se pega encima
-                    var flLenK = [1.06, 0.78, 0.52];
-                    var flHgtK = [1.12, 0.78, 0.46];
-                    var flAlpK = [0.62, 0.95, 0.90];
-                    (e.flameImgs || []).forEach(
-                      function (f, fi) {
-                        var fKey = 'rey-llama-' +
-                          (1 + (Math.floor(now / 155) +
-                            fi) % 3);
-                        if (!s.textures.exists(fKey)) return;
-                        if (f.texture.key !== fKey) {
-                          f.setTexture(fKey);
-                        }
-                        var fWob = reduceMotion ? 0
-                          : 0.024 * Math.sin(
-                              now / 150 + fi * 2.1);
-                        var fAng = (e.dir > 0 ? e.armAim
-                          : Math.PI - e.armAim) + fWob *
-                            (e.dir > 0 ? 1 : -1);
-                        var fLen = len * flLenK[fi];
-                        f.setVisible(true)
-                          .setPosition(bxMouthX -
-                              Math.cos(fAng) * fLen * 0.055,
-                            bxMouthY -
-                              Math.sin(fAng) * fLen * 0.055)
-                          .setDisplaySize(fLen,
-                            hgt * flHgtK[fi])
-                          .setRotation(fAng)
-                          .setAlpha(alpha * flAlpK[fi]);
-                      });
-                  };
-                  var bxCoreX = bxCx + e.dir * H * 0.096; // v124 nucleo lateral
-                  var bxCoreY = bxSolePx - H * 0.403;
-                  var bxClawX = bxCx - e.dir * H * 0.213; // v124 garra trasera
-                  var bxClawY = bxSolePx - H * 0.231;
+                  var bxMuz = nbReyMuzzle(e, H, bxCx,
+                    bxSolePx);
+                  var bxMouthX = bxMuz.mx;
+                  var bxMouthY = bxMuz.my;
+                  var bxCoreX = bxCx + e.dir * H * 0.114; // v132 nucleo frontal
+                  var bxCoreY = bxSolePx - H * 0.264;
+                  var bxClawX = bxCx - e.dir * H * 0.36; // v132 garra pintada, lado contrario
+                  var bxClawY = bxSolePx - H * 0.20;
                   var bxSmooth = function (k) {
                     k = Math.max(0, Math.min(1, k));
                     return k * k * (3 - 2 * k);
@@ -28256,11 +28241,11 @@
                     e.shieldFormK = Math.max(0,
                       (e.shieldFormK || 0) - dtMs / 400);
                     var dieK = Math.min(1, e.t / 3400);
-                    e.lean = reduceMotion ? 0
-                      : e.dir * 0.16 * bxSmooth(dieK);
-                    e.squashY = 1 - 0.10 * bxSmooth(dieK);
-                    e.squashX = 1 + 0.06 * bxSmooth(dieK);
-                    e.bobY = H * 0.022 * bxSmooth(dieK);
+                    // v132 sin aplastado ni girado por
+                    // codigo: destruccion.png ya trae la
+                    // explosion por etapas y la chatarra
+                    e.lean = 0; e.squashY = 1;
+                    e.squashX = 1; e.bobY = 0;
                     e.shakeX = reduceMotion ? 0
                       : (Math.random() - 0.5) * H * 0.010 *
                         (1 - dieK * 0.6);
@@ -28349,7 +28334,7 @@
                     // convergiendo; cada ataque telegrafia
                     // su arma (boca del incinerador, nucleo,
                     // garra, bola o rugido)
-                    var warnAtk = e.patNext || 'incinerador';
+                    var warnAtk = e.patNext || 'magma';
                     var warnMs = BX_WARN_MS[warnAtk] || 620;
                     var warnK = Math.min(1, e.t / warnMs);
                     var warnE = bxSmooth(warnK);
@@ -28363,6 +28348,22 @@
                       e.shieldFormK = Math.min(0.55,
                         warnE * 0.55);
                     }
+                    if (warnAtk === 'incinerador' &&
+                        e.t < 520) {
+                      // el Rey guarda 0.54 de distancia y
+                      // el chorro pintado llega ~0.46: sin
+                      // este avance caminando (paso pesado,
+                      // hoja caminando) el incinerador
+                      // quemaria al aire en pantalla ancha
+                      e.reyWalking = true;
+                      e.stepPhase = (e.stepPhase || 0) +
+                        dtMs / 1080 * Math.PI;
+                      e.x = Math.max(2.86, Math.min(3.90,
+                        e.x + e.dir * 0.155 * dt));
+                    } else if (warnAtk ===
+                        'incinerador') {
+                      e.reyWalking = false;
+                    }
                     if (reduceMotion) {
                       e.lean = 0; e.squashX = 1;
                       e.squashY = 1; e.bobY = 0;
@@ -28375,62 +28376,21 @@
                     e.eye.setAlpha(0.55 + 0.45 *
                       Math.abs(Math.sin(now / 55)));
                     // brillo del arma que viene
-                    var warnX = warnAtk === 'incinerador' ||
-                        warnAtk === 'magma'
-                      ? bxMouthX : warnAtk === 'garras'
-                      ? bxClawX : warnAtk === 'cadena'
-                      ? bxCx - e.dir * H * 0.20 : bxCoreX; // v124 grua trasera
-                    var warnY = warnAtk === 'incinerador' ||
-                        warnAtk === 'magma'
-                      ? bxMouthY : warnAtk === 'garras'
-                      ? bxClawY : warnAtk === 'cadena'
+                    // v132 el aviso ya se lee en la hoja
+                    // (disparo-1 cargando el canon,
+                    // escudo formandose): solo brasas
+                    // convergiendo al arma que viene
+                    var warnX = warnAtk === 'magma' ||
+                        warnAtk === 'incinerador'
+                      ? bxMouthX
+                      : warnAtk === 'garra'
+                      ? bxCx - e.dir * H * 0.30 : bxCoreX;
+                    var warnY = warnAtk === 'magma' ||
+                        warnAtk === 'incinerador'
+                      ? bxMouthY
+                      : warnAtk === 'garra'
                       ? bxSolePx - H * 0.72
-                      : bxSolePx - H * 0.62;
-                    if (warnAtk === 'incinerador' ||
-                        warnAtk === 'magma') {
-                      // llama piloto pintada creciendo en la
-                      // boca del canon mientras el brazo apunta
-                      // (magma: piloto corta, la bola sale de ahi)
-                      bxFlame(H * (warnAtk === 'magma'
-                            ? 0.08 + 0.16 * warnE
-                            : 0.10 + 0.30 * warnE) *
-                          (1 + 0.12 * Math.sin(now / 40)),
-                        H * (0.07 + 0.13 * warnE),
-                        0.35 + 0.6 * warnE);
-                    } else {
-                      // v122 aviso con llama PINTADA
-                      // subiendo del arma que viene (garra,
-                      // bola o pecho en el llamado), no
-                      // elipses vectoriales sobre el arte
-                      (e.flameImgs || []).forEach(
-                        function (f, fi) {
-                          var fKey2 = 'rey-llama-' +
-                            (1 + (Math.floor(now / 155) +
-                              fi) % 3);
-                          if (!s.textures.exists(fKey2)) {
-                            return;
-                          }
-                          if (f.texture.key !== fKey2) {
-                            f.setTexture(fKey2);
-                          }
-                          var fLen2 = H * (0.10 +
-                            0.20 * warnE) *
-                            (1 - fi * 0.22) *
-                            (1 + 0.12 *
-                              Math.sin(now / 45 + fi));
-                          f.setVisible(true)
-                            .setPosition(warnX +
-                                (fi - 1) * H * 0.018,
-                              warnY)
-                            .setDisplaySize(fLen2,
-                              fLen2 * 0.52)
-                            .setRotation(-Math.PI / 2 +
-                              (fi - 1) * 0.28)
-                            .setAlpha((0.30 +
-                              0.65 * warnE) *
-                              (1 - fi * 0.18));
-                        });
-                    }
+                      : bxSolePx - H * 0.45;
                     if (!reduceMotion && s.hotSparks &&
                         s.hotSparks.length < nbFxCap(s, 190) &&
                         Math.random() < 0.8) {
@@ -28470,9 +28430,6 @@
                             Math.min(3.90, e.x + e.dir *
                               0.16));
                         }
-                      }
-                      if (warnAtk === 'garras') {
-                        e.garraFromX = e.x;
                       }
                     }
                     return;
@@ -28516,122 +28473,7 @@
                       e.recoilX = 0;
                       e.shakeX = 0;
                     };
-                    if (e.bossAtk === 'incinerador') {
-                      // brazo incinerador: cono de fuego
-                      // bajo y largo desde la boca del canon;
-                      // se esquiva saltando o en una base,
-                      // agachado no basta. Despues el nucleo
-                      // queda expuesto (dano doble)
-                      bxAnt(260, 620, 1850);
-                      var flameOn = e.t >= 300 &&
-                        e.t < 1500;
-                      var flameK = flameOn
-                        ? Math.min(1, (e.t - 300) / 220) *
-                          (e.t > 1250
-                            ? Math.max(0, 1 -
-                                (e.t - 1250) / 250) : 1)
-                        : 0;
-                      e.recoilX = reduceMotion ? 0
-                        : -e.dir * H * 0.024 * flameK;
-                      e.armRecoil = reduceMotion ? 0
-                        : Math.max(e.armRecoil || 0,
-                            flameK * 0.85);
-                      if (flameK > 0.02) {
-                        // v113 llama PINTADA en el estilo del
-                        // juego saliendo de la boca del canon
-                        // en la direccion que apunta el brazo
-                        var flLen = H * 1.38 * flameK;
-                        var flFlick = reduceMotion ? 1
-                          : 1 + Math.sin(now / 95) * 0.05 +
-                            Math.sin(now / 57) * 0.03;
-                        bxFlame(flLen, H * 0.40 * flFlick,
-                          flameK);
-                        var flDirX = e.dir *
-                          Math.cos(e.armAim);
-                        var flDirY = Math.sin(e.armAim);
-                        var flTipX = bxMouthX + flDirX * flLen;
-                        var flTipY = bxMouthY + flDirY * flLen;
-                        // brasas a lo largo de la llama
-                        if (!reduceMotion && s.hotSparks &&
-                            s.hotSparks.length < nbFxCap(s, 192) &&
-                            Math.random() < 0.9) {
-                          var fK = Math.random() * 0.85;
-                          var fSx = bxMouthX + flDirX *
-                            flLen * fK;
-                          var fSy = bxMouthY + flDirY *
-                            flLen * fK +
-                            (Math.random() - 0.5) * H * 0.10;
-                          var fImg = s.add.image(fSx, fSy,
-                              'spark-hot')
-                            .setDepth(3.08).setAlpha(1)
-                            .setBlendMode(
-                              Phaser.BlendModes.ADD);
-                          var fW = H * 0.012;
-                          fImg.setDisplaySize(fW * 2.6,
-                            fW * 0.55)
-                            .setRotation(Math.atan2(
-                              flDirY, flDirX));
-                          s.hotSparks.push({ img: fImg,
-                            x: fSx, y: fSy,
-                            vx: flDirX * H * (0.55 +
-                              Math.random() * 0.5),
-                            vy: flDirY * H * 0.4 - H *
-                              (0.08 + Math.random() * 0.22),
-                            age: 0, life: 420, w: fW });
-                        }
-                        // humo pintado donde la llama toca
-                        // el piso
-                        if (flTipY > FEET_HALL * H - H * 0.06 &&
-                            s.consoleSmoke &&
-                            s.consoleSmoke.length < nbFxCap(s, 44) &&
-                            Math.random() < 0.35) {
-                          var fSm = s.add.image(flTipX,
-                              FEET_HALL * H - H * 0.05,
-                              s.textures.exists('rey-humo')
-                                ? 'rey-humo' : 'smoke-dark')
-                            .setDepth(3.03).setAlpha(0)
-                            .setRotation((Math.random() -
-                              0.5) * 0.8);
-                          var fSmW = H * 0.11;
-                          fSm.setDisplaySize(fSmW,
-                            fSmW * 0.76);
-                          s.consoleSmoke.push({ img: fSm,
-                            x: flTipX,
-                            y: FEET_HALL * H - H * 0.05,
-                            vx: e.dir * H * 0.10,
-                            vy: -H * 0.16, age: 0,
-                            life: 1500, w0: fSmW,
-                            w1: fSmW * 2.4, peak: 0.55,
-                            spin: 0.25 });
-                        }
-                        // dano: el pecho de Wolf-07 dentro
-                        // del chorro apuntado (saltar o
-                        // salir de la linea lo evita)
-                        if (canAct && e.hitCd <= 0) {
-                          var segX = flTipX - bxMouthX;
-                          var segY = flTipY - bxMouthY;
-                          var segL2 = Math.max(1,
-                            segX * segX + segY * segY);
-                          var segT = Math.max(0, Math.min(1,
-                            ((s.wolf.x - bxMouthX) * segX +
-                             (chestPx - bxMouthY) * segY) /
-                            segL2));
-                          var segDx = s.wolf.x -
-                            (bxMouthX + segX * segT);
-                          var segDy = chestPx -
-                            (bxMouthY + segY * segT);
-                          if (segT > 0.04 &&
-                              Math.hypot(segDx, segDy) <
-                                H * 0.17) {
-                            e.hitCd = 700;
-                            if (s.hurtWolf) {
-                              s.hurtWolf(e.dir);
-                            }
-                          }
-                        }
-                      }
-                      if (e.t >= 1850) bxEndAtk(2600, 2600);
-                    } else if (e.bossAtk === 'magma') {
+                    if (e.bossAtk === 'magma') {
                       // bolas de magma casi incubicables
                       // estilo Metal Slug: seis arcos en
                       // abanico sobre donde esta Wolf-07,
@@ -28653,9 +28495,8 @@
                         // pintada del canon (nbReyArm), con
                         // fogonazo de llama en la boca
                         var mFromX = bxMouthX + e.dir *
-                          Math.cos(e.armAim) * H * 0.035;
-                        var mFromY = bxMouthY +
-                          Math.sin(e.armAim) * H * 0.035;
+                          H * 0.02;
+                        var mFromY = bxMouthY - H * 0.03;
                         e.muzzleT = 120;
                         // intencion sin tele-apuntado: apunta a
                         // donde Wolf-07 va (su velocidad, tope
@@ -28708,149 +28549,7 @@
                         e.recoilX = (e.recoilX || 0) *
                           Math.exp(-dtMs / 140);
                       }
-                      if (e.muzzleT > 0) {
-                        bxFlame(H * 0.44, H * 0.22,
-                          Math.min(1, e.muzzleT / 90));
-                      }
-                      if (e.t >= 2300) bxEndAtk(1500, 0);
-                    } else if (e.bossAtk === 'garras') {
-                      // ataque de garras: embiste pesado un
-                      // paso largo y barre con la garra
-                      // frente a el; el zarpazo se lee en
-                      // tres arcos y planta con golpe al
-                      // piso al final
-                      bxAnt(380, 760, 1450);
-                      // v119 embestida con peso: carga
-                      // quieto, sale de golpe (ease-out) y
-                      // planta, no se desliza parejo
-                      var garRaw = Math.min(1,
-                        Math.max(0, (e.t - 380) / 380));
-                      var garK = 1 - Math.pow(1 - garRaw, 3);
-                      e.x = (e.garraFromX != null ?
-                        e.garraFromX : e.x) +
-                        e.dir * 0.17 * garK;
-                      e.x = Math.max(2.86,
-                        Math.min(3.90, e.x));
-                      var slashK = e.t < 480 ? 0
-                        : e.t < 980
-                        ? (e.t - 480) / 500 : 1;
-                      if (slashK > 0 && slashK < 1) {
-                        var slCx = bxCx + e.dir * H * 0.34;
-                        var slCy = bxSolePx - H * 0.30;
-                        var slA0 = -1.15 + slashK * 1.9;
-                        for (var sli = 0; sli < 3; sli++) {
-                          var slR = H * (0.30 + sli * 0.085);
-                          var slPts = [];
-                          for (var slp = 0; slp <= 8;
-                              slp++) {
-                            var slA = slA0 - slp * 0.085;
-                            slPts.push({
-                              x: slCx + e.dir *
-                                Math.cos(slA) * slR,
-                              y: slCy + Math.sin(slA) *
-                                slR });
-                          }
-                          ag.lineStyle(Math.max(2,
-                              H * 0.012 * (1 - slashK *
-                                0.5)),
-                            sli === 1 ? 0xffe98a : 0xffb300,
-                            0.85 * (1 - slashK * 0.55));
-                          ag.strokePoints(slPts);
-                        }
-                      }
-                      if (!e.attackHitDone && canAct &&
-                          e.t >= 520 && e.t <= 920 &&
-                          Math.abs(solesYF - FEET_HALL) <
-                            0.52 &&
-                          e.dir * bxDxPx > -H * 0.10 &&
-                          Math.abs(bxDxPx) < H * 0.72) {
-                        e.attackHitDone = true;
-                        if (s.hurtWolf) s.hurtWolf(e.dir);
-                      }
-                      if (!e.garraFx && e.t >= 900) {
-                        e.garraFx = true;
-                        bxGroundFx(bxCx + e.dir * H * 0.36,
-                          0.85);
-                      }
-                      if (e.t >= 1450) {
-                        e.garraFx = false;
-                        bxEndAtk(1350, 0);
-                      }
-                    } else if (e.bossAtk === 'cadena') {
-                      // bola con cadena: la grua del hombro
-                      // la suelta y barre baja cruzando
-                      // frente al Rey; se salta o se cubre
-                      // en la base. Al recogerla queda
-                      // cansado: nucleo expuesto
-                      bxAnt(420, 1000, 2050);
-                      var chK = Math.min(1, Math.max(0,
-                        (e.t - 380) / 1150));
-                      var chSwing = Math.sin(Math.PI *
-                        bxSmooth(chK));
-                      var chPivX = bxCx - e.dir * H * 0.40;
-                      var chPivY = bxSolePx - H * 0.78;
-                      var chBallX = chPivX + e.dir * H *
-                        (0.06 + 0.92 * chSwing);
-                      var chBallY = bxSolePx - H *
-                        (0.66 - 0.50 * chSwing);
-                      if (e.t >= 300 && e.t < 1850) {
-                        // cadena: eslabones del pivote a
-                        // la bola
-                        var chLinks = 14;
-                        for (var cli = 0; cli <= chLinks;
-                            cli++) {
-                          var clk = cli / chLinks;
-                          var clx = chPivX +
-                            (chBallX - chPivX) * clk;
-                          var cly = chPivY +
-                            (chBallY - chPivY) * clk +
-                            Math.sin(clk * Math.PI) *
-                            H * 0.03;
-                          ag.fillStyle(cli % 2 ?
-                            0x8a6a4c : 0x4a3826, 0.95);
-                          ag.fillEllipse(clx, cly,
-                            H * 0.026, H * 0.018);
-                        }
-                        // bola con puas
-                        var chR = H * 0.085;
-                        ag.fillStyle(0x6e4a22, 1);
-                        ag.fillEllipse(chBallX, chBallY,
-                          chR * 2, chR * 2);
-                        ag.fillStyle(0xa8742e, 1);
-                        ag.fillEllipse(chBallX - chR * 0.25,
-                          chBallY - chR * 0.25,
-                          chR * 1.25, chR * 1.25);
-                        for (var csp = 0; csp < 8; csp++) {
-                          var csA = csp / 8 * Math.PI * 2 +
-                            now / 650;
-                          ag.fillStyle(0xc98f3a, 1);
-                          ag.fillTriangle(
-                            chBallX + Math.cos(csA) *
-                              chR * 0.8,
-                            chBallY + Math.sin(csA) *
-                              chR * 0.8,
-                            chBallX + Math.cos(csA + 0.4) *
-                              chR * 0.8,
-                            chBallY + Math.sin(csA + 0.4) *
-                              chR * 0.8,
-                            chBallX + Math.cos(csA + 0.2) *
-                              chR * 1.45,
-                            chBallY + Math.sin(csA + 0.2) *
-                              chR * 1.45);
-                        }
-                        if (!e.attackHitDone && canAct &&
-                            chK > 0.12 && chK < 0.95 &&
-                            Math.abs(s.wolf.x - chBallX) <
-                              H * 0.17 &&
-                            Math.abs(chestPx - chBallY) <
-                              H * 0.24) {
-                          e.attackHitDone = true;
-                          if (s.hurtWolf) {
-                            s.hurtWolf(e.dir);
-                          }
-                        }
-                      }
-                      if (e.t >= 2050) bxEndAtk(2400, 2400);
+                      if (e.t >= 2300) bxEndAtk(1700, 2200); // canon humeante: nucleo expuesto
                     } else if (e.bossAtk === 'llamado') {
                       // v125 RITO en orden, sin azar:
                       // rugido/aviso (1250 ms, escudo
@@ -28883,6 +28582,77 @@
                         }
                       }
                       if (e.t >= 2600) bxEndAtk(1250, 0);
+                    } else if (e.bossAtk === 'garra') {
+                      // zarpazo de cerca con la hoja garra:
+                      // aviso con la garra levantada (cuadro
+                      // 1) -> carga atras (2) -> barrido
+                      // cruzando el cuerpo (3, conecta) ->
+                      // garra clavada en el piso (4) ->
+                      // recuperacion (5). Alcance real del
+                      // barrido pintado: la punta llega a
+                      // ~0.45H del centro de pies; dano UNA
+                      // vez, el escudo lo absorbe, saltarlo
+                      // o salir del alcance lo evita
+                      bxAnt(260, 560, 1250);
+                      if (e.t >= 260 && e.t < 620) {
+                        // embestida corta con el barrido:
+                        // la punta pintada llega a 0.45H y
+                        // el cuerpo se lanza tras la garra
+                        e.x = Math.max(2.86, Math.min(3.90,
+                          e.x + e.dir * 0.19 * dt));
+                      }
+                      if (!e.attackHitDone && e.t >= 300 &&
+                          e.t < 900 && canAct &&
+                          solesYF > FEET_HALL - 0.34 &&
+                          e.dir * bxDxPx > -H * 0.06 &&
+                          Math.abs(bxDxPx) < H * 0.68) {
+                        e.attackHitDone = true;
+                        if (s.hurtWolf) {
+                          s.hurtWolf(e.dir);
+                        }
+                      }
+                      if (!e.garraFx && e.t >= 560) {
+                        e.garraFx = true;
+                        bxGroundFx(bxCx + e.dir * H * 0.34,
+                          0.8);
+                        nbSfx('heavy', 0.18);
+                      }
+                      if (e.t >= 1250) {
+                        e.garraFx = false;
+                        e.garraCd = 2600;
+                        bxEndAtk(1150, 1600);
+                      }
+                    } else if (e.bossAtk ===
+                        'incinerador') {
+                      // chorro de fuego del canon pintado:
+                      // piloto en el aviso (cuadro 3) ->
+                      // chorro corto (1, punta a ~0.78H del
+                      // centro de pies) -> chorro largo (2,
+                      // punta a ~1.04H, el alcance real de
+                      // la hoja) -> apagado humeante (3).
+                      // La direccion queda fija al disparar:
+                      // cruzar a su espalda o saltar sobre
+                      // la llama lo evita; dano UNA vez por
+                      // chorro, el escudo lo absorbe
+                      bxAnt(450, 900, 1900);
+                      // punta pintada + borde del cuerpo
+                      // de Wolf-07 (su centro va detras)
+                      var incReach = e.t < 450 ? 0.86
+                        : e.t < 1500 ? 1.12 : 0;
+                      if (incReach > 0 &&
+                          !e.attackHitDone && canAct &&
+                          solesYF > FEET_HALL - 0.42 &&
+                          e.dir * bxDxPx > H * 0.10 &&
+                          Math.abs(bxDxPx) <
+                            H * incReach) {
+                        e.attackHitDone = true;
+                        if (s.hurtWolf) {
+                          s.hurtWolf(e.dir);
+                        }
+                      }
+                      if (e.t >= 1900) {
+                        bxEndAtk(1500, 1800);
+                      }
                     } else if (e.bossAtk === 'paso') {
                       // reposicion pesada a los 8 golpes:
                       // un paso largo hacia atras plantando
@@ -28943,6 +28713,7 @@
                     Math.exp(-dtMs / 160);
                   var bxDist = Math.abs(s.wolfXF - e.x);
                   var bxStepDir = 0;
+                  e.reyWalking = false;
                   if (canAct && !e.shieldOn &&
                       s.deathT < 0) {
                     if (bxDist > 0.54) {
@@ -28952,6 +28723,7 @@
                     }
                   }
                   if (bxStepDir !== 0) {
+                    e.reyWalking = true;
                     var bxPrevPhase = e.stepPhase || 0;
                     e.stepPhase = bxPrevPhase +
                       dtMs / 1080 * Math.PI;
@@ -29033,6 +28805,14 @@
                       // donde iba despues
                       e.campSummon = false;
                       e.patNext = 'llamado';
+                    } else if ((e.garraCd || 0) <= 0 &&
+                        bxDist < 0.34 &&
+                        solesYF > FEET_HALL - 0.34) {
+                      // garra reactiva: Wolf-07 pegado al
+                      // Rey recibe el zarpazo; entra fuera
+                      // de patron y el patron sigue donde
+                      // iba despues (como el anti-campeo)
+                      e.patNext = 'garra';
                     } else if ((e.patHits || 0) >= 8) {
                       // v113 RAIZ de "magma y llamado no
                       // salieron": el paso reiniciaba el
@@ -29046,12 +28826,20 @@
                       e.patNext = BX_PAT[
                         (e.patIdx || 0) % BX_PAT.length];
                       e.patIdx = (e.patIdx || 0) + 1;
+                      if (e.patNext === 'incinerador' &&
+                          bxDist > 0.72) {
+                        // fuera del alcance real del
+                        // chorro no lo quema al aire: ese
+                        // turno sale magma y el patron
+                        // sigue su orden
+                        e.patNext = 'magma';
+                      }
                     }
                     return;
                   }
                   if (canAct &&
                       Math.abs(solesYF - FEET_HALL) < 0.58 &&
-                      Math.abs(bxDxPx) < H * 0.26 &&
+                      Math.abs(bxDxPx) < H * 0.32 &&
                       s.hurtWolf) {
                     s.hurtWolf(bxDxPx >= 0 ? 1 : -1);
                   }
@@ -32687,6 +32475,12 @@
                   s.wolf.x = s.wolfXF * s.W;
                   s.wolf.y = s.feetY;
                   s.wolf.setAlpha(1);
+                  // v132 mismo tamano todo el viaje
+                  if (s.baseScale) {
+                    s.wolfFactor = 1;
+                    s.wolf.setScale(s.baseScale,
+                      s.baseScale);
+                  }
                 }
                 if (s.shadow) {
                   s.shadow.setPosition(s.wolfXF * s.W,
@@ -32829,9 +32623,7 @@
                   if (s.clearEnemyShots) {
                     s.clearEnemyShots();
                   }
-                  if (s.wolf && s.wolf.anims) {
-                    s.wolf.play('parado');
-                  }
+                  nbWolfNormalize(s, 'parado');
                   nbSfx('heavy', 0.10);
                   return;
                 }
@@ -32860,9 +32652,7 @@
                   if (s.clearEnemyShots) {
                     s.clearEnemyShots();
                   }
-                  if (s.wolf && s.wolf.anims) {
-                    s.wolf.play('caminar');
-                  }
+                  nbWolfNormalize(s, 'caminar');
                 }
               } else {
                 s.hiveExitStand = 0;
@@ -37555,14 +37345,46 @@
                 // del tramo nunca deja a Wolf-07 fuera
                 var nbLockMin = null, nbLockMax = null;
                 if (!s.incinerator) {
+                  // v132 RAIZ de "en los tambos y el acido
+                  // se quedo trabado": el tope invisible
+                  // x=1.30 (justo donde empieza el acido)
+                  // seguia puesto si un zombie inicial
+                  // quedaba DORMIDO o vivo fuera de vista,
+                  // y si Wolf-07 ya habia cruzado, el clamp
+                  // lo jalaba de vuelta a 1.30 y el cierre
+                  // de atras le impedia regresar a matarlo:
+                  // pared invisible sin salida legible.
+                  // Ahora: dormido no cierra (despierta por
+                  // cercania como siempre) y ya cruzado el
+                  // acido no hay tope que lo regrese; los
+                  // que queden vivos lo siguen (roam) y la
+                  // oleada avanza al caer
                   var initAlive = (s.scrapWave || 0) === 0 &&
                     (s.enemies || []).some(
                     function (e) {
                       return e.kind === 'zombie' &&
                         !e.cfg.wave && !e.cfg.floor &&
-                        (e.alive || e.reassembling);
+                        (e.reassembling ||
+                         (e.alive && e.state !== 'dormant'));
                     });
-                  if (initAlive) {
+                  if (initAlive && s.wolfXF > 1.30) {
+                    (s.enemies || []).forEach(function (e) {
+                      if (e.kind === 'zombie' &&
+                          !e.cfg.wave && !e.cfg.floor &&
+                          e.alive) {
+                        e.roam = true;
+                        if (e.state === 'dormant') {
+                          e.state = 'wake'; e.t = 0;
+                        }
+                      }
+                    });
+                    if (s.wolfXF > 2.60) nbLockMin = 2.54;
+                    else if (s.wolfXF > 2.02) {
+                      nbLockMin = 1.96;
+                    } else if (s.wolfXF > 1.42) {
+                      nbLockMin = 1.32;
+                    }
+                  } else if (initAlive) {
                     if (s.wolfXF > 0.58) nbLockMin = 0.48;
                     nbLockMax = 1.30;
                   } else if (s.wolfXF > 2.60) {
@@ -39965,12 +39787,20 @@
                 // shootEvents y sale como toque normal al terminar.
                 var aimIntentNow = s.aimDir === 'up'
                   ? aimUpIntent : aimDownIntent;
-                // v129 palanca de lado o X cancelan la cola;
-                // el disparo en curso termina y vuelve el control
-                if (!aimIntentNow &&
-                    (Math.abs(joyX) > 0.55 || keyDir ||
-                     hitQueuedAt)) {
+                // v132 palanca de lado o X cancelan la cola
+                // Y cortan el humo del disparo en curso en
+                // cuanto la bola ya salio: empujar de lado
+                // devuelve el control en ese cuadro, no al
+                // terminar el conjunto plantado
+                if ((Math.abs(joyX) > 0.55 || keyDir ||
+                     hitQueuedAt) &&
+                    (!aimIntentNow ||
+                     Math.abs(joyX) > 0.62)) {
                   s.aimNext = 0;
+                  if (s.aimT >= AIM_FIRE_AT &&
+                      s.jumpT < 0 && !s.falling) {
+                    s.aimT = AIM_TOTAL;
+                  }
                 }
                 if (aimIntentNow) {
                   while (shootEvents.length) {
@@ -39981,7 +39811,17 @@
                       // dejaban a Wolf-07 plantado/flotando en
                       // la pose de disparo arriba disparando
                       // solo, sin responder a la palanca
-                      if (s.aimNext < 3) s.aimNext++;
+                      if (s.aimNext < 3) {
+                        // v132 la cola caduca desde el PRIMER
+                        // toque encolado, no se renueva con
+                        // cada toque: tocar B seguido ya no
+                        // deja a Wolf-07 plantado sin fin
+                        if (s.aimNext === 0) {
+                          s.aimNextFirstAt =
+                            performance.now();
+                        }
+                        s.aimNext++;
+                      }
                       s.aimNextDir = s.aimDir;
                       s.aimNextAt = performance.now();
                       s.bIgnoreRelease++;
@@ -39991,11 +39831,13 @@
                     } else break;
                   }
                 }
-                if (s.aimNext > 0 && s.aimNextAt &&
-                    performance.now() - s.aimNextAt > 900) {
-                  s.aimNext = 0; // v128 cola caduca
+                if (s.aimNext > 0 &&
+                    performance.now() -
+                      (s.aimNextFirstAt || s.aimNextAt) > 900) {
+                  s.aimNext = 0; // v132 caduca del primer toque
                 }
                 if (s.aimT >= AIM_REFIRE_AT && s.aimNext > 0 &&
+                    aimIntentNow &&
                     s.aimNextDir === s.aimDir &&
                     (s.aimDir !== 'down' || s.jumpT >= 0 ||
                      (s.scrap && s.hallPlat >= BIN_PLAT_IDX &&
@@ -40745,8 +40587,11 @@
               // al terminar disparo/golpe/megabeam o, en ráfaga,
               // en cuanto la bola anterior ya salió.
               var queueAim = function (dir, at) {
-                // v129 tope en todos los caminos (antes solo
-                // la rama aim lo tenia)
+                // v129 tope en todos los caminos; v132 la
+                // cola caduca desde el primer toque
+                if (s.aimNext === 0) {
+                  s.aimNextFirstAt = at || performance.now();
+                }
                 if (s.aimNext < 3) s.aimNext++;
                 s.aimNextDir = dir;
                 s.aimNextAt = at || performance.now();
@@ -40817,7 +40662,8 @@
                   : 'up');
                 s.bIgnoreRelease++;
               }
-              if (s.aimNext && performance.now() - s.aimNextAt > 900) {
+              if (s.aimNext && performance.now() -
+                  (s.aimNextFirstAt || s.aimNextAt) > 900) {
                 s.aimNext = 0;
               }
               // lo que quedó en cola y ya hay hueco sale ahora
