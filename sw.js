@@ -1,10 +1,10 @@
-// NEOBOTS NEW ERA v131 — instalable y autoactualizable.
+// NEOBOTS NEW ERA v132 — instalable y autoactualizable.
 // Cada versión nueva sube el número de CACHE y los assets llevan el
 // número en el nombre: al abrir con internet entra la versión nueva
 // sola, sin borrar la app ni limpiar caché a mano. Nunca recarga a
 // mitad de partida.
-const CACHE = 'nb-shell-v131';
-const FILES = ["index.html", "manifest.json", "icon.svg", "icon-192.svg", "icon-512.svg", "assets/v131-1.js", "assets/v131-2.js", "assets/v131-3.js", "assets/v131-4.js", "assets/v131-5.js", "assets/v131-6.js", "assets/v131-7.js", "assets/v131-8.js", "assets/v131-9.js"];
+const CACHE = 'nb-shell-v132';
+const FILES = ["index.html", "manifest.json", "icon.svg", "icon-192.svg", "icon-512.svg", "assets/v132-1.js", "assets/v132-2.js", "assets/v132-3.js", "assets/v132-4.js", "assets/v132-5.js", "assets/v132-6.js", "assets/v132-7.js", "assets/v132-8.js", "assets/v132-9.js"];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => Promise.all(FILES.map((f) => {
     const fresh = (f === 'index.html' || f === 'manifest.json');
