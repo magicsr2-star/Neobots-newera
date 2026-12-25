@@ -28,7 +28,7 @@
       //  · UNA sola fuente de versión: NB_EMBEDDED de aquí; el
       //    juego deriva GAME_VERSION y el indicador visible de
       //    esta constante. Al subir versión: esta constante,
-      //    data:application/json;base64,eyJ2ZXJzaW9uIjoxMzN9Cg== y las etiquetas vNN del HTML.
+      //    data:application/json;base64,eyJ2ZXJzaW9uIjoxMzV9Cg== y las etiquetas vNN del HTML.
       //  · Doble chequeo en paralelo, tope 4 s: nb-version.json
       //    sin caché Y la cabecera del propio documento fresco
       //    (Range de 8 KB, sin bajar el juego entero). Manda el
@@ -46,7 +46,7 @@
       //  · En la tarjeta (blob:/data:) no se auto-navega: ahí la
       //    versión nueva la tiene que servir el visor al abrir.
       (function () {
-        var NB_EMBEDDED = 133;
+        var NB_EMBEDDED = 135;
         window.__NB_EMBEDDED = NB_EMBEDDED;
         var settled = false;
         var resolveGate;
@@ -203,11 +203,11 @@
           var opts = { cache: 'no-store',
                        signal: ctl ? ctl.signal : undefined };
           // v125: si el documento va incrustado en un solo
-          // archivo, data:application/json;base64,eyJ2ZXJzaW9uIjoxMzN9Cg== llega como data:
+          // archivo, data:application/json;base64,eyJ2ZXJzaW9uIjoxMzV9Cg== llega como data:
           // URI; pegarle ?ts=... corrompia el base64 y cada
           // carga tiraba ERR_INVALID_URL en consola. El
           // anti-cache solo va en rutas http(s) reales
-          var nbVerUrl = 'data:application/json;base64,eyJ2ZXJzaW9uIjoxMzN9Cg==';
+          var nbVerUrl = 'data:application/json;base64,eyJ2ZXJzaW9uIjoxMzV9Cg==';
           if (!/^(data|blob):/.test(nbVerUrl)) {
             nbVerUrl += '?ts=' + Date.now();
           }
@@ -399,17 +399,17 @@
       <div class="boot-bar" aria-hidden="true"><i></i></div>
       <p class="boot-step" id="bootStep" hidden></p>
       <button class="boot-retry" id="bootRetry" type="button" hidden>Reintentar</button>
-      <p class="nb-version" aria-hidden="true">v133</p>
+      <p class="nb-version" aria-hidden="true">v135</p>
     </div>
-<script src="assets/v133-1.js"></script>
-<script src="assets/v133-2.js"></script>
-<script src="assets/v133-3.js"></script>
-<script src="assets/v133-4.js"></script>
-<script src="assets/v133-5.js"></script>
-<script src="assets/v133-6.js"></script>
-<script src="assets/v133-7.js"></script>
-<script src="assets/v133-8.js"></script>
-<script src="assets/v133-9.js"></script>
+<script src="assets/v135-1.js"></script>
+<script src="assets/v135-2.js"></script>
+<script src="assets/v135-3.js"></script>
+<script src="assets/v135-4.js"></script>
+<script src="assets/v135-5.js"></script>
+<script src="assets/v135-6.js"></script>
+<script src="assets/v135-7.js"></script>
+<script src="assets/v135-8.js"></script>
+<script src="assets/v135-9.js"></script>
     <script>
       (function () {
         // FIX: vigilante del arranque. Si el script principal truena
@@ -4232,52 +4232,10 @@
         .hive-world .hive-img { top: calc(123.55cqh - 67.08cqw); }
         .hive-floor-1 .hive-img { top: calc(123.55cqh - 62.02cqw); }
       }
-      /* v128 riel de capullos como bandeja de cables del
-         panal: canal metalico con remaches y luces de zona,
-         no una barra plana pegada */
-      .hive-rail {
-        position: absolute; top: 13.2%; height: 2.1%;
-        border-radius: 5px;
-        background:
-          radial-gradient(circle at 8% 50%, #c8dcea 0 2px,
-            #141e28 2.5px, transparent 3.5px),
-          radial-gradient(circle at 92% 50%, #c8dcea 0 2px,
-            #141e28 2.5px, transparent 3.5px),
-          repeating-linear-gradient(90deg,
-            transparent 0 46px, rgba(10,18,26,.55) 46px 50px),
-          linear-gradient(180deg, #7e96a8 0%, #46586a 34%,
-            #232f3a 72%, #10181f 100%);
-        box-shadow: 0 5px 9px rgba(0,0,0,.6),
-          inset 0 2px 0 rgba(215,240,255,.4),
-          inset 0 -3px 5px rgba(0,0,0,.65);
-      }
-      .hive-floor-0 .hive-rail {
-        box-shadow: 0 5px 9px rgba(0,0,0,.6),
-          inset 0 2px 0 rgba(140,220,255,.55),
-          inset 0 -3px 5px rgba(0,0,0,.65),
-          0 0 14px rgba(80,190,255,.22);
-      }
-      .hive-floor-1 .hive-rail {
-        box-shadow: 0 5px 9px rgba(0,0,0,.6),
-          inset 0 2px 0 rgba(255,214,120,.55),
-          inset 0 -3px 5px rgba(0,0,0,.65),
-          0 0 14px rgba(255,185,50,.22);
-      }
-      .hive-floor-2 .hive-rail {
-        box-shadow: 0 5px 9px rgba(0,0,0,.6),
-          inset 0 2px 0 rgba(255,150,110,.55),
-          inset 0 -3px 5px rgba(0,0,0,.65),
-          0 0 14px rgba(255,90,50,.25);
-      }
-      .hive-rail::before, .hive-rail::after {
-        content: ""; position: absolute; top: -620%;
-        width: 3px; height: 620%;
-        background: repeating-linear-gradient(180deg,
-          #6d8496 0 5px, #2c3a46 5px 10px);
-      }
-      .hive-rail::before { left: 4%; }
-      .hive-rail::after { right: 4%; }
-      /* v128: sin bases decorativas; toda base visible del
+      /* v135 sin riel ni franja CSS: el nido esta
+         pintado en el fondo; los capullos cuelgan de
+         sus cables hasta salir del cuadro.
+         v128: sin bases decorativas; toda base visible del
          panal es hall-plat con colision (ver HIVE_PLATFORMS) */
       .hive-oil {
         position: absolute; top: 89.3%; height: 3.9%;
@@ -4305,70 +4263,20 @@
           linear-gradient(180deg, #3a2410, #120a04);
         box-shadow: 0 0 26px rgba(255,120,20,.55);
       }
-      /* v133 FUENTE VISIBLE DEL ACEITE: tanque de
-         tecnologia reutilizada con tuberia rota sobre el
-         charco; el aceite oscuro y espeso gotea de la
-         boca rota, nunca de la nada */
+      /* v135 FUENTE VISIBLE DEL ACEITE pintada: tanque
+         reutilizado con tuberia rota sobre el charco; la
+         gota CSS cae de la boca rota al aceite */
       .hive-oil-source {
-        position: absolute; left: 36.2%; top: 30%;
-        width: 6.4%; height: 59.5%; pointer-events: none;
+        position: absolute; left: 33.7%; top: 54%;
+        width: 2.9%; pointer-events: none;
       }
-      .hive-oil-tank {
-        position: absolute; left: 6%; top: 0; width: 88%;
-        height: 30%; border-radius: 14% 14% 18% 18% / 8%;
-        background:
-          repeating-linear-gradient(0deg,
-            transparent 0 18%, rgba(8,12,16,.55) 18% 21%),
-          linear-gradient(90deg, #141c24, #46586a 30%,
-            #7e96a8 48%, #2c3a46 72%, #0d141c);
-        box-shadow: inset 0 0 0 3px rgba(8,12,16,.8),
-          inset 0 -14px 20px rgba(0,0,0,.65),
-          0 8px 16px rgba(0,0,0,.55);
-      }
-      .hive-oil-tank::before {
-        content: ""; position: absolute; left: 12%;
-        right: 12%; top: 58%; height: 26%;
-        border-radius: 4px;
-        background: linear-gradient(180deg, #05070a,
-          #1a1408 70%, #2c1e08);
-        box-shadow: inset 0 2px 3px rgba(255,205,120,.35);
-      }
-      .hive-oil-tank::after {
-        content: ""; position: absolute; left: -8%;
-        right: -8%; top: -7%; height: 10%;
-        border-radius: 50%;
-        background: linear-gradient(180deg, #7e96a8,
-          #2c3a46);
-        box-shadow: 0 3px 6px rgba(0,0,0,.6);
-      }
-      .hive-oil-pipe {
-        position: absolute; left: 44%; top: 28%;
-        width: 13%; height: 56%;
-        background: linear-gradient(90deg, #0d141c,
-          #54697c 38%, #93a9ba 52%, #2c3a46 78%, #0a0f14);
-        box-shadow: inset 0 0 0 2px rgba(8,12,16,.7),
-          4px 0 8px rgba(0,0,0,.45);
-      }
-      .hive-oil-pipe::before {
-        content: ""; position: absolute; left: -55%;
-        right: -55%; top: 34%; height: 7%;
-        background: linear-gradient(180deg, #93a9ba,
-          #33424f 60%, #10181f);
-        border-radius: 3px;
-        box-shadow: 0 3px 5px rgba(0,0,0,.55);
-      }
-      .hive-oil-pipe::after {
-        /* boca rota dentada de donde cae el aceite */
-        content: ""; position: absolute; left: -18%;
-        right: -18%; bottom: -3.5%; height: 5%;
-        background: linear-gradient(180deg, #54697c,
-          #141c24);
-        clip-path: polygon(0 0, 100% 0, 88% 62%,
-          68% 30%, 52% 100%, 34% 38%, 16% 78%, 4% 44%);
+      .hive-oil-source img {
+        display: block; width: 100%; height: auto;
+        filter: drop-shadow(0 10px 12px rgba(0,0,0,.6));
       }
       .hive-oil-drip {
-        position: absolute; left: 47.5%; top: 86%;
-        width: 6%; height: 13%;
+        position: absolute; left: 45%; top: 99%;
+        width: 10%; height: 78%;
         border-radius: 50% 50% 60% 60% / 22% 22% 78% 78%;
         background: linear-gradient(180deg,
           rgba(70,80,92,.25), #05070a 38%, #000);
@@ -4384,38 +4292,6 @@
               opacity: 1; }
         82%, 100% { transform: translateY(52%)
               scaleY(.2); opacity: 0; }
-      }
-      /* v133 nido de cables en el piso: franja de cables
-         y tecnologia reutilizada DETRAS de la linea de
-         pies de Wolf-07 (su piso queda legible, sin
-         marana tapando pies ni enemigos) */
-      .hive-cablefloor {
-        position: absolute; left: 0; right: 0;
-        top: 84.5%; height: 6.5%; pointer-events: none;
-        opacity: .8;
-        background:
-          repeating-linear-gradient(93deg,
-            transparent 0 34px, rgba(20,28,36,.85) 34px 39px,
-            rgba(93,113,131,.7) 39px 41px,
-            transparent 41px 78px),
-          repeating-linear-gradient(87deg,
-            transparent 0 52px, rgba(44,58,70,.8) 52px 57px,
-            transparent 57px 110px),
-          linear-gradient(180deg, transparent,
-            rgba(10,16,22,.55) 55%, rgba(6,10,14,.85));
-        -webkit-mask-image: linear-gradient(180deg,
-          transparent, #000 38%, #000 82%, transparent);
-        mask-image: linear-gradient(180deg,
-          transparent, #000 38%, #000 82%, transparent);
-      }
-      .hive-floor-0 .hive-cablefloor {
-        box-shadow: inset 0 10px 18px rgba(80,190,255,.14);
-      }
-      .hive-floor-1 .hive-cablefloor {
-        box-shadow: inset 0 10px 18px rgba(255,185,50,.14);
-      }
-      .hive-floor-2 .hive-cablefloor {
-        box-shadow: inset 0 10px 18px rgba(255,90,50,.16);
       }
       /* v133 senal de ruta y guia: Nivel 1 o 2 segun el
          orden en que se escogio el camino, y flecha al
@@ -4509,61 +4385,39 @@
         box-shadow: 0 0 14px 4px rgba(81,224,122,.5);
         animation: scrapElevLamp 1.6s ease-in-out infinite;
       }
-      /* v131 PUERTA DEL PANAL (entrada piso azul y salida
-         de la arena): marco hexagonal tecnologico integrado
-         al escenario, dos hojas con celdas de panal que
-         deslizan a los lados, interior oscuro con luz de
-         zona y lampara roja/verde segun estado. La de
-         salida abre al vencer a la Reina; la de entrada
-         abre por cercania y al emerger del pasillo */
+      /* v135 PUERTA DEL NIDO pintada (entrada piso azul
+         y salida de la arena): marco con cables tejidos y
+         dos hojas de metal que deslizan tras el marco; el
+         centro de la puerta cae en el punto donde Wolf-07
+         entra (x 0.30) y sale (x 4.02), la base en la linea
+         de pies y la lampara pintada lleva el estado */
       .hive-door {
-        position: absolute; top: 60.5%; width: 6.2%;
-        height: 30%; pointer-events: none; overflow: hidden;
-        clip-path: polygon(16% 0, 84% 0, 100% 9%,
-          100% 100%, 0 100%, 0 9%);
-        background:
-          radial-gradient(ellipse 70% 55% at 50% 45%,
-            rgba(255,190,80,.16), transparent 72%),
-          linear-gradient(180deg, #06090d, #0a0f14 70%,
-            #04060a);
-        box-shadow: inset 0 0 0 4px rgba(8,14,20,.9),
-          inset 0 0 0 7px rgba(255,190,80,.28),
-          inset 0 0 30px rgba(0,0,0,.85),
-          0 6px 14px rgba(0,0,0,.55);
+        position: absolute; bottom: 9.5%; width: 7.6%;
+        aspect-ratio: 520 / 586; pointer-events: none;
+        overflow: hidden;
       }
-      .hive-door::after {
-        content: ""; position: absolute; inset: 0;
-        box-shadow: inset 0 0 0 3px rgba(255,205,110,.35),
-          inset 0 -18px 24px rgba(0,0,0,.6);
-        pointer-events: none; z-index: 3;
+      .hive-door img {
+        position: absolute; display: block;
+        pointer-events: none;
+      }
+      .hive-door .hive-door-frame {
+        inset: 0; width: 100%; height: 100%; z-index: 3;
+        filter: drop-shadow(0 8px 12px rgba(0,0,0,.55));
       }
       .hive-door-leaf {
-        position: absolute; top: 0; width: 51%; height: 100%;
-        z-index: 1;
-        background:
-          repeating-linear-gradient(60deg,
-            rgba(255,190,80,.13) 0 2px, transparent 2px 26px),
-          repeating-linear-gradient(-60deg,
-            rgba(255,190,80,.13) 0 2px, transparent 2px 26px),
-          repeating-linear-gradient(0deg,
-            rgba(255,190,80,.10) 0 2px, transparent 2px 26px),
-          linear-gradient(90deg, #10181f, #2c3d4e 55%,
-            #46586a 82%, #141e28);
-        box-shadow: inset 0 0 18px rgba(0,0,0,.65);
+        top: 13.5%; width: 34.5%; height: 83%; z-index: 2;
         transition: transform .9s cubic-bezier(.55,.06,.25,1);
       }
-      .hive-door-leaf.left { left: 0; }
-      .hive-door-leaf.right {
-        right: 0; transform: scaleX(-1);
-      }
+      .hive-door-leaf.left { left: 15.4%; }
+      .hive-door-leaf.right { left: 50.1%; }
       .hive-door.open .hive-door-leaf.left {
-        transform: translateX(-94%);
+        transform: translateX(-108%);
       }
       .hive-door.open .hive-door-leaf.right {
-        transform: scaleX(-1) translateX(-94%);
+        transform: translateX(108%);
       }
       .hive-door-lamp {
-        position: absolute; left: 50%; top: 3.5%; width: 11%;
+        position: absolute; left: 50%; top: 5.2%; width: 6.5%;
         aspect-ratio: 1; transform: translateX(-50%);
         border-radius: 50%; z-index: 4;
         background: radial-gradient(circle at 40% 35%,
@@ -4575,6 +4429,15 @@
         background: radial-gradient(circle at 40% 35%,
           #eaffea, #51e07a 45%, #0d5c28 80%);
         box-shadow: 0 0 14px 4px rgba(81,224,122,.55);
+      }
+      /* v135 bases del nido pintadas: rack roto colgando de
+         cables; la superficie plana del sprite (73.24% de
+         su alto) cae exacta en el top de la base, que es
+         la fisica de HIVE_PLATFORMS: pintura = fisica */
+      .hive-plat img {
+        display: block; width: 100%; height: 100%;
+        transform: translateY(-21%);
+        filter: drop-shadow(0 9px 10px rgba(0,0,0,.55));
       }
       @media (prefers-reduced-motion: reduce) {
         .hive-door-leaf { transition: none; }
@@ -5662,7 +5525,7 @@
         <p class="download-detail" id="downloadDetail">0 de 104 recursos</p>
         <button class="download-retry" id="downloadRetry" type="button" hidden>Reintentar</button>
       </div>
-      <p class="nb-version" aria-hidden="true">v133</p>
+      <p class="nb-version" aria-hidden="true">v135</p>
     </section>
 
     <!-- Title screen: the cover video plays after the G² GAMES intro and
@@ -5680,7 +5543,7 @@
         <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 6 6"/><path d="m22 9-6 6"/></svg>
         Sonido
       </button>
-      <p class="nb-version" aria-hidden="true">v133</p>
+      <p class="nb-version" aria-hidden="true">v135</p>
     </section>
 
     <!-- Main menu: the user's artwork is the background and real buttons
@@ -6135,11 +5998,11 @@
           </div>
         </div>
 
-          <!-- v126 camino arriba: panal tecnologico en tres pisos -->
+          <!-- v135 camino arriba: nido de cables en tres pisos -->
           <div class="hive-world floor-0" id="hiveWorldBg" aria-hidden="true">
             <div class="hive-floor hive-floor-0 on">
-              <img class="open-img hive-img" data-asset="nivel1-panal-azul-v126.webp" alt="">
-              <img class="open-img hive-img hive-img-2" data-asset="nivel1-panal-azul-v126.webp" alt="">
+              <img class="open-img hive-img" data-asset="nivel1-nido-azul-v135.webp" alt="">
+              <img class="open-img hive-img hive-img-2" data-asset="nivel1-nido-azul-v135.webp" alt="">
               <!-- v128: fuera la base y la percha decorativas
                    sin colision (Mauri: en unas bases se paraba
                    y en otras no podia subirse). Una sola regla
@@ -6148,34 +6011,31 @@
                    sentido donde Wolf-07 aterriza y se para;
                    las del panal son solo las hall-plat de
                    HIVE_PLATFORMS, pintadas en su x/y exacta -->
-              <div class="hive-door hive-entrydoor" id="hiveEntryDoor" style="left:0.1%"><span class="hive-door-leaf left"></span><span class="hive-door-leaf right"></span><span class="hive-door-lamp"></span></div>
-              <div class="hive-cablefloor"></div>
-              <div class="hive-sign" id="hiveLevelSign" style="left:7.5%;top:44%">NIVEL 1<small>NIDO DE CABLES · ASCENSOR →</small></div>
-              <div class="hive-rail" style="left:49%;width:23%"></div>
-              <div class="hall-plat" style="left:26.74%;top:70.00%;width:7.44%"><svg class="hall-chains" style="top:calc(-27.95% * 3.45);height:calc(27.95% * 3.45)" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="hcH1.15" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M6 0 V8" stroke="#5d7183" stroke-width="2.4" stroke-dasharray="3.4 2.6"/><path d="M3.6 2 H8.4 M3.6 6 H8.4" stroke="#33424f" stroke-width="1.6"/></pattern></defs><rect x="2" y="0" width="10" height="100" fill="url(#hcH1.15)"/><rect x="88" y="0" width="10" height="100" fill="url(#hcH1.15)"/></svg><div class="prop prop-platform"><img data-asset="caldera-props-v101.webp" alt=""></div></div><div class="hall-plat" style="left:54.65%;top:67.95%;width:7.44%"><svg class="hall-chains" style="top:calc(-25.90% * 3.45);height:calc(25.90% * 3.45)" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="hcH2.35" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M6 0 V8" stroke="#5d7183" stroke-width="2.4" stroke-dasharray="3.4 2.6"/><path d="M3.6 2 H8.4 M3.6 6 H8.4" stroke="#33424f" stroke-width="1.6"/></pattern></defs><rect x="2" y="0" width="10" height="100" fill="url(#hcH2.35)"/><rect x="88" y="0" width="10" height="100" fill="url(#hcH2.35)"/></svg><div class="prop prop-platform"><img data-asset="caldera-props-v101.webp" alt=""></div></div>
+              <div class="hive-door hive-entrydoor" id="hiveEntryDoor" style="left:3.2%"><img class="hive-door-leaf left" data-asset="nido-puerta-hoja-izq-v135.webp" alt=""><img class="hive-door-leaf right" data-asset="nido-puerta-hoja-der-v135.webp" alt=""><img class="hive-door-frame" data-asset="nido-puerta-marco-v135.webp" alt=""><span class="hive-door-lamp"></span></div>
+              
+              <div class="hive-sign" id="hiveLevelSign" style="left:22%;top:50%">NIVEL 1<small>NIDO DE CABLES · ASCENSOR →</small></div>
+              <div class="hall-plat hive-plat" style="left:26.74%;top:72.82%;width:7.44%;height:43.9%"><img data-asset="nido-plataforma-v135.webp" alt=""></div><div class="hall-plat hive-plat" style="left:54.65%;top:70.77%;width:7.44%;height:43.9%"><img data-asset="nido-plataforma-v135.webp" alt=""></div>
               <div class="hive-lift hive-lift-r on" style="left:93.5%"><div class="prop prop-elev-frame"><img data-asset="caldera-props-v101.webp" alt=""></div><div class="scrap-elevator-cables"></div><span class="scrap-elevator-car prop prop-elev-car"><img data-asset="caldera-props-v101.webp" alt=""></span><span class="hive-lift-lamp"></span></div>
             </div>
             <div class="hive-floor hive-floor-1">
-              <img class="open-img hive-img" data-asset="nivel1-panal-amarillo-v126.webp" alt="">
-              <img class="open-img hive-img hive-img-2" data-asset="nivel1-panal-amarillo-v126.webp" alt="">
-              <div class="hive-cablefloor"></div>
-              <div class="hive-oil-source" aria-hidden="true"><div class="hive-oil-tank"></div><div class="hive-oil-pipe"></div><div class="hive-oil-drip"></div></div>
+              <img class="open-img hive-img" data-asset="nivel1-nido-amarillo-v135.webp" alt="">
+              <img class="open-img hive-img hive-img-2" data-asset="nivel1-nido-amarillo-v135.webp" alt="">
+              
+              <div class="hive-oil-source" aria-hidden="true"><img data-asset="nido-tanque-aceite-v135.webp" alt=""><div class="hive-oil-drip"></div></div>
               <div class="hive-oil" id="hiveOil" style="left:31.4%;width:16.3%"></div>
-              <div class="hive-sign" style="left:7.5%;top:44%">CRIADERO<small>ACEITE PEGAJOSO · ASCENSOR →</small></div>
+              <div class="hive-sign" style="left:22%;top:50%">CRIADERO<small>ACEITE PEGAJOSO · ASCENSOR →</small></div>
               <div class="hive-rey-scrap" id="hiveReyScrap" aria-hidden="true"><img data-asset="rey-destruccion-v132-5.webp" alt=""></div>
-              <div class="hive-rail" style="left:53.5%;width:24%"></div>
-              <div class="hall-plat" style="left:12.79%;top:68.97%;width:7.44%"><svg class="hall-chains" style="top:calc(-26.92% * 3.45);height:calc(26.92% * 3.45)" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="hcH0.55" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M6 0 V8" stroke="#5d7183" stroke-width="2.4" stroke-dasharray="3.4 2.6"/><path d="M3.6 2 H8.4 M3.6 6 H8.4" stroke="#33424f" stroke-width="1.6"/></pattern></defs><rect x="2" y="0" width="10" height="100" fill="url(#hcH0.55)"/><rect x="88" y="0" width="10" height="100" fill="url(#hcH0.55)"/></svg><div class="prop prop-platform"><img data-asset="caldera-props-v101.webp" alt=""></div></div><div class="hall-plat" style="left:60.47%;top:66.92%;width:7.44%"><svg class="hall-chains" style="top:calc(-24.87% * 3.45);height:calc(24.87% * 3.45)" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="hcH2.6" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M6 0 V8" stroke="#5d7183" stroke-width="2.4" stroke-dasharray="3.4 2.6"/><path d="M3.6 2 H8.4 M3.6 6 H8.4" stroke="#33424f" stroke-width="1.6"/></pattern></defs><rect x="2" y="0" width="10" height="100" fill="url(#hcH2.6)"/><rect x="88" y="0" width="10" height="100" fill="url(#hcH2.6)"/></svg><div class="prop prop-platform"><img data-asset="caldera-props-v101.webp" alt=""></div></div>
+              <div class="hall-plat hive-plat" style="left:12.79%;top:71.79%;width:7.44%;height:43.9%"><img data-asset="nido-plataforma-v135.webp" alt=""></div><div class="hall-plat hive-plat" style="left:60.47%;top:69.74%;width:7.44%;height:43.9%"><img data-asset="nido-plataforma-v135.webp" alt=""></div>
               <div class="hive-lift hive-lift-l" style="left:0.4%"><div class="prop prop-elev-frame"><img data-asset="caldera-props-v101.webp" alt=""></div><div class="scrap-elevator-cables"></div><span class="scrap-elevator-car prop prop-elev-car"><img data-asset="caldera-props-v101.webp" alt=""></span><span class="hive-lift-lamp"></span></div>
               <div class="hive-lift hive-lift-r on" style="left:93.5%"><div class="prop prop-elev-frame"><img data-asset="caldera-props-v101.webp" alt=""></div><div class="scrap-elevator-cables"></div><span class="scrap-elevator-car prop prop-elev-car"><img data-asset="caldera-props-v101.webp" alt=""></span><span class="hive-lift-lamp"></span></div>
             </div>
             <div class="hive-floor hive-floor-2">
-              <img class="open-img hive-img" data-asset="nivel1-panal-rojo-v126.webp" alt="">
-              <img class="open-img hive-img hive-img-2" data-asset="nivel1-panal-rojo-v126.webp" alt="">
-              <div class="hive-rail" style="left:65%;width:28%"></div>
-              <div class="hive-cablefloor"></div>
-              <div class="hive-sign" style="left:7.5%;top:44%">ASCENSO<small>ARENA DE LA REINA →</small></div>
-              <div class="hive-door hive-exitdoor" id="hiveExitDoor" style="left:93.6%"><span class="hive-door-leaf left"></span><span class="hive-door-leaf right"></span><span class="hive-door-lamp"></span></div>
-              <div class="hall-plat" style="left:10.47%;top:71.54%;width:7.44%"><svg class="hall-chains" style="top:calc(-29.49% * 3.45);height:calc(29.49% * 3.45)" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="hcH0.45" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M6 0 V8" stroke="#5d7183" stroke-width="2.4" stroke-dasharray="3.4 2.6"/><path d="M3.6 2 H8.4 M3.6 6 H8.4" stroke="#33424f" stroke-width="1.6"/></pattern></defs><rect x="2" y="0" width="10" height="100" fill="url(#hcH0.45)"/><rect x="88" y="0" width="10" height="100" fill="url(#hcH0.45)"/></svg><div class="prop prop-platform"><img data-asset="caldera-props-v101.webp" alt=""></div></div><div class="hall-plat" style="left:22.09%;top:58.72%;width:7.44%"><svg class="hall-chains" style="top:calc(-16.67% * 3.45);height:calc(16.67% * 3.45)" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="hcH0.95" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M6 0 V8" stroke="#5d7183" stroke-width="2.4" stroke-dasharray="3.4 2.6"/><path d="M3.6 2 H8.4 M3.6 6 H8.4" stroke="#33424f" stroke-width="1.6"/></pattern></defs><rect x="2" y="0" width="10" height="100" fill="url(#hcH0.95)"/><rect x="88" y="0" width="10" height="100" fill="url(#hcH0.95)"/></svg><div class="prop prop-platform"><img data-asset="caldera-props-v101.webp" alt=""></div></div><div class="hall-plat" style="left:33.72%;top:45.90%;width:7.44%"><svg class="hall-chains" style="top:calc(-3.85% * 3.45);height:calc(3.85% * 3.45)" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="hcH1.45" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M6 0 V8" stroke="#5d7183" stroke-width="2.4" stroke-dasharray="3.4 2.6"/><path d="M3.6 2 H8.4 M3.6 6 H8.4" stroke="#33424f" stroke-width="1.6"/></pattern></defs><rect x="2" y="0" width="10" height="100" fill="url(#hcH1.45)"/><rect x="88" y="0" width="10" height="100" fill="url(#hcH1.45)"/></svg><div class="prop prop-platform"><img data-asset="caldera-props-v101.webp" alt=""></div></div><div class="hall-plat" style="left:45.35%;top:58.72%;width:7.44%"><svg class="hall-chains" style="top:calc(-16.67% * 3.45);height:calc(16.67% * 3.45)" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="hcH1.95" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M6 0 V8" stroke="#5d7183" stroke-width="2.4" stroke-dasharray="3.4 2.6"/><path d="M3.6 2 H8.4 M3.6 6 H8.4" stroke="#33424f" stroke-width="1.6"/></pattern></defs><rect x="2" y="0" width="10" height="100" fill="url(#hcH1.95)"/><rect x="88" y="0" width="10" height="100" fill="url(#hcH1.95)"/></svg><div class="prop prop-platform"><img data-asset="caldera-props-v101.webp" alt=""></div></div><div class="hall-plat" style="left:66.28%;top:70.00%;width:7.44%"><svg class="hall-chains" style="top:calc(-27.95% * 3.45);height:calc(27.95% * 3.45)" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="hcH2.85" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M6 0 V8" stroke="#5d7183" stroke-width="2.4" stroke-dasharray="3.4 2.6"/><path d="M3.6 2 H8.4 M3.6 6 H8.4" stroke="#33424f" stroke-width="1.6"/></pattern></defs><rect x="2" y="0" width="10" height="100" fill="url(#hcH2.85)"/><rect x="88" y="0" width="10" height="100" fill="url(#hcH2.85)"/></svg><div class="prop prop-platform"><img data-asset="caldera-props-v101.webp" alt=""></div></div><div class="hall-plat" style="left:82.56%;top:70.00%;width:7.44%"><svg class="hall-chains" style="top:calc(-27.95% * 3.45);height:calc(27.95% * 3.45)" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="hcH3.55" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M6 0 V8" stroke="#5d7183" stroke-width="2.4" stroke-dasharray="3.4 2.6"/><path d="M3.6 2 H8.4 M3.6 6 H8.4" stroke="#33424f" stroke-width="1.6"/></pattern></defs><rect x="2" y="0" width="10" height="100" fill="url(#hcH3.55)"/><rect x="88" y="0" width="10" height="100" fill="url(#hcH3.55)"/></svg><div class="prop prop-platform"><img data-asset="caldera-props-v101.webp" alt=""></div></div>
+              <img class="open-img hive-img" data-asset="nivel1-nido-rojo-v135.webp" alt="">
+              <img class="open-img hive-img hive-img-2" data-asset="nivel1-nido-rojo-v135.webp" alt="">
+              
+              <div class="hive-sign" style="left:22%;top:50%">ASCENSO<small>ARENA DE LA REINA →</small></div>
+              <div class="hive-door hive-exitdoor" id="hiveExitDoor" style="left:89.7%"><img class="hive-door-leaf left" data-asset="nido-puerta-hoja-izq-v135.webp" alt=""><img class="hive-door-leaf right" data-asset="nido-puerta-hoja-der-v135.webp" alt=""><img class="hive-door-frame" data-asset="nido-puerta-marco-v135.webp" alt=""><span class="hive-door-lamp"></span></div>
+              <div class="hall-plat hive-plat" style="left:10.47%;top:74.36%;width:7.44%;height:43.9%"><img data-asset="nido-plataforma-v135.webp" alt=""></div><div class="hall-plat hive-plat" style="left:22.09%;top:61.54%;width:7.44%;height:43.9%"><img data-asset="nido-plataforma-v135.webp" alt=""></div><div class="hall-plat hive-plat" style="left:33.72%;top:48.72%;width:7.44%;height:43.9%"><img data-asset="nido-plataforma-v135.webp" alt=""></div><div class="hall-plat hive-plat" style="left:45.35%;top:61.54%;width:7.44%;height:43.9%"><img data-asset="nido-plataforma-v135.webp" alt=""></div><div class="hall-plat hive-plat" style="left:66.28%;top:72.82%;width:7.44%;height:43.9%"><img data-asset="nido-plataforma-v135.webp" alt=""></div><div class="hall-plat hive-plat" style="left:82.56%;top:72.82%;width:7.44%;height:43.9%"><img data-asset="nido-plataforma-v135.webp" alt=""></div>
               <div class="hive-lift hive-lift-l" style="left:0.4%"><div class="prop prop-elev-frame"><img data-asset="caldera-props-v101.webp" alt=""></div><div class="scrap-elevator-cables"></div><span class="scrap-elevator-car prop prop-elev-car"><img data-asset="caldera-props-v101.webp" alt=""></span><span class="hive-lift-lamp"></span></div>
             </div>
           </div>
@@ -6399,7 +6259,7 @@
                 <div class="nb-pack-item" id="nbItemMagma">
                   <img id="nbItemMagmaImg" alt="N&uacute;cleo de Magma">
                   <h3>N&Uacute;CLEO DE MAGMA</h3>
-                  <p>Disparos de fuego que queman y prenden el aceite. Golpe X deja llamarada. Se rellena con brasas y panales secos.</p>
+                  <p>Disparos de fuego que queman y prenden el aceite. Golpe X deja llamarada. Se rellena con brasas y nidos secos.</p>
                   <button class="nb-pack-equip" id="nbEquipMagma" type="button">EQUIPAR</button>
                 </div>
                 <div class="nb-pack-item" id="nbItemTaladro">
@@ -6442,7 +6302,8 @@
             <ul id="finalAchievementsList"></ul>
           </div>
           <div class="level-complete-actions">
-            <button class="level-complete-btn" id="levelCompleteAgain" type="button">JUGAR OTRA VEZ</button>
+            <button class="level-complete-btn" id="levelCompleteAdvance" type="button">AVANZAR &#9656;</button>
+            <button class="level-complete-btn secondary" id="levelCompleteAgain" type="button">JUGAR OTRA VEZ</button>
             <button class="level-complete-btn secondary" id="levelCompleteBack" type="button">VOLVER</button>
           </div>
           <div class="level-complete-hint">Toca para completar el conteo</div>
@@ -6455,7 +6316,7 @@
          rápido a cada zona; los botones los crea el bloque JS
          marcado PRUEBA desde su lista de zonas -->
     <div class="test-panel" id="testPanel" aria-label="Acceso rápido de prueba a cada zona">
-      <button class="test-tag" id="testToggle" type="button" aria-expanded="false" aria-label="Abrir acceso de prueba a cada zona">PRUEBA <span class="nb-version">v133</span> &#9656;</button>
+      <button class="test-tag" id="testToggle" type="button" aria-expanded="false" aria-label="Abrir acceso de prueba a cada zona">PRUEBA <span class="nb-version">v135</span> &#9656;</button>
     </div>
 
     <script>
@@ -6766,7 +6627,7 @@
         // v84: la versión vive en UN solo lugar, NB_EMBEDDED del
         // head (de ahí sale GAME_VERSION y el indicador visible;
         // antes quedó desfasada: 82 en el documento v83). Al subir
-        // versión: NB_EMBEDDED, data:application/json;base64,eyJ2ZXJzaW9uIjoxMzN9Cg== y las
+        // versión: NB_EMBEDDED, data:application/json;base64,eyJ2ZXJzaW9uIjoxMzV9Cg== y las
         // etiquetas vNN del HTML, a la misma versión.
         var GAME_VERSION = 'offline-' +
           (window.__NB_EMBEDDED || 84);
@@ -7077,9 +6938,17 @@
         // descarga en laboratorio/pasillo
         var HIVE_ASSETS = [];
         if (NB_LEVELS_ONLY) {
-          HIVE_ASSETS.push(P('nivel1-panal-azul-v126.webp'));
-          HIVE_ASSETS.push(P('nivel1-panal-amarillo-v126.webp'));
-          HIVE_ASSETS.push(P('nivel1-panal-rojo-v126.webp'));
+          HIVE_ASSETS.push(P('nivel1-nido-azul-v135.webp'));
+          HIVE_ASSETS.push(P('nivel1-nido-amarillo-v135.webp'));
+          HIVE_ASSETS.push(P('nivel1-nido-rojo-v135.webp'));
+          // v135 piezas pintadas del nido (puerta, bases,
+          // tanque de aceite, secreto): diferidas igual
+          HIVE_ASSETS.push(P('nido-puerta-marco-v135.webp'));
+          HIVE_ASSETS.push(P('nido-puerta-hoja-izq-v135.webp'));
+          HIVE_ASSETS.push(P('nido-puerta-hoja-der-v135.webp'));
+          HIVE_ASSETS.push(P('nido-plataforma-v135.webp'));
+          HIVE_ASSETS.push(P('nido-tanque-aceite-v135.webp'));
+          HIVE_ASSETS.push(P('nido-secreto-v135.webp'));
           HIVE_ASSETS.push(P('plataforma-movil.webp'));
           HIVE_ASSETS.push(P('caldera-props-v101.webp'));
           HIVE_ASSETS.push(P('item-bateria-v105.webp'));
@@ -7342,11 +7211,19 @@
             var hiveFloorNow = (typeof wolfScene !== 'undefined' &&
               wolfScene && wolfScene.hiveFloor) || 0;
             var hiveImg = name ===
-              ['nivel1-panal-azul-v126.webp',
-               'nivel1-panal-amarillo-v126.webp',
-               'nivel1-panal-rojo-v126.webp'][hiveFloorNow] ||
+              ['nivel1-nido-azul-v135.webp',
+               'nivel1-nido-amarillo-v135.webp',
+               'nivel1-nido-rojo-v135.webp'][hiveFloorNow] ||
               name === 'caldera-props-v101.webp' ||
-              name === 'plataforma-movil.webp';
+              name === 'plataforma-movil.webp' ||
+              // v135 piezas pintadas del nido: sin esta lista
+              // la boveda nunca les apuntaba el src y puerta
+              // y bases salian como rectangulos vacios
+              name === 'nido-puerta-marco-v135.webp' ||
+              name === 'nido-puerta-hoja-izq-v135.webp' ||
+              name === 'nido-puerta-hoja-der-v135.webp' ||
+              name === 'nido-plataforma-v135.webp' ||
+              name === 'nido-tanque-aceite-v135.webp';
             if (NB_LEVELS_ONLY &&
                 !(name === 'nivel1-lab.webp' && NB_LAB_WANTED) &&
                 name !== 'hud-vida.webp' &&
@@ -7699,6 +7576,8 @@
             document.querySelectorAll(
               '#hiveWorldBg .hive-img, ' +
               '#hiveWorldBg .hall-plat img, ' +
+              '#hiveWorldBg .hive-door img, ' +
+              '#hiveWorldBg .hive-oil-source img, ' +
               '#hiveWorldBg .hive-lift img').forEach(function (img) {
               var nm = img.getAttribute('data-asset');
               if (nm && !img.getAttribute('src')) {
@@ -7710,9 +7589,9 @@
             });
           }
           ensureDeferredAssets('hive');
-          ensureZoneArt(P('nivel1-panal-azul-v126.webp'), null, false);
-          ensureZoneArt(P('nivel1-panal-amarillo-v126.webp'), null, false);
-          ensureZoneArt(P('nivel1-panal-rojo-v126.webp'), null, false);
+          ensureZoneArt(P('nivel1-nido-azul-v135.webp'), null, false);
+          ensureZoneArt(P('nivel1-nido-amarillo-v135.webp'), null, false);
+          ensureZoneArt(P('nivel1-nido-rojo-v135.webp'), null, false);
           ensureZoneArt(P('caldera-props-v101.webp'), null, false);
           if (typeof wolfScene !== 'undefined' && wolfScene) {
             if (wolfScene.ensureEnemyTextures) wolfScene.ensureEnemyTextures();
@@ -7730,9 +7609,9 @@
         function releaseZoneDomArt(zone, keepOtherFloor) {
           if (!NB_LEVELS_ONLY) return;
           var names = zone === 'hive'
-            ? ['nivel1-panal-azul-v126.webp',
-               'nivel1-panal-amarillo-v126.webp',
-               'nivel1-panal-rojo-v126.webp']
+            ? ['nivel1-nido-azul-v135.webp',
+               'nivel1-nido-amarillo-v135.webp',
+               'nivel1-nido-rojo-v135.webp']
             : zone === 'incinerator'
             ? ['nivel1-caldera-v100.webp',
                'caldera-llama-v104.webp']
@@ -10045,9 +9924,9 @@
                 'img[data-asset="nivel1-pasillo-alto.webp"], ' +
                 'img[data-asset="nivel1-pasillo-alto-limpio.webp"], ' +
                 'img[data-asset="nivel1-chatarra-2.webp"], ' +
-                'img[data-asset="nivel1-panal-azul-v126.webp"], ' +
-                'img[data-asset="nivel1-panal-amarillo-v126.webp"], ' +
-                'img[data-asset="nivel1-panal-rojo-v126.webp"], ' +
+                'img[data-asset="nivel1-nido-azul-v135.webp"], ' +
+                'img[data-asset="nivel1-nido-amarillo-v135.webp"], ' +
+                'img[data-asset="nivel1-nido-rojo-v135.webp"], ' +
                 'img[data-asset="plataforma-movil.webp"]'
               ).forEach(function (img) {
                 delete img.dataset.applied;
@@ -10454,6 +10333,9 @@
           'finalScore');
         var finalTimeEl = document.getElementById(
           'finalTime');
+        var levelCompleteAdvanceBtn =
+          document.getElementById(
+            'levelCompleteAdvance');
         var levelCompleteAgainBtn = document.getElementById(
           'levelCompleteAgain');
         var levelCompleteBackBtn = document.getElementById(
@@ -10669,13 +10551,12 @@
                     finalResult.achievements.join(', ')
                   : ''));
             }
-            if (levelCompleteAgainBtn) {
+            var focusBtn = levelCompleteAdvanceBtn ||
+              levelCompleteAgainBtn;
+            if (focusBtn) {
               try {
-                levelCompleteAgainBtn.focus({
-                  preventScroll: true });
-              } catch (e) {
-                levelCompleteAgainBtn.focus();
-              }
+                focusBtn.focus({ preventScroll: true });
+              } catch (e) { focusBtn.focus(); }
             }
           }
         }
@@ -10800,6 +10681,81 @@
               if (e.target.closest('button')) return;
               e.preventDefault();
               skipLevelCompleteCount();
+            });
+        }
+        if (levelCompleteAdvanceBtn) {
+          levelCompleteAdvanceBtn.addEventListener(
+            'click', function (e) {
+              e.preventDefault();
+              e.stopPropagation();
+              if (!finalDone) {
+                skipLevelCompleteCount();
+                return;
+              }
+              if (finalActionDone) return;
+              finalActionDone = true;
+              hideLevelComplete();
+              if (gameFade) {
+                gameFade.style.opacity = '0';
+                gameFade.classList.remove('on');
+              }
+              var sc = (typeof wolfScene !== 'undefined')
+                ? wolfScene : null;
+              var otherPending = sc &&
+                !(sc.chimeraBossDone && sc.queenDone);
+              if (sc && otherPending && sc.setArea) {
+                // v134 AVANZAR: primer jefe vencido, de
+                // vuelta al pasillo con mochila e item
+                // para tomar el otro camino (Nivel 2).
+                // Puntos, tiempo y vidas siguen.
+                sc.levelExitPhase = 0;
+                sc.levelExitT = 0;
+                sc.hiveExitPhase = 0;
+                sc.hiveLiftBusy = false;
+                sc.bossArenaLock = false;
+                sc.queenArenaLock = false;
+                sc.bossCineFocusX = null;
+                sc.bossCineFocusY = null;
+                (sc.enemies || []).forEach(function (e) {
+                  if (e.bossFxG) e.bossFxG.clear();
+                  e.shieldOn = false;
+                  e.shieldFormK = 0;
+                });
+                sc.wolfXF = 1.0;
+                sc.walkVel = 0;
+                sc.setArea('hall', 1.765, false,
+                  false);
+                if (typeof nbWolfNormalize ===
+                    'function') {
+                  nbWolfNormalize(sc, 'parado');
+                }
+                if (sc.wolf) {
+                  sc.wolf.setAlpha(1);
+                  sc.wolf.x = sc.wolfXF * sc.W;
+                  sc.wolf.y = sc.feetY;
+                }
+                hudResume();
+                nbUnlockControl();
+                if (typeof joy !== 'undefined' && joy) {
+                  joy.classList.add('show');
+                }
+                if (typeof gamePad !== 'undefined' &&
+                    gamePad) {
+                  gamePad.classList.add('show');
+                }
+                if (sc.nbBanner) {
+                  sc.nbBanner('NIVEL 2',
+                    'ELIGE EL OTRO CAMINO');
+                }
+                if (sc.layoutEnemies) {
+                  sc.layoutEnemies();
+                }
+              } else {
+                hudStart();
+                if (sc && sc.playSequence) {
+                  sc.playSequence();
+                }
+              }
             });
         }
         if (levelCompleteAgainBtn) {
@@ -11245,6 +11201,15 @@
             t.bPendingAt = 0;
             t.nbWrapped = null;
             if (t.nbWrapImg) t.nbWrapImg.setVisible(false);
+            // v134 la limpieza tambien baja la pose: sin
+            // esto Wolf-07 llegaba a la zona nueva en pose
+            // de disparo arriba aunque aimT ya valiera -1
+            if (t.wolf && t.wolf.texture &&
+                /disparo-(arriba|abajo|agachado)/.test(
+                  t.wolf.texture.key) &&
+                t.textures && t.textures.exists('parado-1')) {
+              t.wolf.setTexture('parado-1');
+            }
           }
         }
         function nbClearAllInput() {
@@ -11355,6 +11320,10 @@
           if (typeof gamePad !== 'undefined' && gamePad) {
             gamePad.classList.add('show');
           }
+          if (s && s.scene && s.scene.isPaused &&
+              s.scene.isPaused()) {
+            try { s.scene.resume(); } catch (e) { nbWarn(e); }
+          }
           nbUnlockControl();
         }
         setInterval(function () {
@@ -11392,6 +11361,138 @@
               s.wolf.setTexture(s.textures.exists('parado-1')
                 ? 'parado-1' : s.wolf.texture.key);
             }
+          }
+          // v134 INVARIANTES (regla de Mauri): estados
+          // imposibles se detectan y se recuperan solos,
+          // fuera de Phaser, sin romper la partida.
+          if (s && typeof onGame !== 'undefined' && onGame &&
+              s.wolf && !s.nbPaused) {
+            var nbNowW = performance.now();
+            var cineOn = !!document.querySelector(
+              '.boss-cine.on');
+            var finalOn = !!document.querySelector(
+              '.level-complete.show');
+            // 1) latido muerto con control dado: el bucle
+            // dejo de pintar; se reanuda y se limpia
+            if (wolfControl && window.__nbFrameAt &&
+                nbNowW - window.__nbFrameAt > 2000 &&
+                !s.seqRunning) {
+              window.__nbFrameAt = nbNowW;
+              nbRecoverControl(false);
+              return;
+            }
+            // 2) controles ausentes en partida activa
+            if (wolfControl && !s.seqRunning && !cineOn &&
+                !finalOn && typeof joy !== 'undefined' &&
+                joy && (!joy.classList.contains('show') ||
+                (typeof gamePad !== 'undefined' && gamePad &&
+                 !gamePad.classList.contains('show')))) {
+              joy.classList.add('show');
+              if (typeof gamePad !== 'undefined' &&
+                  gamePad) gamePad.classList.add('show');
+            }
+            // 3) aim vivo sin intencion de palanca/tecla
+            if (s.aimT >= 0 && s.aimDir === 'up' &&
+                s.aimWallAt &&
+                nbNowW - s.aimWallAt > 700 &&
+                !nbAimUpIntent()) {
+              nbClearAimState(s);
+            }
+            // 4) pose de disparo sin disparo vivo
+            if (s.wolf.texture &&
+                /disparo-(arriba|abajo|agachado)/.test(
+                  s.wolf.texture.key) &&
+                s.aimT < 0 && s.shootT < 0 &&
+                !s.seqRunning && s.deathT < 0) {
+              if (!s.nbPoseStaleAt) {
+                s.nbPoseStaleAt = nbNowW;
+              } else if (nbNowW - s.nbPoseStaleAt > 800) {
+                s.nbPoseStaleAt = 0;
+                if (s.textures.exists('parado-1')) {
+                  s.wolf.setTexture('parado-1');
+                }
+              }
+            } else s.nbPoseStaleAt = 0;
+            // 5) dialogo visible sin jefe en cinematica:
+            // se cierra y el control vuelve
+            if (cineOn) {
+              var cineBoss = (s.enemies || []).some(
+                function (e) {
+                  return (e.kind === 'reina' ||
+                    e.kind === 'chimera-x') &&
+                    e.state === 'cine';
+                });
+              if (!cineBoss) {
+                var cineEl = document.getElementById(
+                  'bossCine');
+                if (cineEl) {
+                  cineEl.classList.remove('on');
+                  cineEl.setAttribute('aria-hidden',
+                    'true');
+                }
+                s.bossCineFocusX = null;
+                s.bossCineFocusY = null;
+                if (!wolfControl) nbUnlockControl();
+                if (typeof joy !== 'undefined' && joy) {
+                  joy.classList.add('show');
+                }
+                if (typeof gamePad !== 'undefined' &&
+                    gamePad) {
+                  gamePad.classList.add('show');
+                }
+              }
+            }
+            // 6) escudo del Rey sin invocados vivos, o
+            // invocado inalcanzable tras el jefe
+            (s.enemies || []).forEach(function (e) {
+              if (e.kind === 'chimera-x' && e.alive &&
+                  e.shieldOn) {
+                var summons = (s.enemies || []).filter(
+                  function (o) {
+                    return o.alive && o.respawned &&
+                      o.cfg.floor === 'chimera' &&
+                      (o.kind === 'zombie' ||
+                       o.kind === 'crawler');
+                  });
+                if (!summons.length &&
+                    e.state !== 'attack') {
+                  e.shieldClosing = true;
+                }
+                summons.forEach(function (o) {
+                  var behind = (o.x - e.x) *
+                    (s.wolfXF - e.x) < 0 &&
+                    Math.abs(o.x - e.x) < 0.55 &&
+                    o.state !== 'boss-enter';
+                  if (behind) {
+                    if (!o.nbUnreachAt) {
+                      o.nbUnreachAt = nbNowW;
+                    } else if (nbNowW -
+                        o.nbUnreachAt > 2500) {
+                      // entra caminando cruzando tras el
+                      // Rey: siempre matable
+                      o.nbUnreachAt = 0;
+                      o.state = 'boss-enter';
+                      o.bossEnter = true;
+                    }
+                  } else o.nbUnreachAt = 0;
+                });
+              }
+              if (e.kind === 'reina' && e.alive &&
+                  e.state === 'shield-wait') {
+                var qAlive = (s.enemies || []).some(
+                  function (o) {
+                    return o.alive &&
+                      o.cfg.wave === 'reina' &&
+                      o.respawned;
+                  });
+                if (!qAlive) {
+                  e.shieldOn = false;
+                  e.coreT = 2600;
+                  e.state = 'hover';
+                  e.t = 0;
+                }
+              }
+            });
           }
           if (!nbControlLock || nbControlLock === 'pack') {
             return;
@@ -11448,8 +11549,8 @@
           });
           ['magma', 'taladro'].forEach(function (kind) {
             var card = document.getElementById(
-              kind === 'magma' ? 'nbPackMagma'
-                : 'nbPackTaladro');
+              kind === 'magma' ? 'nbItemMagma'
+                : 'nbItemTaladro');
             if (!card) return;
             card.addEventListener('click', function () {
               var s = wolfScene;
@@ -12567,9 +12668,17 @@
           // canon separado encima. Cada cuadro se recorto
           // por contenido (ventana entre valles de alfa,
           // y 150..540 de la hoja) y aqui va su medida:
+          // v134 escala nitida del Rey: el personaje de
+          // la hoja mide ~268 px; a 0.88H se estiraba
+          // ~3.1x en el telefono (borroso y oscuro contra
+          // Wolf-07, que se reduce). A 0.64H sigue siendo
+          // 1.45x Wolf-07 y el estirado baja a ~2.2x, con
+          // contraste horneado (nbReyKey) sin pixel-editar
+          // las hojas de Mauri.
+          var NB_REY_H = 0.64;
           // [ancho px, ancla x (centro de pies), ancla y
           // (suelas)] en fraccion del recorte. El personaje
-          // mide ~270 px de la hoja y se pinta a 0.88H:
+          // mide ~270 px de la hoja y se pinta a NB_REY_H:
           // la escala sale del PERSONAJE, no del recorte,
           // asi disparo/escudo (con llama/disco arriba)
           // no agrandan ni encogen el cuerpo
@@ -12603,8 +12712,8 @@
             'rey-destruccion-1': [279, 0.4681, 0.9462],
             'rey-destruccion-2': [276, 0.4451, 0.9462],
             'rey-destruccion-3': [271, 0.4154, 0.9462],
-            'rey-destruccion-4': [250, 0.4672, 0.9641],
-            'rey-destruccion-5': [268, 0.4941, 0.9641],
+            'rey-destruccion-4': [250, 0.4672, 0.9615],
+            'rey-destruccion-5': [268, 0.4941, 0.9538],
             // garra.png (5 cuadros) e incinerador.png
             // (3: chorro corto, chorro largo, apagado),
             // subidas por Mauri el 2026-12-24 21:52 MST,
@@ -12644,8 +12753,16 @@
                  e.patNext === 'llamado')) {
               var sk = Math.max(0, Math.min(1,
                 e.shieldFormK || 0));
+              if (sk >= 0.85) {
+                // v134 escudo vivo: ya formado cicla los
+                // cuadros 3-4-5-4 de la hoja, nunca disco
+                // estatico pegado
+                var cyc = [3, 4, 5, 4];
+                return 'rey-escudo-' + cyc[
+                  Math.floor((now || 0) / 240) % 4];
+              }
               return 'rey-escudo-' + (sk < 0.30 ? 1
-                : sk < 0.55 ? 2 : sk < 0.85 ? 3 : 4);
+                : sk < 0.55 ? 2 : 3);
             }
             if (e.state === 'attack' &&
                 e.bossAtk === 'magma') {
@@ -12690,9 +12807,14 @@
             }
             if (e.hurtT > 0 && e.bossPhase >= 1 &&
                 e.state !== 'attack') {
+              // v134 retroceso con peso: golpe seco,
+              // planta el pie (cuadro 3 sostenido) y
+              // asienta; tiempos ponderados, no parejos
               var hp2 = 1 - e.hurtT / (e.hurtDur || 520);
-              return 'rey-dano-' + Math.max(1, Math.min(5,
-                1 + Math.floor(hp2 * 5)));
+              return 'rey-dano-' + (hp2 < 0.14 ? 1
+                : hp2 < 0.30 ? 2
+                : hp2 < 0.58 ? 3
+                : hp2 < 0.82 ? 4 : 5);
             }
             if (e.reyWalking ||
                 (e.state === 'attack' &&
@@ -12720,7 +12842,7 @@
                 e.bossAtk === 'magma') ||
               (e.state === 'patwarn' &&
                e.patNext === 'magma');
-            var k = H * 0.88 / 270;
+            var k = H * NB_REY_H / 270;
             return { dir: dir, raised: raised,
               mx: cx + (e.recoilX || 0) +
                 dir * (raised ? 92 : 125) * k,
@@ -12758,6 +12880,27 @@
           // un canvas offscreen (misma silueta y alfa, sin
           // tocar el arte de Mauri ni cambiar a WebGL). La
           // variante se crea una vez por color y se reusa
+          // v134 Rey con contraste: variante horneada una
+          // vez por cuadro (brillo/contraste/saturacion)
+          // sobre el arte tal cual; sin tocar los archivos
+          function nbReyKey(s, srcKey) {
+            if (!s || !s.textures ||
+                !s.textures.exists(srcKey)) return srcKey;
+            var key = srcKey + '-rey134';
+            if (s.textures.exists(key)) return key;
+            try {
+              var src = s.textures.get(srcKey)
+                .getSourceImage();
+              var cv = document.createElement('canvas');
+              cv.width = src.width; cv.height = src.height;
+              var cx2 = cv.getContext('2d');
+              cx2.filter = 'brightness(1.22) ' +
+                'contrast(1.14) saturate(1.18)';
+              cx2.drawImage(src, 0, 0);
+              s.textures.addCanvas(key, cv);
+              return key;
+            } catch (e) { nbWarn(e); return srcKey; }
+          }
           function nbTintedKey(s, srcKey, tint) {
             if (!s || !s.textures ||
                 !s.textures.exists(srcKey)) return srcKey;
@@ -12860,6 +13003,13 @@
                       (b.cfg.phase || 0) ? 1 : -1;
                   }
                   var need = minD - adx;
+                  // v134 invocado del llamado cruzando:
+                  // la pareja invocado/Rey no se separa
+                  // hasta que este del lado de Wolf-07
+                  if ((a.kind === 'chimera-x' &&
+                       b.respawned) ||
+                      (b.kind === 'chimera-x' &&
+                       a.respawned)) continue;
                   var aFixed = a.state === 'dormant' ||
                     a.state === 'wake' ||
                     a.state === 'emerge' ||
@@ -13519,9 +13669,9 @@
               hp: 3, score: 150, phase: 0.7 },
             // tramo 3 criadero A: 2 capullos + guardiana
             { kind: 'capullo', zone: 'hive', floor: 0, x: 2.25,
-              y: 0.74, hp: 3, score: 200, phase: 0.1 },
+              y: 1.05, hp: 3, score: 200, phase: 0.1 },
             { kind: 'capullo', zone: 'hive', floor: 0, x: 2.88,
-              y: 0.74, hp: 3, score: 200, phase: 0.6 },
+              y: 1.05, hp: 3, score: 200, phase: 0.6 },
             { kind: 'avispa', zone: 'hive', floor: 0, x: 2.56,
               patrol: [2.56, 2.56], hoverY: 0.98, guardian: true,
               minX: 2.05, maxX: 3.05, slot: 0,
@@ -13548,11 +13698,11 @@
             // tramo 7 criadero B: 3 capullos + guardiana +
             // torreta al fondo, nunca todo junto (tope 3 vivos)
             { kind: 'capullo', zone: 'hive', floor: 1, x: 2.48,
-              y: 0.74, hp: 3, score: 200, phase: 0.2 },
+              y: 1.05, hp: 3, score: 200, phase: 0.2 },
             { kind: 'capullo', zone: 'hive', floor: 1, x: 2.86,
-              y: 0.74, hp: 3, score: 200, phase: 0.7 },
+              y: 1.05, hp: 3, score: 200, phase: 0.7 },
             { kind: 'capullo', zone: 'hive', floor: 1, x: 3.20,
-              y: 0.74, hp: 3, score: 200, phase: 0.4 },
+              y: 1.05, hp: 3, score: 200, phase: 0.4 },
             { kind: 'avispa', zone: 'hive', floor: 1, x: 2.86,
               patrol: [2.86, 2.86], hoverY: 1.08, guardian: true,
               minX: 2.35, maxX: 3.35, slot: 0,
@@ -13580,7 +13730,7 @@
               hp: 4, score: 250, phase: 0.7, cdExtra: 300 },
             // tramo 11 arena: la Reina y su pool de invocadas
             { kind: 'reina', zone: 'hive', floor: 2, x: 3.68,
-              patrol: [3.68, 3.68], hoverY: 1.02,
+              patrol: [3.68, 3.68], hoverY: 1.16,
               minX: 2.72, maxX: 4.02,
               hp: 135, score: 5000, phase: 0.0 }
           ];
@@ -14322,6 +14472,12 @@
             }
             var wantY = Math.max(0, Math.min(maxY,
               focusY + lookY - HALL_SOLES_FRAC / HALL_CAM_K));
+            // v134 cinematica de jefe: el techo del
+            // cuadro manda para que el jefe entre entero
+            if (s.bossCineFocusY != null) {
+              wantY = Math.max(0, Math.min(maxY,
+                s.bossCineFocusY));
+            }
             if (snap || reduceMotion) {
               s.camXF = wantX;
               s.camYF = wantY;
@@ -14369,8 +14525,14 @@
               var headMin = WOLF_H + 0.06 / HALL_CAM_K;
               if (focusX - s.camXF < edgeMin) s.camXF = focusX - edgeMin;
               if (focusX - s.camXF > edgeMax) s.camXF = focusX - edgeMax;
-              if (solesY - s.camYF < headMin) s.camYF = solesY - headMin;
-              if (solesY - s.camYF > edgeMax) s.camYF = solesY - edgeMax;
+              if (s.bossCineFocusY == null) {
+                if (solesY - s.camYF < headMin) {
+                  s.camYF = solesY - headMin;
+                }
+                if (solesY - s.camYF > edgeMax) {
+                  s.camYF = solesY - edgeMax;
+                }
+              }
               s.camXF = Math.max(0, Math.min(maxX, s.camXF));
               s.camYF = Math.max(0, Math.min(maxY, s.camYF));
             }
@@ -17516,7 +17678,9 @@
                 var pairs = [
                   ['capullo-cable', 'capullo-cable-v133.webp'],
                   ['capullo-abierto',
-                   'capullo-abierto-v133.webp']];
+                   'capullo-abierto-v133.webp'],
+                  ['nido-secreto',
+                   'nido-secreto-v135.webp']];
                 for (var ci = 1; ci <= 6; ci++) {
                   pairs.push(['capullo-abriendo-' + ci,
                     'capullo-abriendo-v133-' + ci + '.webp']);
@@ -19679,8 +19843,10 @@
                 s.wolfXF = zone === 'incinerator' ||
                   zone === 'chimera' ? 0.30 :
                   zone === 'reina' ? 2.95 :
-                  zone === 'scrap' || zone === 'avispa'
-                    ? 0.34 : 0.205;
+                  zone === 'scrap' ? 0.34 :
+                  zone === 'avispa'
+                    ? (typeof NB_TEST_FLOOR !== 'undefined' &&
+                       NB_TEST_FLOOR ? 1.28 : 0.34) : 0.205;
                 if (zone === 'avispa' || zone === 'reina') {
                   // PRUEBA panal: consolas ya destruidas
                   (s.consoles || []).forEach(function (cn) {
@@ -19694,8 +19860,9 @@
                   zone === 'avispa' || zone === 'reina');
                 if ((zone === 'avispa' || zone === 'reina') &&
                     s.setHiveFloor) {
-                  s.setHiveFloor(zone === 'reina' ? 2 : 0,
-                    s.wolfXF);
+                  s.setHiveFloor(zone === 'reina' ? 2 :
+                    (typeof NB_TEST_FLOOR !== 'undefined'
+                      ? NB_TEST_FLOOR : 0), s.wolfXF);
                 }
                 if (zone === 'incinerator' &&
                     s.setIncineratorFloor) {
@@ -21950,8 +22117,11 @@
                     if (ci === 0) {
                       var glow2 = pg.createRadialGradient(
                         160, 160, 4, 160, 160, 70);
+                      // v134 el agrietado esconde la lata:
+                      // sin brillo dorado que lo delate,
+                      // solo celdas oscuras y grietas
                       glow2.addColorStop(0, cracked
-                        ? 'rgba(255,214,120,.85)'
+                        ? 'rgba(30,42,54,.35)'
                         : 'rgba(255,170,60,.8)');
                       glow2.addColorStop(1,
                         'rgba(255,140,30,0)');
@@ -22285,12 +22455,15 @@
               });
               // v126 props rompibles y capullos de arena
               s.hiveProps = [
+                // v135 secreto como escenario: pila de
+                // cables y chatarra en el piso del respiro,
+                // lata dorada enterrada apenas visible
                 { kind: 'agrietado', floor: 1, x: 0.72,
-                  y: 1.28, hp: 3, alive: true, shakeT: 0 },
+                  y: 1.68, hp: 3, alive: true, shakeT: 0 },
                 { kind: 'seco', floor: 1, x: 1.70,
                   y: 1.22, hp: 2, alive: true, shakeT: 0 },
                 { kind: 'seco', floor: 2, x: 1.61,
-                  y: 0.72, hp: 2, alive: true, shakeT: 0 }
+                  y: 1.06, hp: 2, alive: true, shakeT: 0 }
               ].map(function (p) {
                 p.glow = s.add.image(0, 0, 'glow-warm')
                   .setDepth(2.88).setAlpha(0.25)
@@ -22612,15 +22785,18 @@
                          cx: cx, cy: cy };
               }
               if (e.kind === 'capullo') {
-                var ccy = (e.cfg.y || 0.74) * H;
-                return { x0: cx - H * 0.115, x1: cx + H * 0.115,
-                         y0: ccy - H * 0.18, y1: ccy + H * 0.18,
-                         cx: cx, cy: ccy };
+                // v135 caja sobre el contenido real del
+                // capullo grande en cuadro (0.72H..1.38H;
+                // antes 0.30H quedaba fuera de camara)
+                return { x0: cx - H * 0.17,
+                         x1: cx + H * 0.17,
+                         y0: H * 0.72, y1: H * 1.38,
+                         cx: cx, cy: H * 1.05 };
               }
               if (e.kind === 'reina') {
                 var rcy = e.y * H;
-                return { x0: cx - H * 0.19, x1: cx + H * 0.19,
-                         y0: rcy - H * 0.42, y1: rcy + H * 0.46,
+                return { x0: cx - H * 0.16, x1: cx + H * 0.16,
+                         y0: rcy - H * 0.34, y1: rcy + H * 0.38,
                          cx: cx, cy: rcy };
               }
               if (e.kind === 'robot') {
@@ -22673,8 +22849,8 @@
                 // el disparo de frente/agachado y el de
                 // arriba desde las bases le pegan
                 var bxFloor = (e.soleYF != null ? e.soleYF : FEET_HALL) * H + (e.airY || 0); // v111 puede estar sobre una base
-                var bxH = 0.88;
-                var bxW = 0.36; // v132 frontal: torso+canon/garra
+                var bxH = NB_REY_H;
+                var bxW = 0.27; // v134 frontal a escala nitida
                 return { x0: cx - H * bxW, x1: cx + H * bxW,
                          y0: bxFloor - H * bxH, y1: bxFloor,
                          cx: cx, cy: bxFloor - H * bxH / 2 };
@@ -22753,7 +22929,7 @@
                 if (e.kind === 'capullo') {
                   // capullo de cables colgando del riel: avisa
                   // sacudiendose y con la luz antes de abrir
-                  var capTop = 0.30 * H;
+                  var capTop = 0.72 * H;
                   var capSway = Math.sin(
                     performance.now() / 700 +
                     (e.cfg.phase || 0) * 6.28) * H * 0.006;
@@ -22792,16 +22968,30 @@
                   var capSquash = e.state === 'warn'
                     ? 1 + Math.sin(performance.now() / 90) * 0.05
                     : 1;
+                  // v134 medida por CONTENIDO (alfa), no
+                  // lienzo: cerrado contenido 0.470x0.920
+                  // centro x 0.298; abriendo ~0.87x0.688.
+                  // Ambos pintan 0.66H de contenido, sin
+                  // salto de tamano al abrir
+                  var capOpening = capKey.indexOf(
+                    'capullo-abriendo') === 0;
+                  var capCable = capKey ===
+                    'capullo-cable';
+                  var capDW = capOpening ? H * 0.403
+                    : capCable ? H * 0.717
+                    : H * 0.60 * ((e.img.frame &&
+                        e.img.frame.width &&
+                        e.img.frame.height)
+                        ? e.img.frame.width /
+                          e.img.frame.height : 0.4);
+                  var capDH = capOpening ? H * 0.959
+                    : capCable ? H * 0.717 : H * 0.60;
                   e.img.setVisible(show)
-                    .setOrigin(0.5, 0)
+                    .setOrigin(capCable ? 0.298 : 0.5,
+                      capOpening ? 0.017 : 0)
                     .setPosition(cx + capSway + capShake, capTop)
-                    .setDisplaySize(H * 0.60 *
-                        ((e.img.frame && e.img.frame.width &&
-                          e.img.frame.height)
-                          ? e.img.frame.width /
-                            e.img.frame.height : 0.4) /
-                        capSquash,
-                      H * 0.60 * capSquash)
+                    .setDisplaySize(capDW / capSquash,
+                      capDH * capSquash)
                     .setRotation((capSway + capShake) / H * 0.6)
                     .setFlipX(false);
                   var capEye = e.state === 'warn'
@@ -22810,7 +23000,7 @@
                     : 0.07;
                   e.eye.setVisible(show)
                     .setPosition(cx + capSway + capShake,
-                      (e.cfg.y || 0.74) * H)
+                      H * 1.05)
                     .setDisplaySize(H * capEye, H * capEye)
                     .setAlpha(e.state === 'warn' ? 1 : 0.55);
                 } else if (e.kind === 'reina') {
@@ -22842,8 +23032,11 @@
                   e.img.setVisible(qShow)
                     .setOrigin(0.5, 0.5)
                     .setPosition(cx, qcy)
-                    .setDisplaySize(H * 0.42 * (e.squashX || 1),
-                      H * 1.16 * (e.squashY || 1))
+                    // v134 Reina completa en cuadro: el
+                    // lienzo baja de 1.16H a 0.96H
+                    // (contenido medido ~0.61H)
+                    .setDisplaySize(H * 0.35 * (e.squashX || 1),
+                      H * 0.96 * (e.squashY || 1))
                     .setRotation(e.lean || 0)
                     .setFlipX(e.dir < 0)
                     .setAlpha(e.state === 'dying'
@@ -22857,8 +23050,8 @@
                   }
                   e.eye.setVisible(qShow)
                     .setPosition(cx + (e.dir < 0 ? -1 : 1) *
-                        H * 0.045, qcy - H * 0.40)
-                    .setDisplaySize(H * 0.09, H * 0.09)
+                        H * 0.037, qcy - H * 0.33)
+                    .setDisplaySize(H * 0.075, H * 0.075)
                     .setAlpha(0.9);
                   (e.shieldFlames || []).forEach(
                     function (f, fi) {
@@ -23296,7 +23489,7 @@
                   var bxKey = nbReyPoseKey(e, bxNow2);
                   var bxFr = NB_REY_FRAMES[bxKey] ||
                     NB_REY_FRAMES['rey-parado-1'];
-                  var bxK = H * 0.88 / 270 *
+                  var bxK = H * NB_REY_H / 270 *
                     (bxFr[3] || 1); // escala del personaje
                   var bxDispW = bxFr[0] * bxK *
                     (e.squashX || 1) * bxTurnK;
@@ -23312,14 +23505,14 @@
                   e.shadow.setVisible(bxShow)
                     .setPosition(cx + bxRecoil * 0.4,
                       bxSoleY + H * 0.004)
-                    .setDisplaySize(H * 0.86 *
+                    .setDisplaySize(H * 0.64 *
                       (1 + 0.10 * bxPress) *
                       (1 - 0.10 * bxLiftK),
-                      H * 0.066 * (1 + 0.20 * bxPress))
+                      H * 0.052 * (1 + 0.20 * bxPress))
                     .setAlpha(0.95 - 0.22 * bxLiftK);
                   e.scorch.setVisible(bxShow)
                     .setPosition(cx, bxSoleY + H * 0.003)
-                    .setDisplaySize(H * 0.62, H * 0.030)
+                    .setDisplaySize(H * 0.46, H * 0.024)
                     .setAlpha(e.state === 'dead' ? 0.85
                       : 0.50);
                   var bxHurtP = e.hurtT > 0
@@ -23336,20 +23529,26 @@
                   var bxHurtFlash = e.hurtT > 0
                     ? Math.exp(-bxHurtP * 5.5) : 0;
                   var bxRecoil = (e.hurtDir || 1) * H *
-                    (e.hurtBig ? 0.030 : 0.016) * bxHurtK +
+                    (e.hurtBig ? 0.022 : 0.012) * bxHurtK +
                     (e.recoilX || 0);
-                  var bxRot = (e.lean || 0) +
-                    (e.hurtDir || 1) * 0.030 * bxHurtK;
+                  // v134 pies plantados en el retroceso:
+                  // el bob/lean de caminata no lo despega
+                  // del suelo (parecia en el aire)
+                  var bxBob = e.hurtT > 0 ? 0
+                    : (e.bobY || 0);
+                  var bxRot = (e.hurtT > 0 ? 0
+                    : (e.lean || 0)) +
+                    (e.hurtDir || 1) * 0.022 * bxHurtK;
                   var bxHpK0 = e.alive
                     ? e.hp / (e.cfg.hp || 150) : 0;
                   // dano en el arte por etapas (tinte
                   // pre-horneado, Canvas ignora setTint);
                   // destruccion ya viene quemada en la hoja
-                  var bxTexKey = bxKey;
+                  var bxTexKey = nbReyKey(s, bxKey);
                   if (s.textures.exists(bxKey) &&
                       e.state !== 'dying' &&
                       e.state !== 'dead' && bxHpK0 <= 0.68) {
-                    bxTexKey = nbTintedKey(s, bxKey,
+                    bxTexKey = nbTintedKey(s, bxTexKey,
                       bxHpK0 > 0.38 ? 0xd9b98f : 0xb98d63);
                   }
                   if (s.textures.exists(bxTexKey) &&
@@ -23363,7 +23562,7 @@
                   e.img.setVisible(bxShow)
                     .setOrigin(bxFr[1], bxFr[2])
                     .setPosition(cx + bxRecoil,
-                      bxSoleY + (e.bobY || 0))
+                      bxSoleY + bxBob)
                     .setDisplaySize(bxDispW, bxDispH)
                     .setRotation(bxRot)
                     .setFlipX(e.dir < 0)
@@ -23395,7 +23594,7 @@
                         bxHurtFlash > 0.02)
                       .setOrigin(bxFr[1], bxFr[2])
                       .setPosition(cx + bxRecoil,
-                        bxSoleY + (e.bobY || 0))
+                        bxSoleY + bxBob)
                       .setDisplaySize(bxDispW, bxDispH)
                       .setRotation(bxRot)
                       .setFlipX(e.dir < 0)
@@ -23410,9 +23609,9 @@
                   e.eye.setVisible(bxShow && e.alive &&
                       e.state !== 'dying')
                     .setPosition(cx + bxRecoil +
-                      e.dir * H * 0.147,
-                      bxSoleY - H * 0.747 + (e.bobY || 0))
-                    .setDisplaySize(H * 0.048, H * 0.048);
+                      e.dir * H * 0.107,
+                      bxSoleY - H * 0.543 + bxBob)
+                    .setDisplaySize(H * 0.040, H * 0.040);
                   if (!e.bossFxG) {
                     e.bossFxG = s.add.graphics()
                       .setDepth(3.02)
@@ -23435,10 +23634,9 @@
                         (coreOn2 ? 150 : 380));
                     e.coreGlow.setVisible(coreShow)
                       .setPosition(cx + bxRecoil +
-                          e.dir * H * 0.114,
-                        bxSoleY - H * 0.264 *
-                          (e.squashY || 1) +
-                          (e.bobY || 0))
+                          e.dir * H * 0.083,
+                        bxSoleY - H * 0.192 *
+                          (e.squashY || 1) + bxBob)
                       .setDisplaySize(
                         H * (coreOn2 ? 0.15 : 0.11),
                         H * (coreOn2 ? 0.13 : 0.095))
@@ -23466,11 +23664,10 @@
                         Math.sin(bxNow2 / 130 + cfi * 2.4);
                       cf.setVisible(true)
                         .setPosition(cx + bxRecoil +
-                            e.dir * H * 0.114 +
-                            (cfi ? H * 0.018 : -H * 0.018),
-                          bxSoleY - H * 0.235 *
-                            (e.squashY || 1) +
-                            (e.bobY || 0))
+                            e.dir * H * 0.083 +
+                            (cfi ? H * 0.014 : -H * 0.014),
+                          bxSoleY - H * 0.171 *
+                            (e.squashY || 1) + bxBob)
                         .setDisplaySize(
                           H * (coreOn2 ? 0.135 : 0.090) *
                             cfFlick,
@@ -23481,7 +23678,62 @@
                             cfi))
                         .setAlpha(coreOn2 ? 0.95 : 0.78);
                     });
-                  if (e.bossFxG) e.bossFxG.clear();
+                  // v134 escudo vivo: arcos girando y
+                  // pulso alrededor del disco pintado de
+                  // la hoja, integrados, sin tapar el arte
+                  if ((e.shieldOn || e.shieldClosing ||
+                      (e.shieldFormK || 0) > 0.05) &&
+                      bxShow) {
+                    var shK = Math.max(0, Math.min(1,
+                      e.shieldFormK || 0));
+                    var shCx = cx + bxRecoil +
+                      e.dir * H * 0.02;
+                    var shCy = bxSoleY - H * 0.34 + bxBob;
+                    var shR = H * (0.30 + 0.02 *
+                      Math.sin(bxNow2 / 260)) * shK;
+                    bfg.lineStyle(Math.max(2, H * 0.008),
+                      0xffb35c, 0.55 * shK);
+                    for (var shi = 0; shi < 3; shi++) {
+                      var shA0 = bxNow2 / 700 +
+                        shi * Math.PI * 2 / 3;
+                      bfg.beginPath();
+                      bfg.arc(shCx, shCy, shR, shA0,
+                        shA0 + Math.PI * 0.55, false);
+                      bfg.strokePath();
+                    }
+                    bfg.lineStyle(Math.max(1.5, H * 0.005),
+                      0xffe2a8, 0.40 * shK);
+                    bfg.beginPath();
+                    bfg.arc(shCx, shCy, shR * 0.88,
+                      -bxNow2 / 900,
+                      -bxNow2 / 900 + Math.PI * 0.8,
+                      false);
+                    bfg.strokePath();
+                    if (!reduceMotion &&
+                        Math.random() < 0.5 &&
+                        s.hotSparks &&
+                        s.hotSparks.length <
+                          nbFxCap(s, 190)) {
+                      var emA = Math.random() *
+                        Math.PI * 2;
+                      var emImg = s.add.image(
+                          shCx + Math.cos(emA) * shR,
+                          shCy + Math.sin(emA) * shR,
+                          'spark-hot')
+                        .setDepth(3.08).setAlpha(0.9)
+                        .setBlendMode(
+                          Phaser.BlendModes.ADD);
+                      emImg.setDisplaySize(H * 0.020,
+                        H * 0.006).setRotation(emA);
+                      s.hotSparks.push({ img: emImg,
+                        x: emImg.x, y: emImg.y,
+                        vx: Math.cos(emA) * H * 0.22,
+                        vy: Math.sin(emA) * H * 0.22 -
+                          H * 0.10,
+                        age: 0, life: 420,
+                        w: H * 0.008 });
+                    }
+                  }
                 } else if (e.kind === 'bin') {
                   // v86: bote-plataforma en el piso, suelas en
                   // FEET_HALL y tapa a 0.272H (BIN_TOP_Y, donde
@@ -25475,7 +25727,22 @@
                   e.squashX = 1; e.squashY = 1;
                   e.bobY = 0;
                   e.eye.setAlpha(0.55);
-                  if (e.x >= 2.64 && e.x <= 4.00) {
+                  // v134 el invocado no sale de boss-enter
+                  // hasta estar del lado de Wolf-07
+                  // respecto al Rey: antes salia a walk
+                  // tras el escudo, la separacion lo
+                  // trababa contra el jefe y no se podia
+                  // matar ni pasar. Tope 7 s por si acaso.
+                  var bxBoss = (s.enemies || []).filter(
+                    function (o) {
+                      return o.kind === 'chimera-x';
+                    })[0];
+                  var crossedBoss = !bxBoss ||
+                    (e.x - bxBoss.x) *
+                      (s.wolfXF - bxBoss.x) >= 0 ||
+                    Math.abs(e.x - s.wolfXF) < 0.50;
+                  if (e.x >= 2.64 && e.x <= 4.00 &&
+                      (crossedBoss || e.t > 7000)) {
                     e.bossEnter = false;
                     e.state = e.kind === 'crawler'
                       ? 'crawl' : 'walk';
@@ -25649,7 +25916,7 @@
                           hatch.waveSpawned = true;
                           hatch.respawned = true;
                           hatch.x = e.x;
-                          hatch.y = (e.cfg.y || 0.74) + 0.06;
+                          hatch.y = (e.cfg.y || 1.05) + 0.06;
                           hatch.state = 'hatch';
                           hatch.t = 0;
                           hatch.hatchT = 0;
@@ -25659,7 +25926,7 @@
                         }
                         if (s.spawnEnemyExplosion) {
                           s.spawnEnemyExplosion(e, e.x * W,
-                            (e.cfg.y || 0.74) * H, false, false);
+                            (e.cfg.y || 1.05) * H, false, false);
                         }
                         if (e.eye) e.eye.setAlpha(0);
                       }
@@ -25779,6 +26046,10 @@
                   if (e.state === 'cine') {
                     s.queenArenaLock = true;
                     s.bossCineFocusX = (s.wolfXF + e.x) / 2;
+                    // v134 encuadre vertical de la
+                    // cinematica: techo de la Reina con
+                    // aire, suelas de Wolf-07 en cuadro
+                    s.bossCineFocusY = 0.72;
                     qBase();
                     if (s.wolf) {
                       s.wolf.setFlipX(s.wolfXF > e.x);
@@ -25786,13 +26057,13 @@
                     s.walkVel = 0;
                     var qLines = [
                       { who: 'WOLF-07', wolf: true,
-                        text: 'Este panal no es una colmena. ' +
+                        text: 'Este nido no es una colmena. ' +
                           'Es una fabrica... y tu eres la ' +
                           'que la manda.' },
                       { who: 'AVISPA REINA', wolf: false,
                         text: 'Soy la Avispa Reina. Mis hijas ' +
                           'nacen de cables y acero, y ' +
-                          'ningun intruso sale de mi panal.' },
+                          'ningun intruso sale de mi nido.' },
                       { who: 'WOLF-07', wolf: true,
                         text: 'Entonces tendre que apagar la ' +
                           'fabrica. Vengo por respuestas, ' +
@@ -25815,13 +26086,37 @@
                     if (qCine && qDlg && qNm && qTx && qNx) {
                       if (!qCine.dataset.bound) {
                         qCine.dataset.bound = '1';
-                        qCine.addEventListener('pointerdown',
-                          function (ev) {
-                            ev.preventDefault();
-                            ev.stopPropagation();
-                            if (s.bossCineAdvance) {
-                              s.bossCineAdvance();
-                            }
+                        // v134 tocar para seguir avanza
+                        // SIEMPRE: pointer, touch, click y
+                        // tecla, con anti-doble-toque
+                        var cineTap = function (ev) {
+                          ev.preventDefault();
+                          ev.stopPropagation();
+                          var nowTap = performance.now();
+                          if (nowTap -
+                              (s.bossCineTapAt || 0) < 280) {
+                            return;
+                          }
+                          s.bossCineTapAt = nowTap;
+                          if (s.bossCineAdvance) {
+                            s.bossCineAdvance();
+                          }
+                        };
+                        qCine.addEventListener(
+                          'pointerdown', cineTap);
+                        qCine.addEventListener(
+                          'touchstart', cineTap,
+                          { passive: false });
+                        qCine.addEventListener(
+                          'click', cineTap);
+                        document.addEventListener(
+                          'keydown', function (ev) {
+                            if (!qCine.classList.contains(
+                                'on')) return;
+                            if (ev.key === 'Enter' ||
+                                ev.key === ' ' ||
+                                ev.key === 'b' ||
+                                ev.key === 'B') cineTap(ev);
                           });
                       }
                       qCine.classList.add('on');
@@ -25857,6 +26152,7 @@
                         if (qIdx >= qLines.length - 1) {
                           s.queenCineDone = true;
                           s.bossCineFocusX = null;
+                          s.bossCineFocusY = null;
                           qCine.classList.remove('on');
                           qCine.setAttribute('aria-hidden',
                             'true');
@@ -28252,7 +28548,7 @@
                   // si un invocado quedara trabado fuera de
                   // la arena, a los 30 s se desploma y el
                   // escudo se apaga igual
-                  if (e.shieldOn && e.shieldT > 30000 &&
+                  if (e.shieldOn && e.shieldT > 12000 &&
                       !e.shieldClosing) {
                     (s.enemies || []).forEach(function (o) {
                       if (o.alive && o.respawned &&
@@ -28420,10 +28716,10 @@
                     bxSolePx);
                   var bxMouthX = bxMuz.mx;
                   var bxMouthY = bxMuz.my;
-                  var bxCoreX = bxCx + e.dir * H * 0.114; // v132 nucleo frontal
-                  var bxCoreY = bxSolePx - H * 0.264;
-                  var bxClawX = bxCx - e.dir * H * 0.36; // v132 garra pintada, lado contrario
-                  var bxClawY = bxSolePx - H * 0.20;
+                  var bxCoreX = bxCx + e.dir * H * 0.083; // v134 nucleo a escala
+                  var bxCoreY = bxSolePx - H * 0.192;
+                  var bxClawX = bxCx - e.dir * H * 0.26; // v134 garra a escala
+                  var bxClawY = bxSolePx - H * 0.15;
                   var bxSmooth = function (k) {
                     k = Math.max(0, Math.min(1, k));
                     return k * k * (3 - 2 * k);
@@ -28526,12 +28822,35 @@
                         textEl && nextEl) {
                       if (!cineEl.dataset.bound) {
                         cineEl.dataset.bound = '1';
+                        var cineTapR = function (ev) {
+                          ev.preventDefault();
+                          ev.stopPropagation();
+                          var nowTap = performance.now();
+                          if (nowTap -
+                              (s.bossCineTapAt || 0) < 280) {
+                            return;
+                          }
+                          s.bossCineTapAt = nowTap;
+                          if (s.bossCineAdvance) {
+                            s.bossCineAdvance();
+                          }
+                        };
                         cineEl.addEventListener(
-                          'pointerdown', function (ev) {
-                            ev.preventDefault();
-                            ev.stopPropagation();
-                            if (s.bossCineAdvance) {
-                              s.bossCineAdvance();
+                          'pointerdown', cineTapR);
+                        cineEl.addEventListener(
+                          'touchstart', cineTapR,
+                          { passive: false });
+                        cineEl.addEventListener(
+                          'click', cineTapR);
+                        document.addEventListener(
+                          'keydown', function (ev) {
+                            if (!cineEl.classList.contains(
+                                'on')) return;
+                            if (ev.key === 'Enter' ||
+                                ev.key === ' ' ||
+                                ev.key === 'b' ||
+                                ev.key === 'B') {
+                              cineTapR(ev);
                             }
                           });
                       }
@@ -28660,10 +28979,15 @@
                     // juntas en orden fijo: socket del
                     // canon, garra trasera, chimeneas,
                     // nucleo, hombro y cadera
+                    // v134 explosiones sincronizadas con
+                    // los cambios de cuadro de la hoja
+                    // (700/1500/2300/3000) y juntas entre
+                    // ellos, a la altura real del cuerpo
                     var dieMarks = [
-                      [120, 0.30, 0.58], [520, -0.22, 0.30],
-                      [950, -0.05, 0.82], [1400, 0.10, 0.45],
-                      [1850, -0.28, 0.62], [2300, 0.18, 0.25]
+                      [120, 0.22, 0.42], [700, -0.16, 0.24],
+                      [1050, -0.04, 0.58], [1500, 0.08, 0.34],
+                      [1950, -0.20, 0.44], [2300, 0.14, 0.20],
+                      [3000, 0.0, 0.16]
                     ];
                     dieMarks.forEach(function (dm) {
                       if (e.t - dtMs < dm[0] &&
@@ -28680,7 +29004,7 @@
                       e.dieFinalFx = true;
                       if (s.spawnEnemyExplosion) {
                         s.spawnEnemyExplosion(e, e.x * W,
-                          FEET_HALL * H - H * 0.42,
+                          FEET_HALL * H - H * 0.30,
                           true, true);
                       }
                       bxGroundFx(e.x * W, 1.9);
@@ -28796,8 +29120,8 @@
                         warnAtk === 'incinerador'
                       ? bxMouthY
                       : warnAtk === 'garra'
-                      ? bxSolePx - H * 0.72
-                      : bxSolePx - H * 0.45;
+                      ? bxSolePx - H * 0.52
+                      : bxSolePx - H * 0.33;
                     if (!reduceMotion && s.hotSparks &&
                         s.hotSparks.length < nbFxCap(s, 190) &&
                         Math.random() < 0.8) {
@@ -28823,6 +29147,20 @@
                       e.state = 'attack';
                       e.bossAtk = warnAtk;
                       e.t = 0;
+                      // v134 magma en UNA sola direccion:
+                      // el centro del abanico se fija al
+                      // disparar; las seis bolas no siguen
+                      // a Wolf-07 como torreta
+                      if (warnAtk === 'magma') {
+                        var magLead0 = Math.max(-0.08,
+                          Math.min(0.08,
+                            (s.walkVel || 0) * 0.30 *
+                            0.40));
+                        e.magmaAimX = Math.max(2.64,
+                          Math.min(4.02,
+                            s.wolfXF + magLead0));
+                        e.magmaDir = e.dir;
+                      }
                       e.attackHitDone = false;
                       e.atkStep = 0;
                       e.hitCd = 0;
@@ -28905,12 +29243,11 @@
                           H * 0.02;
                         var mFromY = bxMouthY - H * 0.03;
                         e.muzzleT = 120;
-                        // intencion sin tele-apuntado: apunta a
-                        // donde Wolf-07 va (su velocidad, tope
-                        // corto) con huecos fijos del abanico
-                        var mLead = Math.max(-0.10, Math.min(
-                          0.10, (s.walkVel || 0) * 0.30 * 0.45));
-                        var mToX = (s.wolfXF + mLead +
+                        // v134 abanico fijo sobre el blanco
+                        // fijado al iniciar: moverse entre
+                        // huecos es la defensa, no perseguir
+                        var mToX = ((e.magmaAimX != null
+                          ? e.magmaAimX : s.wolfXF) +
                           magOffs[mi]) * W;
                         mToX = Math.max(2.64 * W,
                           Math.min(4.02 * W, mToX));
@@ -28944,10 +29281,9 @@
                           grav: mGrav, size: 0.19,
                           magma: true
                         });
-                        if (s.spawnImpactFx) {
-                          s.spawnImpactFx(mFromX, mFromY,
-                            false, false);
-                        }
+                        // v134 sin efecto de fuego pegado
+                        // en el canon: la bola nace de la
+                        // boca pintada con su estela
                         e.recoilX = reduceMotion ? 0
                           : -e.dir * H * 0.020;
                         e.armRecoil = reduceMotion ? 0 : 1;
@@ -29044,8 +29380,11 @@
                       bxAnt(450, 900, 1900);
                       // punta pintada + borde del cuerpo
                       // de Wolf-07 (su centro va detras)
-                      var incReach = e.t < 450 ? 0.86
-                        : e.t < 1500 ? 1.12 : 0;
+                      // v134 punta pintada a escala 0.64H:
+                      // corto ~0.58H, largo ~0.76H; el
+                      // dano sigue la punta, en pantalla
+                      var incReach = e.t < 450 ? 0.62
+                        : e.t < 1500 ? 0.80 : 0;
                       if (incReach > 0 &&
                           !e.attackHitDone && canAct &&
                           solesYF > FEET_HALL - 0.42 &&
@@ -30767,8 +31106,12 @@
                     // la explosion grande en cadena)
                     if (sh.hitSet &&
                         sh.hitSet.indexOf(hp2) >= 0) continue;
-                    if (Math.abs(sh.x / s.W - hp2.x) < 0.13 &&
-                        Math.abs(sh.y / s.H - hp2.y) < 0.13) {
+                    var hpRx = hp2.kind === 'agrietado'
+                      ? 0.16 : 0.13;
+                    var hpRy = hp2.kind === 'agrietado'
+                      ? 0.22 : 0.16;
+                    if (Math.abs(sh.x / s.W - hp2.x) < hpRx &&
+                        Math.abs(sh.y / s.H - hp2.y) < hpRy) {
                       hitP = hp2;
                       break;
                     }
@@ -31916,11 +32259,14 @@
                     }
                   }
                 } else {
-                  it.y = it.groundY + (reduceMotion ? 0
+                  // v134 items fijos apoyados en su base:
+                  // sin bob que los haga flotar
+                  it.y = it.groundY + (reduceMotion ||
+                    it.hiveKey ? 0
                     : Math.sin(it.age / 270 + it.phase) *
                       H * 0.006);
                 }
-                var pulse = reduceMotion ? 1
+                var pulse = reduceMotion || it.hiveKey ? 1
                   : 1 + Math.sin(it.age / 190 + it.phase) * 0.07;
                 var pkW = it.kind === 'medkit-max' ? 0.20
                   : it.kind === 'nucleo' ? 0.20
@@ -31938,7 +32284,7 @@
                   .setDisplaySize(H * pkW * pulse,
                     H * pkH * pulse)
                   .setRotation(it.settled
-                    ? (reduceMotion ? 0
+                    ? (reduceMotion || it.hiveKey ? 0
                       : Math.sin(it.age / 340 + it.phase) * 0.035)
                     : Math.max(-0.28, Math.min(0.28,
                         it.vx / H * 0.8)))
@@ -32767,9 +33113,32 @@
                     var shake = p.shakeT > 0
                       ? Math.sin(performance.now() / 22) *
                         H * 0.006 : 0;
+                    // v135 secreto pintado como escenario y
+                    // nido seco = cascara abierta de Mauri
+                    // tenida seca; el canvas hexagonal solo
+                    // queda de respaldo mientras carga
+                    var pKey = p.kind === 'agrietado'
+                      ? (s.textures.exists('nido-secreto')
+                          ? 'nido-secreto' : 'panal-agrietado')
+                      : (s.textures.exists('capullo-abierto')
+                          ? 'capullo-abierto' : 'panal-seco');
+                    if (p.img.texture.key !== pKey) {
+                      p.img.setTexture(pKey);
+                    }
+                    if (pKey === 'capullo-abierto') {
+                      p.img.setTint(0xd8c49a);
+                    } else if (p.img.clearTint) {
+                      p.img.clearTint();
+                    }
                     p.img.setPosition(p.x * s.W + shake,
                       p.y * H);
-                    p.img.setDisplaySize(H * 0.30, H * 0.30);
+                    if (p.kind === 'agrietado') {
+                      p.img.setDisplaySize(H * 0.46,
+                        H * 0.20);
+                    } else {
+                      p.img.setDisplaySize(H * 0.34,
+                        H * 0.34);
+                    }
                   }
                 }
                 if (p.glow) {
@@ -32777,10 +33146,11 @@
                   if (show) {
                     p.glow.setPosition(p.x * s.W, p.y * H);
                     p.glow.setDisplaySize(H * 0.42, H * 0.42);
+                    // v134 objeto escondido oculto como
+                    // escenario: sin brillo pulsante que
+                    // lo delate
                     p.glow.setAlpha(p.kind === 'agrietado'
-                      ? 0.30 + 0.14 *
-                        Math.sin(performance.now() / 420)
-                      : 0.22);
+                      ? 0.05 : 0.22);
                   }
                 }
                 if (p.shakeT > 0) p.shakeT -= dtMs;
@@ -32796,7 +33166,7 @@
                       performance.now() / 640 + i * 1.7) *
                       H * 0.008;
                     c.img.setPosition(c.x * s.W + sway,
-                      0.30 * H);
+                      0.72 * H);
                     // v133 capullo de cables de Mauri en la
                     // arena; abierto tras soltar invocadas
                     var arenaKey = s.queenArenaLock &&
@@ -32807,12 +33177,24 @@
                     if (c.img.texture.key !== arenaKey) {
                       c.img.setTexture(arenaKey);
                     }
-                    c.img.setDisplaySize(H * 0.52 *
-                      ((c.img.frame && c.img.frame.width &&
-                        c.img.frame.height)
-                        ? c.img.frame.width /
-                          c.img.frame.height : 0.4),
-                      H * 0.52);
+                    // v134 misma medida por contenido
+                    var arOpen = arenaKey ===
+                      'capullo-abierto';
+                    var arCable = arenaKey ===
+                      'capullo-cable';
+                    c.img.setOrigin(
+                        arOpen ? 0.367
+                        : arCable ? 0.298 : 0.5, 0)
+                      .setDisplaySize(
+                        arOpen ? H * 0.596
+                        : arCable ? H * 0.717
+                        : H * 0.52 * ((c.img.frame &&
+                            c.img.frame.width &&
+                            c.img.frame.height)
+                            ? c.img.frame.width /
+                              c.img.frame.height : 0.4),
+                        arOpen || arCable ? H * 0.717
+                          : H * 0.52);
                   }
                 }
               });
@@ -33015,7 +33397,7 @@
                   var kick = document.querySelector(
                     '.level-complete-kicker');
                   if (kick) {
-                    kick.textContent = 'PANAL DESPEJADO';
+                    kick.textContent = 'NIDO DESPEJADO';
                   }
                   hudFreeze();
                   showLevelComplete({
@@ -38011,28 +38393,60 @@
                 }
                 return;
               }
-              if (s.updateShots) s.updateShots(delta);
-              if (s.updateDestructibles) s.updateDestructibles(delta);
+              // v134 cada subsistema va aislado: si uno
+              // truena, se registra y Wolf-07 sigue
+              // respondiendo en este mismo cuadro (antes la
+              // excepcion cortaba update antes del control)
+              var nbSafe = function (fn) {
+                try { fn(); } catch (err) {
+                  window.__nbError = true;
+                  window.__nbLastError =
+                    String(err && err.message || err);
+                  nbWarn(err);
+                }
+              };
+              if (s.updateShots) {
+                nbSafe(function () { s.updateShots(delta); });
+              }
+              if (s.updateDestructibles) {
+                nbSafe(function () {
+                  s.updateDestructibles(delta);
+                });
+              }
               // enemigos del pasillo: robot que dispara, avispa
               // que embiste y orugas kamikaze; su daño entra por
               // hurtWolf() (con el escudo, la rotura primero)
-              if (s.updateEnemies) s.updateEnemies(delta);
-              if (s.updateIncinerator) {
-                s.updateIncinerator(delta);
+              if (s.updateEnemies) {
+                nbSafe(function () {
+                  s.updateEnemies(delta);
+                });
               }
-              if (s.updateHive) s.updateHive(delta);
+              if (s.updateIncinerator) {
+                nbSafe(function () {
+                  s.updateIncinerator(delta);
+                });
+              }
+              if (s.updateHive) {
+                nbSafe(function () { s.updateHive(delta); });
+              }
               // orbes que vuelan a Wolf-07 y batería ocasional:
               // son la única forma de subir ENERGY tras la puerta
               if (s.updateEnergyPickups) {
-                s.updateEnergyPickups(delta);
+                nbSafe(function () {
+                  s.updateEnergyPickups(delta);
+                });
               }
               if (s.updateScrapPickups) {
-                s.updateScrapPickups(delta);
+                nbSafe(function () {
+                  s.updateScrapPickups(delta);
+                });
               }
               if (s.updateZombieParts) {
-                s.updateZombieParts(delta);
+                nbSafe(function () {
+                  s.updateZombieParts(delta);
+                });
               }
-              s.drawArcs();
+              nbSafe(function () { s.drawArcs(); });
               // v82: ENERGY no se regenera sola ni con B apretado.
               // Sin recoger orbes/batería queda quieta; baja con
               // el escudo y el megabeam (ver rama de B y guardia).
@@ -38304,15 +38718,23 @@
                       s.H * 0.006 *
                       (0.4 + wr.count / wr.need);
                   s.nbWrapImg.setVisible(true)
+                    .setOrigin(
+                      wrKey === 'capullo-cable'
+                        ? 0.298 : 0.5, 0.9203)
                     .setPosition(s.wolf.x + wrShake,
                       s.feetY + s.H * 0.01)
-                    .setDisplaySize(s.H * 0.56 *
-                      ((s.nbWrapImg.frame &&
-                        s.nbWrapImg.frame.width &&
-                        s.nbWrapImg.frame.height)
-                        ? s.nbWrapImg.frame.width /
-                          s.nbWrapImg.frame.height : 0.6),
-                      s.H * 0.56)
+                    .setDisplaySize(
+                      wrKey === 'capullo-cable'
+                        ? s.H * 0.63
+                        : s.H * 0.56 *
+                          ((s.nbWrapImg.frame &&
+                            s.nbWrapImg.frame.width &&
+                            s.nbWrapImg.frame.height)
+                            ? s.nbWrapImg.frame.width /
+                              s.nbWrapImg.frame.height
+                            : 0.6),
+                      wrKey === 'capullo-cable'
+                        ? s.H * 0.63 : s.H * 0.56)
                     .setRotation(wrShake / s.H * 0.8);
                 }
                 if (wr.count >= wr.need || wr.t >= 7000) {
@@ -42343,10 +42765,41 @@
         if (!scene.nbPolished) {
           scene.nbPolished = true;
           (function (origUpdate) {
+            // v134 INVARIANTE DE CUADRO (regla de Mauri: si
+            // algo se traba, el codigo lo diagnostica antes
+            // de que pase): ninguna excepcion de un cuadro
+            // puede matar el bucle de Phaser ni dejar el
+            // ultimo cuadro congelado con el HUD vivo. El
+            // error se registra (window.__nbLastError), la
+            // pose/cola de disparo se limpia y el siguiente
+            // cuadro corre normal. El latido
+            // window.__nbFrameAt lo lee el vigilante DOM.
             scene.update = function (time, delta) {
-              nbPolishPre(this);
-              origUpdate.call(this, time, delta);
-              nbPolishPost(this, delta);
+              window.__nbSceneRef = this;
+              window.__nbFrameAt = performance.now();
+              try {
+                nbPolishPre(this);
+                origUpdate.call(this, time, delta);
+                nbPolishPost(this, delta);
+                this.nbFrameErrors = 0;
+              } catch (err) {
+                this.nbFrameErrors =
+                  (this.nbFrameErrors || 0) + 1;
+                window.__nbError = true;
+                window.__nbLastError =
+                  String(err && err.message || err);
+                nbWarn(err);
+                try { nbClearAimState(this); }
+                catch (e2) { nbWarn(e2); }
+                if (this.nbFrameErrors >= 3) {
+                  // tres cuadros seguidos tronando: se
+                  // devuelve el control limpio en vez de
+                  // insistir en el estado imposible
+                  this.nbFrameErrors = 0;
+                  try { nbRecoverControl(false); }
+                  catch (e3) { nbWarn(e3); }
+                }
+              }
             };
           })(scene.update);
         }
@@ -42485,6 +42938,50 @@
             wolfScene.setArea('lab');
           }
           if (wolfScene) {
+            // v134 SALIR pinta estado limpio en el acto:
+            // nada de llegar al laboratorio en pose de
+            // disparo arriba ni con enemigos heredados
+            // del ultimo cuadro de la zona anterior
+            nbClearAimState(wolfScene);
+            if (wolfScene.wolf) {
+              if (wolfScene.wolf.anims) {
+                wolfScene.wolf.anims.stop();
+              }
+              if (wolfScene.textures &&
+                  wolfScene.textures.exists(
+                    'parado-dormido')) {
+                wolfScene.wolf.setTexture(
+                  'parado-dormido');
+              }
+              wolfScene.wolf.setAlpha(1).setRotation(0);
+            }
+            (wolfScene.enemies || []).forEach(
+              function (e) {
+                [e.img, e.eye, e.shadow, e.scorch,
+                 e.housing, e.cannon, e.tracks]
+                  .forEach(function (part) {
+                    if (part && part.setVisible) {
+                      part.setVisible(false);
+                    }
+                  });
+                (e.shieldFlames || []).forEach(
+                  function (f) { f.setVisible(false); });
+                if (e.bossFxG) e.bossFxG.clear();
+              });
+            if (wolfScene.clearShots) {
+              wolfScene.clearShots();
+            }
+            if (wolfScene.clearEnemyShots) {
+              wolfScene.clearEnemyShots();
+            }
+            var cineEl2 = document.getElementById(
+              'bossCine');
+            if (cineEl2) {
+              cineEl2.classList.remove('on');
+              cineEl2.setAttribute('aria-hidden', 'true');
+            }
+            wolfScene.bossCineFocusX = null;
+            wolfScene.bossCineFocusY = null;
             wolfScene.tweens.killAll();
             wolfScene.time.removeAllEvents();
             wolfScene.scene.pause();
@@ -42693,6 +43190,7 @@
           { id: 'lab', label: 'LAB' },
           { id: 'hall', label: 'PASILLO' },
           { id: 'avispa', label: 'AVISPA' },
+          { id: 'criadero', label: 'CRIADERO' },
           { id: 'reina', label: 'REINA' },
           { id: 'scrap', label: 'CHATARRA' },
           { id: 'incinerator', label: 'CALDERA' },
@@ -42701,12 +43199,15 @@
         ];
         var pendingTestZone = null;
         var NB_TEST_BOSS = false;
+        var NB_TEST_FLOOR = 0; // PRUEBA CRIADERO: piso amarillo
         function enterTestZone(zone) {
           // v104 PRUEBA JEFE: misma arena, pero con la
           // guardia ya vencida y Wolf-07 frente al trono
           // para probar el combate directo
           NB_TEST_BOSS = zone === 'jefe';
           if (NB_TEST_BOSS) zone = 'chimera';
+          NB_TEST_FLOOR = zone === 'criadero' ? 1 : 0;
+          if (zone === 'criadero') zone = 'avispa';
           // mismo candado de decodificación que revealLevel,
           // para la zona pedida (ver whenSceneArtPainted); el
           // pasillo solo se verifica si la zona pedida es él
