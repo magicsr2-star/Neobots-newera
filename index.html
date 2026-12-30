@@ -28,7 +28,7 @@
       //  · UNA sola fuente de versión: NB_EMBEDDED de aquí; el
       //    juego deriva GAME_VERSION y el indicador visible de
       //    esta constante. Al subir versión: esta constante,
-      //    data:application/json;base64,eyJ2ZXJzaW9uIjoxNDF9Cg== y las etiquetas vNN del HTML.
+      //    data:application/json;base64,eyJ2ZXJzaW9uIjoxNDJ9 y las etiquetas vNN del HTML.
       //  · Doble chequeo en paralelo, tope 4 s: nb-version.json
       //    sin caché Y la cabecera del propio documento fresco
       //    (Range de 8 KB, sin bajar el juego entero). Manda el
@@ -46,7 +46,7 @@
       //  · En la tarjeta (blob:/data:) no se auto-navega: ahí la
       //    versión nueva la tiene que servir el visor al abrir.
       (function () {
-        var NB_EMBEDDED = 141;
+        var NB_EMBEDDED = 142;
         window.__NB_EMBEDDED = NB_EMBEDDED;
         var settled = false;
         var resolveGate;
@@ -203,11 +203,11 @@
           var opts = { cache: 'no-store',
                        signal: ctl ? ctl.signal : undefined };
           // v125: si el documento va incrustado en un solo
-          // archivo, data:application/json;base64,eyJ2ZXJzaW9uIjoxNDF9Cg== llega como data:
+          // archivo, data:application/json;base64,eyJ2ZXJzaW9uIjoxNDJ9 llega como data:
           // URI; pegarle ?ts=... corrompia el base64 y cada
           // carga tiraba ERR_INVALID_URL en consola. El
           // anti-cache solo va en rutas http(s) reales
-          var nbVerUrl = 'data:application/json;base64,eyJ2ZXJzaW9uIjoxNDF9Cg==';
+          var nbVerUrl = 'data:application/json;base64,eyJ2ZXJzaW9uIjoxNDJ9';
           if (!/^(data|blob):/.test(nbVerUrl)) {
             nbVerUrl += '?ts=' + Date.now();
           }
@@ -399,17 +399,17 @@
       <div class="boot-bar" aria-hidden="true"><i></i></div>
       <p class="boot-step" id="bootStep" hidden></p>
       <button class="boot-retry" id="bootRetry" type="button" hidden>Reintentar</button>
-      <p class="nb-version" aria-hidden="true">v141</p>
+      <p class="nb-version" aria-hidden="true">v142</p>
     </div>
-<script src="assets/v141-1.js"></script>
-<script src="assets/v141-2.js"></script>
-<script src="assets/v141-3.js"></script>
-<script src="assets/v141-4.js"></script>
-<script src="assets/v141-5.js"></script>
-<script src="assets/v141-6.js"></script>
-<script src="assets/v141-7.js"></script>
-<script src="assets/v141-8.js"></script>
-<script src="assets/v141-9.js"></script>
+<script src="assets/v142-1.js"></script>
+<script src="assets/v142-2.js"></script>
+<script src="assets/v142-3.js"></script>
+<script src="assets/v142-4.js"></script>
+<script src="assets/v142-5.js"></script>
+<script src="assets/v142-6.js"></script>
+<script src="assets/v142-7.js"></script>
+<script src="assets/v142-8.js"></script>
+<script src="assets/v142-9.js"></script>
     <script>
       (function () {
         // FIX: vigilante del arranque. Si el script principal truena
@@ -5671,7 +5671,7 @@
         <p class="download-detail" id="downloadDetail">0 de 104 recursos</p>
         <button class="download-retry" id="downloadRetry" type="button" hidden>Reintentar</button>
       </div>
-      <p class="nb-version" aria-hidden="true">v141</p>
+      <p class="nb-version" aria-hidden="true">v142</p>
     </section>
 
     <!-- Title screen: the cover video plays after the G² GAMES intro and
@@ -5689,7 +5689,7 @@
         <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 6 6"/><path d="m22 9-6 6"/></svg>
         Sonido
       </button>
-      <p class="nb-version" aria-hidden="true">v141</p>
+      <p class="nb-version" aria-hidden="true">v142</p>
     </section>
 
     <!-- Main menu: the user's artwork is the background and real buttons
@@ -6466,14 +6466,14 @@
          rápido a cada zona; los botones los crea el bloque JS
          marcado PRUEBA desde su lista de zonas -->
     <div class="test-panel" id="testPanel" aria-label="Acceso rápido de prueba a cada zona">
-      <button class="test-tag" id="testToggle" type="button" aria-expanded="false" aria-label="Abrir acceso de prueba a cada zona">PRUEBA <span class="nb-version">v141</span> &#9656;</button>
+      <button class="test-tag" id="testToggle" type="button" aria-expanded="false" aria-label="Abrir acceso de prueba a cada zona">PRUEBA <span class="nb-version">v142</span> &#9656;</button>
     </div>
     <div class="rey138" id="rey138" hidden role="dialog" aria-label="Hoja de prueba del Rey de la Caldera en cel limpio, al lado de Wolf-07 a tamaño real">
-      <h2>RIG POR PIEZAS · v141</h2>
+      <h2>RIG POR PIEZAS · v142</h2>
       <p>Piezas reales con traslape y disco de junta. Rey 1.73× Wolf. SIGUIENTE: hojas de piezas y poses extremas.</p>
       <div class="rey138-stage">
         <figure><img class="wolf-img" id="rey138Wolf" alt="Wolf-07 parado"><figcaption>WOLF-07</figcaption></figure>
-        <figure><img class="rey-img" id="rey138Rey" alt="Rey de la Caldera parado, hoja nueva cel limpio"><figcaption id="rey138Cap">REY · RIG v141</figcaption></figure>
+        <figure><img class="rey-img" id="rey138Rey" alt="Rey de la Caldera parado, hoja nueva cel limpio"><figcaption id="rey138Cap">REY · RIG v142</figcaption></figure>
       </div>
       <div class="rey138-bar">
         <button type="button" id="rey138Toggle">SIGUIENTE RIG</button>
@@ -6789,7 +6789,7 @@
         // v84: la versión vive en UN solo lugar, NB_EMBEDDED del
         // head (de ahí sale GAME_VERSION y el indicador visible;
         // antes quedó desfasada: 82 en el documento v83). Al subir
-        // versión: NB_EMBEDDED, data:application/json;base64,eyJ2ZXJzaW9uIjoxNDF9Cg== y las
+        // versión: NB_EMBEDDED, data:application/json;base64,eyJ2ZXJzaW9uIjoxNDJ9 y las
         // etiquetas vNN del HTML, a la misma versión.
         var GAME_VERSION = 'offline-' +
           (window.__NB_EMBEDDED || 84);
@@ -7042,7 +7042,7 @@
           SCRAP_ASSETS.push(P('toxic-pila-v105.webp'));
           // v140 piezas del rig (Rey/Zombo/Quimera) + hojas
           // de prueba: bajan con la chatarra
-          ['rig140-chimera-x-chimenea.webp','rig140-chimera-x-gruaI.webp','rig140-chimera-x-maza.webp','rig140-chimera-x-gruaD.webp','rig140-chimera-x-nucleo.webp','rig140-chimera-x-piernaI.webp','rig140-chimera-x-piernaD.webp','rig140-chimera-x-cadera.webp','rig140-chimera-x-torso.webp','rig140-chimera-x-cabeza.webp','rig140-chimera-x-hombroG.webp','rig140-chimera-x-garra.webp','rig140-chimera-x-hombroC.webp','rig140-chimera-x-canon.webp','rig140-zombo-capa.webp','rig140-zombo-nucleo.webp','rig140-zombo-piernaI.webp','rig140-zombo-piernaD.webp','rig140-zombo-cadera.webp','rig140-zombo-torso.webp','rig140-zombo-cabeza.webp','rig140-zombo-brazoPico.webp','rig140-zombo-brazoEspada.webp','rig140-quimera-mochila.webp','rig140-quimera-grua.webp','rig140-quimera-nucleo.webp','rig140-quimera-piernaI.webp','rig140-quimera-piernaD.webp','rig140-quimera-cadera.webp','rig140-quimera-torso.webp','rig140-quimera-cabeza.webp','rig140-quimera-brazoGarra.webp','rig140-quimera-brazoArana.webp','hoja-rey-v140.webp','hoja-rigidos-v140.webp','poses-extremas-v140.webp','rig140-chimera-x-mangueras.webp','rey-armado-v2.webp'].forEach(function (f) {
+          ['rig140-chimera-x-chimenea.webp','rig140-chimera-x-gruaI.webp','rig140-chimera-x-maza.webp','rig140-chimera-x-gruaD.webp','rig140-chimera-x-nucleo.webp','rig140-chimera-x-piernaI.webp','rig140-chimera-x-piernaD.webp','rig140-chimera-x-cadera.webp','rig140-chimera-x-torso.webp','rig140-chimera-x-cabeza.webp','rig140-chimera-x-hombroG.webp','rig140-chimera-x-garra.webp','rig140-chimera-x-hombroC.webp','rig140-chimera-x-canon.webp','rig140-zombo-capa.webp','rig140-zombo-nucleo.webp','rig140-zombo-piernaI.webp','rig140-zombo-piernaD.webp','rig140-zombo-cadera.webp','rig140-zombo-torso.webp','rig140-zombo-cabeza.webp','rig140-zombo-brazoPico.webp','rig140-zombo-brazoEspada.webp','rig140-quimera-mochila.webp','rig140-quimera-grua.webp','rig140-quimera-nucleo.webp','rig140-quimera-piernaI.webp','rig140-quimera-piernaD.webp','rig140-quimera-cadera.webp','rig140-quimera-torso.webp','rig140-quimera-cabeza.webp','rig140-quimera-brazoGarra.webp','rig140-quimera-brazoArana.webp','hoja-rey-v140.webp','hoja-rigidos-v140.webp','poses-extremas-v140.webp','rig140-chimera-x-mangueras.webp','rey-armado-v142.webp'].forEach(function (f) {
             SCRAP_ASSETS.push(P(f));
           });
           SCRAP_ASSETS.push(P('toxic-borde-v105.webp'));
@@ -13061,9 +13061,9 @@
             // del centro de pies y 0.30H sobre las
             // suelas (levantado, 0.36H)
             return { dir: dir, raised: raised,
-              mx: cx + (e.recoilX || 0) + dir * H * 0.455,
+              mx: cx + (e.recoilX || 0) + dir * H * 0.435,
               my: soleY + (e.bobY || 0) -
-                H * (raised ? 0.355 : 0.295) };
+                H * (raised ? 0.38 : 0.32) };
           }
           // v140 RIG POR PIEZAS (Mauri: los cortes de
           // v140 se veian mal, piezas flotando y huecos
@@ -13095,33 +13095,40 @@
           //         poligono plano en fraccion del lienzo]
           var NB_RIG = {
             'chimera-x': {
-              // v141 normalizado contra el Rey armado
-              // amarillo y la foto de Mauri v140 (torso
-              // demasiado grande, piernas tapadas): lienzo
-              // a personaje 598/760*0.967 = 0.761H = 1.73x
-              // Wolf-07 (0.44H); torso a 0.84 y cadera a
-              // 0.90 con el centro conservado (def[7] es
-              // 1/escala), cabeza/brazos/piernas a escala
-              // del armado y visibles enteros
+              // v142 REARMADO contra la silueta de la
+              // referencia v138 (foto Mauri v141: torso
+              // enorme, piernas cortas tapadas). Raiz: la
+              // coraza de la hoja y la cadera alta se
+              // apilaron y sumaron un doble tronco que en
+              // la referencia no existe. Ahora el torso
+              // sube y traslapa la cadera (queda metida
+              // debajo, sin segundo tronco), la cabeza va
+              // al frente tapando el hueco de la coraza y
+              // las piernas bajan largas y visibles hasta
+              // las suelas. Personaje 572/760*0.967 =
+              // 0.728H de cabeza a suelas con gruas a
+              // 0.79H; torso 274 px vs cabeza 137 px.
+              // Auditoria lado a lado referencia/armado/
+              // Wolf en el panel RIG (rey-armado-v142)
               tex: 'rey-rig', w: 727, h: 760,
               dw: 0.925, dh: 0.967, ox: 0.47, oy: 0.985,
               mass: 7.5,
               pieces: [
-                ['chimenea', 'cadera', 0.42, 0.4, 0, 255, 205, 1, 'rig140-chimera-x-chimenea.webp'],
-                ['gruaI', 'cadera', 0.29, 0.405, 0, 70, 150, 1, 'rig140-chimera-x-gruaI.webp'],
-                ['maza', 'gruaI', 0.088, 0.263, 1, 35, 150, 1, 'rig140-chimera-x-maza.webp'],
-                ['gruaD', 'cadera', 0.68, 0.4, 0, 455, 160, 1, 'rig140-chimera-x-gruaD.webp'],
-                ['nucleo', 'cadera', 0.47, 0.72, 1, 185, 256, 0.5, 'rig140-chimera-x-nucleo.webp'],
-                ['mangueras', 'torso', 0.74, 0.6, 2, 512, 430, 1, 'rig140-chimera-x-mangueras.webp'],
-                ['piernaI', 'cadera', 0.374, 0.642, 2, 150, 437, 1, 'rig140-chimera-x-piernaI.webp'],
-                ['piernaD', 'cadera', 0.627, 0.642, 2, 390, 435, 1, 'rig140-chimera-x-piernaD.webp'],
-                ['cadera', null, 0.47, 0.64, 3, 230, 423, 1.11, 'rig140-chimera-x-cadera.webp'],
-                ['torso', 'cadera', 0.47, 0.78, 4, 211, 310, 1.19, 'rig140-chimera-x-torso.webp'],
-                ['cabeza', 'torso', 0.535, 0.5, 5, 318, 195, 1, 'rig140-chimera-x-cabeza.webp'],
-                ['hombroG', 'torso', 0.3, 0.44, 6, 94, 236, 1, 'rig140-chimera-x-hombroG.webp'],
-                ['garra', 'hombroG', 0.272, 0.557, 7, 92, 355, 1, 'rig140-chimera-x-garra.webp'],
-                ['hombroC', 'torso', 0.68, 0.45, 6, 432, 255, 1, 'rig140-chimera-x-hombroC.webp'],
-                ['canon', 'hombroC', 0.693, 0.562, 7, 460, 355, 1, 'rig140-chimera-x-canon.webp']
+                ['chimenea', 'cadera', 0.399, 0.395, 0, 235, 175, 1, 'rig140-chimera-x-chimenea.webp'],
+                ['gruaI', 'cadera', 0.31, 0.395, 0, 70, 130, 1, 'rig140-chimera-x-gruaI.webp'],
+                ['maza', 'gruaI', 0.121, 0.204, 1, 55, 150, 1, 'rig140-chimera-x-maza.webp'],
+                ['gruaD', 'cadera', 0.66, 0.421, 0, 450, 175, 1, 'rig140-chimera-x-gruaD.webp'],
+                ['nucleo', 'cadera', 0.464, 0.547, 1, 205, 265, 0.645, 'rig140-chimera-x-nucleo.webp'],
+                ['mangueras', 'torso', 0.674, 0.671, 2, 420, 475, 1.25, 'rig140-chimera-x-mangueras.webp'],
+                ['piernaI', 'cadera', 0.33, 0.658, 2, 125, 425, 0.952, 'rig140-chimera-x-piernaI.webp'],
+                ['piernaD', 'cadera', 0.626, 0.658, 2, 385, 430, 0.952, 'rig140-chimera-x-piernaD.webp'],
+                ['cadera', null, 0.47, 0.64, 3, 218, 468, 1.111, 'rig140-chimera-x-cadera.webp'],
+                ['torso', 'cadera', 0.47, 0.711, 4, 195, 238, 1.19, 'rig140-chimera-x-torso.webp'],
+                ['cabeza', 'torso', 0.527, 0.507, 5, 315, 180, 1.02, 'rig140-chimera-x-cabeza.webp'],
+                ['hombroG', 'torso', 0.323, 0.434, 6, 105, 248, 1.053, 'rig140-chimera-x-hombroG.webp'],
+                ['garra', 'hombroG', 0.227, 0.553, 7, 85, 358, 1.087, 'rig140-chimera-x-garra.webp'],
+                ['hombroC', 'torso', 0.688, 0.447, 6, 425, 252, 1.053, 'rig140-chimera-x-hombroC.webp'],
+                ['canon', 'hombroC', 0.715, 0.618, 7, 435, 398, 1.053, 'rig140-chimera-x-canon.webp']
               ]
             },
             'reina': {
@@ -13969,13 +13976,13 @@
                 var dir = e.dir < 0 ? -1 : 1;
                 if (e.eye && e.eye.visible) {
                   e.eye.setPosition(
-                    e.img.x + dir * s.H * 0.082,
-                    e.img.y - s.H * 0.578 * sqY);
+                    e.img.x + dir * s.H * 0.09,
+                    e.img.y - s.H * 0.60 * sqY);
                 }
                 if (e.coreGlow && e.coreGlow.visible) {
                   e.coreGlow.setPosition(
-                    e.img.x + dir * s.H * 0.13,
-                    e.img.y - s.H * 0.236 * sqY);
+                    e.img.x + dir * s.H * 0.05,
+                    e.img.y - s.H * 0.33 * sqY);
                 }
                 // chorro del incinerador con llamas
                 // pintadas desde la boca del canon rig:
@@ -24983,8 +24990,8 @@
                         (coreOn2 ? 150 : 380));
                     e.coreGlow.setVisible(coreShow)
                       .setPosition(cx + bxRecoil +
-                          e.dir * H * NB_REY_H * 35 / 270,
-                        bxSoleY - H * NB_REY_H * 81 / 270 *
+                          e.dir * H * NB_REY_H * 17 / 270,
+                        bxSoleY - H * NB_REY_H * 117 / 270 *
                           (e.squashY || 1) + bxBob)
                       .setDisplaySize(
                         H * (coreOn2 ? 0.18 : 0.13),
@@ -44626,7 +44633,7 @@
           { id: 'incinerator', label: 'CALDERA' },
           { id: 'chimera', label: 'ARENA' },
           { id: 'jefe', label: 'JEFE' },
-          { id: 'rey138', label: 'RIG v141' }
+          { id: 'rey138', label: 'RIG v142' }
         ];
         var pendingTestZone = null;
         var NB_TEST_BOSS = false;
@@ -44763,8 +44770,8 @@
         // v140 panel RIG: cada rigido con sus piezas
         // listadas, al lado de Wolf-07 a tamano real
         var RIG140_SHOW = [
-          ['rey-armado-v2.webp',
-           'REY AMARILLO OFICIAL 1.73x WOLF · 15 piezas ' +
+          ['rey-armado-v142.webp',
+           'REY v142 SIN DOBLE TRONCO 1.73x WOLF · 15 piezas ' +
            'disco de junta y nucleo'],
           ['hoja-rey-v140.webp',
            'HOJA REY P001-P015 · piezas Drive, pivote en rojo'],
