@@ -28,7 +28,7 @@
       //  · UNA sola fuente de versión: NB_EMBEDDED de aquí; el
       //    juego deriva GAME_VERSION y el indicador visible de
       //    esta constante. Al subir versión: esta constante,
-      //    data:application/json;base64,eyJ2ZXJzaW9uIjoxMzd9Cg== y las etiquetas vNN del HTML.
+      //    data:application/json;base64,eyJ2ZXJzaW9uIjoxNDR9Cg== y las etiquetas vNN del HTML.
       //  · Doble chequeo en paralelo, tope 4 s: nb-version.json
       //    sin caché Y la cabecera del propio documento fresco
       //    (Range de 8 KB, sin bajar el juego entero). Manda el
@@ -46,7 +46,7 @@
       //  · En la tarjeta (blob:/data:) no se auto-navega: ahí la
       //    versión nueva la tiene que servir el visor al abrir.
       (function () {
-        var NB_EMBEDDED = 137;
+        var NB_EMBEDDED = 144;
         window.__NB_EMBEDDED = NB_EMBEDDED;
         var settled = false;
         var resolveGate;
@@ -203,11 +203,11 @@
           var opts = { cache: 'no-store',
                        signal: ctl ? ctl.signal : undefined };
           // v125: si el documento va incrustado en un solo
-          // archivo, data:application/json;base64,eyJ2ZXJzaW9uIjoxMzd9Cg== llega como data:
+          // archivo, data:application/json;base64,eyJ2ZXJzaW9uIjoxNDR9Cg== llega como data:
           // URI; pegarle ?ts=... corrompia el base64 y cada
           // carga tiraba ERR_INVALID_URL en consola. El
           // anti-cache solo va en rutas http(s) reales
-          var nbVerUrl = 'data:application/json;base64,eyJ2ZXJzaW9uIjoxMzd9Cg==';
+          var nbVerUrl = 'data:application/json;base64,eyJ2ZXJzaW9uIjoxNDR9Cg==';
           if (!/^(data|blob):/.test(nbVerUrl)) {
             nbVerUrl += '?ts=' + Date.now();
           }
@@ -399,17 +399,17 @@
       <div class="boot-bar" aria-hidden="true"><i></i></div>
       <p class="boot-step" id="bootStep" hidden></p>
       <button class="boot-retry" id="bootRetry" type="button" hidden>Reintentar</button>
-      <p class="nb-version" aria-hidden="true">v143</p>
+      <p class="nb-version" aria-hidden="true">v144</p>
     </div>
-<script src="assets/v143-1.js"></script>
-<script src="assets/v143-2.js"></script>
-<script src="assets/v143-3.js"></script>
-<script src="assets/v143-4.js"></script>
-<script src="assets/v143-5.js"></script>
-<script src="assets/v143-6.js"></script>
-<script src="assets/v143-7.js"></script>
-<script src="assets/v143-8.js"></script>
-<script src="assets/v143-9.js"></script>
+<script src="assets/v144-1.js"></script>
+<script src="assets/v144-2.js"></script>
+<script src="assets/v144-3.js"></script>
+<script src="assets/v144-4.js"></script>
+<script src="assets/v144-5.js"></script>
+<script src="assets/v144-6.js"></script>
+<script src="assets/v144-7.js"></script>
+<script src="assets/v144-8.js"></script>
+<script src="assets/v144-9.js"></script>
     <script>
       (function () {
         // FIX: vigilante del arranque. Si el script principal truena
@@ -5610,7 +5610,7 @@
         <p class="download-detail" id="downloadDetail">0 de 104 recursos</p>
         <button class="download-retry" id="downloadRetry" type="button" hidden>Reintentar</button>
       </div>
-      <p class="nb-version" aria-hidden="true">v143</p>
+      <p class="nb-version" aria-hidden="true">v144</p>
     </section>
 
     <!-- Title screen: the cover video plays after the G² GAMES intro and
@@ -5628,7 +5628,7 @@
         <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 6 6"/><path d="m22 9-6 6"/></svg>
         Sonido
       </button>
-      <p class="nb-version" aria-hidden="true">v143</p>
+      <p class="nb-version" aria-hidden="true">v144</p>
     </section>
 
     <!-- Main menu: the user's artwork is the background and real buttons
@@ -6405,7 +6405,7 @@
          rápido a cada zona; los botones los crea el bloque JS
          marcado PRUEBA desde su lista de zonas -->
     <div class="test-panel" id="testPanel" aria-label="Acceso rápido de prueba a cada zona">
-      <button class="test-tag" id="testToggle" type="button" aria-expanded="false" aria-label="Abrir acceso de prueba a cada zona">PRUEBA <span class="nb-version">v137</span> &#9656;</button>
+      <button class="test-tag" id="testToggle" type="button" aria-expanded="false" aria-label="Abrir acceso de prueba a cada zona">PRUEBA <span class="nb-version">v144</span> &#9656;</button>
     </div>
 
     <script>
@@ -6716,7 +6716,7 @@
         // v84: la versión vive en UN solo lugar, NB_EMBEDDED del
         // head (de ahí sale GAME_VERSION y el indicador visible;
         // antes quedó desfasada: 82 en el documento v83). Al subir
-        // versión: NB_EMBEDDED, data:application/json;base64,eyJ2ZXJzaW9uIjoxMzd9Cg== y las
+        // versión: NB_EMBEDDED, data:application/json;base64,eyJ2ZXJzaW9uIjoxNDR9Cg== y las
         // etiquetas vNN del HTML, a la misma versión.
         var GAME_VERSION = 'offline-' +
           (window.__NB_EMBEDDED || 84);
@@ -12991,7 +12991,7 @@
               return 'rey-caminando-' + wf;
             }
             return 'rey-parado-' + NB_REY_POSE_SEQ[
-              Math.floor((now || 0) / 430) %
+              Math.floor((now || 0) / 900) %
               NB_REY_POSE_SEQ.length];
           }
           // boca del canon PINTADO segun la pose: en
@@ -13051,7 +13051,7 @@
           function nbReyKey(s, srcKey) {
             if (!s || !s.textures ||
                 !s.textures.exists(srcKey)) return srcKey;
-            var key = srcKey + '-rey137';
+            var key = srcKey + '-rey144';
             if (s.textures.exists(key)) return key;
             try {
               var src = s.textures.get(srcKey)
@@ -13066,9 +13066,9 @@
               tmp.width = src.width + ext;
               tmp.height = src.height;
               var tx = tmp.getContext('2d');
-              tx.filter = 'brightness(1.04) ' +
-                'contrast(1.10) saturate(0.96) ' +
-                'sepia(0.20) hue-rotate(-8deg)';
+              tx.filter = 'brightness(1.07) ' +
+                'contrast(1.04) saturate(1.03) ' +
+                'sepia(0.08) hue-rotate(-4deg)';
               tx.drawImage(src, 0, 0);
               tx.filter = 'none';
               if (ext) {
@@ -23816,7 +23816,14 @@
                     NB_REY_FRAMES['rey-parado-1'];
                   var bxK = H * NB_REY_H / 270 *
                     (bxFr[3] || 1); // escala del personaje
-                  var bxDispW = bxFr[0] * bxK *
+                  // v144 normalizacion por PERSONAJE:
+                  // parado/caminando/garra vienen anchos
+                  // de origen (~260 px) contra las hojas
+                  // nuevas (~175 px) a la misma altura;
+                  // se angostan a la proporcion nueva
+                  var bxWideK = /rey-(parado|caminando|garra)-/
+                    .test(bxKey) ? 0.70 : 1;
+                  var bxDispW = bxFr[0] * bxK * bxWideK *
                     (e.squashX || 1) * bxTurnK;
                   var bxDispH = 390 * bxK * (e.squashY || 1);
                   var bxPress = Math.max(0, Math.min(1,
@@ -23828,7 +23835,8 @@
                   var bxLiftK = Math.max(0, Math.min(1,
                     (e.bobY || 0) / (H * 0.016)));
                   e.shadow.setVisible(bxShow)
-                    .setPosition(cx + bxRecoil * 0.4,
+                    .setDepth(2.90)
+                    .setPosition(cx,
                       bxSoleY + H * 0.004)
                     .setDisplaySize(H * 0.92 *
                       (1 + 0.10 * bxPress) *
@@ -23836,6 +23844,7 @@
                       H * 0.068 * (1 + 0.20 * bxPress))
                     .setAlpha(0.98 - 0.22 * bxLiftK);
                   e.scorch.setVisible(bxShow)
+                    .setDepth(2.91)
                     .setPosition(cx, bxSoleY + H * 0.003)
                     .setDisplaySize(H * 0.58, H * 0.028)
                     .setAlpha(e.state === 'dead' ? 0.85
@@ -23874,7 +23883,7 @@
                       e.state !== 'dying' &&
                       e.state !== 'dead' && bxHpK0 <= 0.68) {
                     bxTexKey = nbTintedKey(s, bxTexKey,
-                      bxHpK0 > 0.38 ? 0xd9b98f : 0xb98d63);
+                      bxHpK0 > 0.38 ? 0xf5e6cf : 0xeed9b8);
                   }
                   if (s.textures.exists(bxTexKey) &&
                       e.img.texture.key !== bxTexKey) {
@@ -24036,6 +24045,7 @@
                       H * 0.30;
                     var shTy = bxSoleY - H * 0.38 + bxBob;
                     e.reyFxImg.setVisible(true)
+                      .setFlipX(e.dir < 0)
                       .setPosition(
                         bxMuzL.mx + (shTx - bxMuzL.mx) * shK2,
                         bxMuzL.my + (shTy - bxMuzL.my) * shK2)
@@ -24071,7 +24081,7 @@
                       e.reyFireImg.setTexture(fireKey);
                     }
                     e.reyFireImg.setVisible(true)
-                      .setOrigin(0, 0.5)
+                      .setOrigin(e.dir < 0 ? 1 : 0, 0.5)
                       .setPosition(bxMuzL.mx, bxMuzL.my)
                       .setDisplaySize(H * 0.64, H * 0.30)
                       .setFlipX(e.dir < 0)
@@ -29216,13 +29226,13 @@
                     // (balanceo de ~2 grados, asiento de
                     // casi 1% de H) en vez del temblor
                     // invisible de v119
-                    var br = 0.5 + 0.5 *
-                      Math.sin(now / 1050);
-                    e.lean = e.dir * 0.020 * amp +
-                      0.012 * Math.sin(now / 1050) * amp;
-                    e.squashY = 1 - 0.018 * br * amp;
-                    e.squashX = 1 + 0.010 * br * amp;
-                    e.bobY = H * 0.006 * br * amp;
+                    // v144 idle MECANICO (robot, no
+                    // respira): cuerpo asentado con peso,
+                    // sin balanceo de imagen completa; la
+                    // vida la dan nucleo pulsante, humo e
+                    // inercia de gruas en los cuadros
+                    e.lean = 0; e.squashX = 1;
+                    e.squashY = 1; e.bobY = 0;
                   };
                   if (e.state === 'throne') {
                     // espera al fondo de la arena mirando
