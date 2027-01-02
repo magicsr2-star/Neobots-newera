@@ -28,7 +28,7 @@
       //  · UNA sola fuente de versión: NB_EMBEDDED de aquí; el
       //    juego deriva GAME_VERSION y el indicador visible de
       //    esta constante. Al subir versión: esta constante,
-      //    data:application/json;base64,eyJ2ZXJzaW9uIjoxNDR9Cg== y las etiquetas vNN del HTML.
+      //    data:application/json;base64,eyJ2ZXJzaW9uIjoxNDV9Cg== y las etiquetas vNN del HTML.
       //  · Doble chequeo en paralelo, tope 4 s: nb-version.json
       //    sin caché Y la cabecera del propio documento fresco
       //    (Range de 8 KB, sin bajar el juego entero). Manda el
@@ -46,7 +46,7 @@
       //  · En la tarjeta (blob:/data:) no se auto-navega: ahí la
       //    versión nueva la tiene que servir el visor al abrir.
       (function () {
-        var NB_EMBEDDED = 144;
+        var NB_EMBEDDED = 147;
         window.__NB_EMBEDDED = NB_EMBEDDED;
         var settled = false;
         var resolveGate;
@@ -203,11 +203,11 @@
           var opts = { cache: 'no-store',
                        signal: ctl ? ctl.signal : undefined };
           // v125: si el documento va incrustado en un solo
-          // archivo, data:application/json;base64,eyJ2ZXJzaW9uIjoxNDR9Cg== llega como data:
+          // archivo, data:application/json;base64,eyJ2ZXJzaW9uIjoxNDV9Cg== llega como data:
           // URI; pegarle ?ts=... corrompia el base64 y cada
           // carga tiraba ERR_INVALID_URL en consola. El
           // anti-cache solo va en rutas http(s) reales
-          var nbVerUrl = 'data:application/json;base64,eyJ2ZXJzaW9uIjoxNDR9Cg==';
+          var nbVerUrl = 'data:application/json;base64,eyJ2ZXJzaW9uIjoxNDV9Cg==';
           if (!/^(data|blob):/.test(nbVerUrl)) {
             nbVerUrl += '?ts=' + Date.now();
           }
@@ -399,17 +399,17 @@
       <div class="boot-bar" aria-hidden="true"><i></i></div>
       <p class="boot-step" id="bootStep" hidden></p>
       <button class="boot-retry" id="bootRetry" type="button" hidden>Reintentar</button>
-      <p class="nb-version" aria-hidden="true">v144</p>
+      <p class="nb-version" aria-hidden="true">v147</p>
     </div>
-<script src="assets/v144-1.js"></script>
-<script src="assets/v144-2.js"></script>
-<script src="assets/v144-3.js"></script>
-<script src="assets/v144-4.js"></script>
-<script src="assets/v144-5.js"></script>
-<script src="assets/v144-6.js"></script>
-<script src="assets/v144-7.js"></script>
-<script src="assets/v144-8.js"></script>
-<script src="assets/v144-9.js"></script>
+<script src="assets/v147-1.js"></script>
+<script src="assets/v147-2.js"></script>
+<script src="assets/v147-3.js"></script>
+<script src="assets/v147-4.js"></script>
+<script src="assets/v147-5.js"></script>
+<script src="assets/v147-6.js"></script>
+<script src="assets/v147-7.js"></script>
+<script src="assets/v147-8.js"></script>
+<script src="assets/v147-9.js"></script>
     <script>
       (function () {
         // FIX: vigilante del arranque. Si el script principal truena
@@ -5610,7 +5610,7 @@
         <p class="download-detail" id="downloadDetail">0 de 104 recursos</p>
         <button class="download-retry" id="downloadRetry" type="button" hidden>Reintentar</button>
       </div>
-      <p class="nb-version" aria-hidden="true">v144</p>
+      <p class="nb-version" aria-hidden="true">v147</p>
     </section>
 
     <!-- Title screen: the cover video plays after the G² GAMES intro and
@@ -5628,7 +5628,7 @@
         <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 6 6"/><path d="m22 9-6 6"/></svg>
         Sonido
       </button>
-      <p class="nb-version" aria-hidden="true">v144</p>
+      <p class="nb-version" aria-hidden="true">v147</p>
     </section>
 
     <!-- Main menu: the user's artwork is the background and real buttons
@@ -6405,7 +6405,7 @@
          rápido a cada zona; los botones los crea el bloque JS
          marcado PRUEBA desde su lista de zonas -->
     <div class="test-panel" id="testPanel" aria-label="Acceso rápido de prueba a cada zona">
-      <button class="test-tag" id="testToggle" type="button" aria-expanded="false" aria-label="Abrir acceso de prueba a cada zona">PRUEBA <span class="nb-version">v144</span> &#9656;</button>
+      <button class="test-tag" id="testToggle" type="button" aria-expanded="false" aria-label="Abrir acceso de prueba a cada zona">PRUEBA <span class="nb-version">v147</span> &#9656;</button>
     </div>
 
     <script>
@@ -6716,7 +6716,7 @@
         // v84: la versión vive en UN solo lugar, NB_EMBEDDED del
         // head (de ahí sale GAME_VERSION y el indicador visible;
         // antes quedó desfasada: 82 en el documento v83). Al subir
-        // versión: NB_EMBEDDED, data:application/json;base64,eyJ2ZXJzaW9uIjoxNDR9Cg== y las
+        // versión: NB_EMBEDDED, data:application/json;base64,eyJ2ZXJzaW9uIjoxNDV9Cg== y las
         // etiquetas vNN del HTML, a la misma versión.
         var GAME_VERSION = 'offline-' +
           (window.__NB_EMBEDDED || 84);
@@ -12903,6 +12903,15 @@
             'rey-incinerador-6': [196, 0.4262, 0.9462]
           };
           var NB_REY_POSE_SEQ = [1, 2, 3, 4, 5, 4, 3, 2];
+          // v146 caminado con peso por tiempos: pausa
+          // al plantar (cuadros 1 y 4), paso entre medias
+          function nbReyWalkFrame(e) {
+            var ph = (((e.stepPhase || 0) /
+              (Math.PI * 2)) % 1 + 1) % 1;
+            return ph < 0.22 ? 1 : ph < 0.38 ? 2
+              : ph < 0.50 ? 3 : ph < 0.72 ? 4
+              : ph < 0.88 ? 5 : 6;
+          }
           function nbReyPoseKey(e, now) {
             if (e.state === 'dead') return 'rey-destruccion-6';
             if (e.state === 'dying') {
@@ -12944,8 +12953,11 @@
             if (e.state === 'attack' &&
                 e.bossAtk === 'garra') {
               var gt = e.t || 0;
-              return 'rey-garra-' + (gt < 260 ? 2
-                : gt < 560 ? 3 : gt < 900 ? 4 : 5);
+              // v146 anticipacion sostenida (2), barrido
+              // rapido (3), pausa de impacto clavada (4),
+              // recuperacion lenta (5)
+              return 'rey-garra-' + (gt < 300 ? 2
+                : gt < 520 ? 3 : gt < 920 ? 4 : 5);
             }
             if (e.state === 'patwarn' &&
                 e.patNext === 'garra') {
@@ -12954,16 +12966,14 @@
             if (e.state === 'attack' &&
                 e.bossAtk === 'incinerador') {
               var it2 = e.t || 0;
-              return 'rey-incinerador-' + (it2 < 450 ? 3
-                : it2 < 900 ? 4 : it2 < 1500 ? 5 : 6);
+              return 'rey-incinerador-' + (it2 < 520 ? 3
+                : it2 < 980 ? 4 : it2 < 1560 ? 5 : 6); // v146 chorro sostenido, apagado lento
             }
             if (e.state === 'patwarn' &&
                 e.patNext === 'incinerador') {
               if ((e.t || 0) < 520) {
                 // avanza caminando a alcance del chorro
-                var wf2 = 1 + Math.floor(
-                  ((e.stepPhase || 0) / (Math.PI * 2)) *
-                  6) % 6;
+                var wf2 = nbReyWalkFrame(e);
                 return 'rey-caminando-' + wf2;
               }
               // piloto encendido en la boca: telegrafia
@@ -12986,13 +12996,20 @@
                  e.bossAtk === 'paso') ||
                 (e.state === 'patwarn' &&
                  e.patNext === 'paso')) {
-              var wf = 1 + Math.floor(
-                ((e.stepPhase || 0) / (Math.PI * 2)) * 6) % 6;
+              var wf = nbReyWalkFrame(e);
               return 'rey-caminando-' + wf;
             }
-            return 'rey-parado-' + NB_REY_POSE_SEQ[
-              Math.floor((now || 0) / 900) %
-              NB_REY_POSE_SEQ.length];
+            // v146 parado mecanico con pausas: sostiene
+            // los extremos (1 y 5) y pasa entre medias,
+            // sin vaiven continuo de 900ms por cuadro
+            var idleDur = [1500, 650, 650, 650,
+              1500, 650, 650, 650];
+            var idlePh = (now || 0) % 6900, idleIdx = 0;
+            while (idlePh >= idleDur[idleIdx]) {
+              idlePh -= idleDur[idleIdx]; idleIdx++;
+            }
+            return 'rey-parado-' +
+              NB_REY_POSE_SEQ[idleIdx];
           }
           // boca del canon PINTADO segun la pose: en
           // disparo va levantado (la bola nace ahi), en
@@ -13008,6 +13025,33 @@
               (e.state === 'patwarn' &&
                e.patNext === 'magma');
             var k = H * NB_REY_H / 270;
+            // v147 incinerador: la boca REAL del canon
+            // pintado por cuadro (medida sobre la hoja,
+            // px desde el centro de pies / sobre suelas).
+            // Antes usaba la boca de parado (72/150) y el
+            // chorro nacia a la altura del pecho, no del
+            // canon (reporte de Mauri)
+            var inc = null;
+            if (e.state === 'attack' &&
+                e.bossAtk === 'incinerador') {
+              var it3 = e.t || 0;
+              inc = it3 < 520 ? 3 : it3 < 980 ? 4
+                : it3 < 1560 ? 5 : 6;
+            } else if (e.state === 'patwarn' &&
+                e.patNext === 'incinerador') {
+              inc = 2;
+            }
+            if (inc) {
+              var NB_INC_MUZ = { 1: [90, 109],
+                2: [86, 100], 3: [99, 91], 4: [97, 113],
+                5: [91, 99], 6: [96, 107] };
+              var im2 = NB_INC_MUZ[inc];
+              return { dir: dir, raised: false,
+                mx: cx + (e.recoilX || 0) +
+                  dir * im2[0] * k,
+                my: soleY + (e.bobY || 0) -
+                  im2[1] * k };
+            }
             return { dir: dir, raised: raised,
               mx: cx + (e.recoilX || 0) +
                 dir * (raised ? 78 : 72) * k,
@@ -22687,7 +22731,8 @@
                 // desvanece sobre la nueva (crossfade corto):
                 // sin esto cada cambio de cuadro de su hoja
                 // (5 poses) se leia como un salto rigido
-                e.ghostImg = cfg.kind === 'chimera-x'
+                e.ghostImg = cfg.kind === 'chimera-x' ||
+                    cfg.kind === 'reina'
                   ? s.add.image(0, 0, enemyKey)
                     .setDepth(2.951).setAlpha(0)
                     .setVisible(false)
@@ -23227,6 +23272,26 @@
                      (e.deadT || 0) < 450)) &&
                   (!NB_LEVELS_ONLY ||
                    (s.enemyKindReady && s.enemyKindReady[e.kind]));
+                // v146 CERO vaiven de imagen completa en
+                // jefes y enemigos grandes: nada de lean,
+                // squash, bob, shake, respiracion ni roll
+                // senoidal sobre el sprite entero. El peso
+                // lo dan los tiempos de cuadro, la sombra
+                // de contacto y el polvo al plantar.
+                if (e.kind === 'chimera-x' ||
+                    e.kind === 'reina' ||
+                    e.kind === 'quimera' ||
+                    e.kind === 'zombo' ||
+                    e.kind === 'robot' ||
+                    e.kind === 'crawler' ||
+                    e.kind === 'bin' ||
+                    e.kind === 'turret' ||
+                    e.kind === 'capullo') {
+                  e.lean = 0; e.squashX = 1;
+                  e.squashY = 1; e.bobY = 0;
+                  e.shakeX = 0; e.breathe = 0;
+                  e.sway = 0; e.rollX = 0;
+                }
                 var cx = e.x * W + (e.shakeX || 0);
                 if (e.kind === 'capullo' && !e.alive &&
                     inZone && (e.hatched || e.deadT < 4000)) {
@@ -23252,12 +23317,8 @@
                   // capullo de cables colgando del riel: avisa
                   // sacudiendose y con la luz antes de abrir
                   var capTop = 0.72 * H;
-                  var capSway = Math.sin(
-                    performance.now() / 700 +
-                    (e.cfg.phase || 0) * 6.28) * H * 0.006;
-                  var capShake = e.state === 'warn'
-                    ? Math.sin(performance.now() / 26) *
-                      H * 0.012 : 0;
+                  var capSway = 0; // v146 sin vaiven
+                  var capShake = 0; // v146 aviso por cuadros abriendo, no sacudida
                   e.shadow.setVisible(show)
                     .setPosition(cx, FEET_HALL * H + H * 0.008)
                     .setDisplaySize(H * 0.20, H * 0.028)
@@ -23287,9 +23348,7 @@
                   if (e.img.texture.key !== capKey) {
                     e.img.setTexture(capKey);
                   }
-                  var capSquash = e.state === 'warn'
-                    ? 1 + Math.sin(performance.now() / 90) * 0.05
-                    : 1;
+                  var capSquash = 1; // v146 sin squash
                   // v134 medida por CONTENIDO (alfa), no
                   // lienzo: cerrado contenido 0.470x0.920
                   // centro x 0.298; abriendo ~0.87x0.688.
@@ -23350,6 +23409,35 @@
                       e.img.texture.key !== qKey) {
                     e.img.setTexture(qKey);
                   }
+                  // v146 mezcla suave al cambiar de
+                  // animacion/direccion, sin deformar
+                  if (e.ghostImg) {
+                    var qGrp = qKey.replace(/-\d+$/, '');
+                    if (e.prevKey && e.prevKey !== qKey &&
+                        (e.prevGrp !== qGrp ||
+                         e.prevDir !== e.dir) &&
+                        s.textures.exists(e.prevKey)) {
+                      e.ghostImg.setTexture(e.prevKey);
+                      e.ghostT = 140;
+                      e.ghostDir = e.prevDir;
+                    }
+                    if ((e.ghostT || 0) > 0) {
+                      e.ghostT -= 16.7;
+                      e.ghostImg.setVisible(qShow)
+                        .setOrigin(0.47, 0.42)
+                        .setPosition(cx, qcy)
+                        .setDisplaySize(H * 0.515, H * 0.84)
+                        .setRotation(0)
+                        .setFlipX((e.ghostDir || e.dir) < 0)
+                        .setAlpha(Math.max(0,
+                          e.ghostT / 140) * 0.85);
+                    } else {
+                      e.ghostImg.setVisible(false);
+                    }
+                    e.prevKey = qKey;
+                    e.prevGrp = qGrp;
+                    e.prevDir = e.dir;
+                  }
                   var qHurt = (e.hurtT || 0) > 0;
                   e.img.setVisible(qShow)
                     .setOrigin(0.47, 0.42)
@@ -23385,7 +23473,9 @@
                         performance.now() / 480;
                       var rad = H * (0.34 +
                         0.02 * Math.sin(
-                          performance.now() / 200 + fi));
+                          performance.now() / 200 + fi)) *
+                        (0.15 + 0.85 * (e.shieldFormK != null
+                          ? e.shieldFormK : 1)); // v145 crece desde la Reina
                       f.setPosition(cx + Math.cos(ang) * rad,
                         qcy + Math.sin(ang) * rad * 1.25);
                       f.setDisplaySize(H * 0.16, H * 0.07);
@@ -23798,9 +23888,7 @@
                   // v119 giro con peso: al voltear el
                   // cuerpo se comprime un instante en vez
                   // de espejarse de golpe (pose rigida)
-                  var bxTurnK = e.turnT > 0
-                    ? 1 - 0.22 * Math.sin(Math.PI *
-                        (1 - e.turnT / 380)) : 1;
+                  var bxTurnK = 1; // v146 giro sin comprimir imagen; mezcla de cuadros al voltear
                   // v132 hojas de Mauri: la pose sale de
                   // nbReyPoseKey (parado/caminando/dano/
                   // escudo/disparo/destruccion/garra/
@@ -23855,10 +23943,7 @@
                   var bxHurtK = e.hurtT > 0
                     ? (bxHurtP < 0.16
                         ? 1 - Math.pow(1 - bxHurtP / 0.16, 2)
-                        : Math.exp(-(bxHurtP - 0.16) * 4.6) -
-                          0.10 * Math.sin((bxHurtP - 0.16) *
-                            Math.PI * 2.2) *
-                            Math.exp(-(bxHurtP - 0.16) * 3.2))
+                        : Math.exp(-(bxHurtP - 0.16) * 4.6)) // v146 retroceso seco y asentamiento, sin oscilacion
                     : 0;
                   var bxHurtFlash = e.hurtT > 0
                     ? Math.exp(-bxHurtP * 5.5) : 0;
@@ -23870,9 +23955,7 @@
                   // del suelo (parecia en el aire)
                   var bxBob = e.hurtT > 0 ? 0
                     : (e.bobY || 0);
-                  var bxRot = (e.hurtT > 0 ? 0
-                    : (e.lean || 0)) +
-                    (e.hurtDir || 1) * 0.022 * bxHurtK;
+                  var bxRot = 0; // v146 nunca rota la imagen completa
                   var bxHpK0 = e.alive
                     ? e.hp / (e.cfg.hp || 150) : 0;
                   // dano en el arte por etapas (tinte
@@ -23917,7 +24000,42 @@
                       e.coreGlow.setVisible(false);
                     }
                   }
-                  if (e.ghostImg) e.ghostImg.setVisible(false);
+                  // v146 mezcla suave SOLO al cambiar de
+                  // animacion o de direccion: la pose
+                  // anterior se desvanece 140ms sobre la
+                  // nueva, sin deformar ninguna
+                  if (e.ghostImg) {
+                    var bxGrp = bxKey.replace(/-\d+$/, '');
+                    if (e.prevKey && e.prevKey !== bxTexKey &&
+                        (e.prevGrp !== bxGrp ||
+                         e.prevDir !== e.dir)) {
+                      e.ghostImg.setTexture(e.prevKey);
+                      e.ghostT = 140;
+                      e.ghostDir = e.prevDir;
+                      e.ghostFr = e.prevFr;
+                    }
+                    if ((e.ghostT || 0) > 0 && e.prevFr) {
+                      e.ghostT -= 16.7;
+                      var gFr = e.ghostFr || bxFr;
+                      var gWide = /rey-(parado|caminando|garra)-/
+                        .test(e.prevKey || '') ? 0.70 : 1;
+                      e.ghostImg.setVisible(bxShow)
+                        .setOrigin(gFr[1], gFr[2])
+                        .setPosition(cx + bxRecoil, bxSoleY)
+                        .setDisplaySize(gFr[0] * bxK * gWide,
+                          390 * bxK)
+                        .setRotation(0)
+                        .setFlipX((e.ghostDir || e.dir) < 0)
+                        .setAlpha(Math.max(0,
+                          e.ghostT / 140) * 0.85);
+                    } else {
+                      e.ghostImg.setVisible(false);
+                    }
+                    e.prevKey = bxTexKey;
+                    e.prevGrp = bxGrp;
+                    e.prevDir = e.dir;
+                    e.prevFr = bxFr;
+                  }
                   if (!bxShow && e.atkG) e.atkG.clear();
                   if (e.hurtImg) {
                     if (e.hurtImg.texture.key !== bxTexKey &&
@@ -26428,18 +26546,23 @@
                   if (e.bossCd > 0) e.bossCd -= dtMs;
                   e.dir = wolfX < e.x ? -1 : 1;
                   e.face = e.dir;
-                  e.bobY = reduceMotion ? 0
-                    : Math.sin(now / 380) * H * 0.012;
+                  e.bobY = 0; // v146 sin bob senoidal
                   var qBase = function () {
                     // v136 aleteo 1-2-3-4-3-2 cada 110 ms
+                    // v146 aleteo con tiempos ponderados:
+                    // pausa en alas abiertas (1) y cerradas
+                    // (4), paso rapido entre medias; sin lean
                     var qSeq = [1, 2, 3, 4, 3, 2];
+                    var qDur = [190, 100, 100, 210, 100, 100];
+                    var qPh2 = now % 800, qIdx2 = 0;
+                    while (qPh2 >= qDur[qIdx2]) {
+                      qPh2 -= qDur[qIdx2]; qIdx2++;
+                    }
                     e.frameKey = (e.hurtT > 0 &&
                         s.textures.exists('reina-dano-1'))
                       ? 'reina-dano-1'
-                      : 'reina-base-' + qSeq[
-                          Math.floor(now / 110) % 6];
-                    e.lean = reduceMotion ? 0
-                      : Math.sin(now / 420) * 0.045;
+                      : 'reina-base-' + qSeq[qIdx2];
+                    e.lean = 0;
                   };
                   var qMoveTo = function (tx, ty, sp) {
                     var mdx = tx - e.x, mdy = ty - e.y;
@@ -26469,6 +26592,7 @@
                         qi < pool.length; qi++) {
                       var o = pool[qi];
                       var coc = (s.arenaCocoons || [])[qi % 3];
+                      if (coc) coc.used = true; // v145 abierto solo tras soltar
                       o.alive = true;
                       o.waveSpawned = true;
                       o.respawned = true;
@@ -26644,8 +26768,7 @@
                   }
                   if (e.state === 'rise') {
                     e.frameKey = 'reina-llamado-1';
-                    e.lean = reduceMotion ? 0
-                      : Math.sin(e.t / 180) * 0.05;
+                    e.lean = 0; // v146 sin vaiven
                     e.y += (1.15 - e.y) *
                       Math.min(1, dtMs / 260);
                     e.eye.setAlpha(0.9);
@@ -26668,8 +26791,7 @@
                       : 'reina-destruccion-1';
                     e.y += (1.30 - e.y) *
                       Math.min(1, dtMs / 700);
-                    e.lean = reduceMotion ? 0
-                      : Math.sin(e.t / 90) * 0.06;
+                    e.lean = 0; // v146 sin vaiven
                     var dieMarks = [150, 600, 1050, 1500,
                       2000, 2500];
                     if (e.dieFxStep < dieMarks.length &&
@@ -26738,8 +26860,7 @@
                   }
                   if (e.state === 'llamado') {
                     e.frameKey = 'reina-llamado-1';
-                    e.lean = reduceMotion ? 0
-                      : Math.sin(e.t / 160) * 0.06;
+                    e.lean = 0; // v146 sin vaiven
                     qMoveTo(3.45, 1.15, 0.55);
                     e.eye.setAlpha(1);
                     if (e.t >= 650 && !e.atkStep) {
@@ -26748,10 +26869,12 @@
                         : e.summonWave === 2 ? 4 : 6;
                       var qSpawned = qSummon(qCount);
                       e.shieldOn = qSpawned > 0;
-                      e.shieldFormK = 1;
+                      e.shieldFormK = 0; // v145 nace de la Reina y crece
                       e.shieldT = 0;
                       nbSfx('heavy', 0.12);
                     }
+                    e.shieldFormK = Math.min(1,
+                      (e.shieldFormK || 0) + dtMs / 600);
                     if (e.t >= 1250) {
                       e.state = e.shieldOn
                         ? 'shield-wait' : 'hover';
@@ -26761,8 +26884,10 @@
                     return;
                   }
                   if (e.state === 'shield-wait') {
+                    e.shieldFormK = Math.min(1,
+                      (e.shieldFormK || 0) + dtMs / 600);
                     qBase();
-                    qMoveTo(3.45 + Math.sin(now / 900) * 0.18,
+                    qMoveTo(3.45, // v146 posicion fija con escudo, sin vaiven lateral
                       1.17, 0.30);
                     e.eye.setAlpha(0.7);
                     e.shieldT = (e.shieldT || 0) + dtMs;
@@ -26833,8 +26958,7 @@
                     e.frameKey = 'reina-picada-1';
                     qMoveTo(Math.max(2.82, Math.min(3.88,
                       wolfX)), 1.16, 0.85);
-                    e.shakeX = reduceMotion ? 0
-                      : Math.sin(now / 24) * H * 0.006;
+                    e.shakeX = 0; // v146 aviso por pose y ojo, no sacudida
                     e.eye.setAlpha(0.7 + 0.3 *
                       Math.abs(Math.sin(now / 80)));
                     if (e.t >= 620) {
@@ -26848,10 +26972,9 @@
                     return;
                   }
                   if (e.state === 'dive') {
-                    e.frameKey = e.t < 140
-                      ? 'reina-picada-2' : 'reina-picada-3';
-                    e.lean = reduceMotion ? 0
-                      : -e.dir * 0.22;
+                    e.frameKey = e.t < 190
+                      ? 'reina-picada-2' : 'reina-picada-3'; // v146 anticipacion 190ms, impacto sostenido
+                    e.lean = 0; // v146 picada por cuadros, sin girar imagen
                     var diveDist = qMoveTo(e.diveX, 1.36, 2.6);
                     if (!e.atkHitDone && canAct &&
                         Math.abs(s.wolf.x - e.x * W) <
@@ -26887,9 +27010,7 @@
                   }
                   if (e.state === 'recover') {
                     e.frameKey = 'reina-picada-4';
-                    e.lean = reduceMotion ? 0
-                      : -e.dir * 0.10 * Math.max(0,
-                          1 - e.t / 780);
+                    e.lean = 0; // v146 recuperacion sostenida en cuadro 4
                     e.eye.setAlpha(0.35);
                     if (e.t >= 780) {
                       e.state = 'hover';
@@ -26900,8 +27021,7 @@
                   }
                   if (e.state === 'warn-sword') {
                     e.frameKey = 'reina-espada-1';
-                    e.shakeX = reduceMotion ? 0
-                      : Math.sin(now / 24) * H * 0.005;
+                    e.shakeX = 0; // v146 aviso por pose y ojo, no sacudida
                     e.eye.setAlpha(0.9);
                     if (e.t >= 520) {
                       e.state = 'sword';
@@ -26915,10 +27035,7 @@
                   }
                   if (e.state === 'sword') {
                     e.frameKey = 'reina-espada-1';
-                    e.lean = reduceMotion ? 0
-                      : e.dir * 0.16 * Math.sin(
-                          Math.min(1, e.t / 460) *
-                          Math.PI);
+                    e.lean = 0; // v146 espada por desplazamiento, sin balanceo
                     qMoveTo(e.diveX, 1.24, 1.9);
                     if (!e.atkHitDone && canAct &&
                         Math.abs(s.wolf.x - e.x * W) <
@@ -29400,25 +29517,12 @@
                     // piso, bocanada de humo y ojo encendido
                     bxFaceWolf();
                     var riseK = Math.min(1, e.t / 1400);
-                    if (reduceMotion) {
-                      e.lean = 0; e.squashX = 1;
-                      e.squashY = 1; e.bobY = 0;
-                    } else if (e.t < 700) {
-                      var rk = bxSmooth(e.t / 700);
-                      e.squashY = 1 - 0.11 * rk;
-                      e.squashX = 1 + 0.06 * rk;
-                      e.lean = -e.dir * 0.09 * rk;
-                      e.bobY = H * 0.018 * rk;
-                    } else {
-                      var rk2 = bxSmooth((e.t - 700) / 500);
-                      e.squashY = 0.89 + 0.15 * rk2;
-                      e.squashX = 1.06 - 0.08 * rk2;
-                      e.lean = e.dir * (-0.09 + 0.17 * rk2);
-                      e.bobY = H * 0.018 * (1 - rk2);
-                    }
-                    e.shakeX = (!reduceMotion && e.t > 700 &&
-                      e.t < 1150)
-                      ? (Math.random() - 0.5) * H * 0.007 : 0;
+                    // v146 entrada por pose sostenida y
+                    // golpe al piso a los 720ms, sin
+                    // encoger/inclinar/sacudir la imagen
+                    e.lean = 0; e.squashX = 1;
+                    e.squashY = 1; e.bobY = 0;
+                    e.shakeX = 0;
                     e.eye.setAlpha(0.95);
                     if (!e.riseFx && e.t >= 720) {
                       e.riseFx = true;
@@ -29456,9 +29560,7 @@
                     // explosion por etapas y la chatarra
                     e.lean = 0; e.squashY = 1;
                     e.squashX = 1; e.bobY = 0;
-                    e.shakeX = reduceMotion ? 0
-                      : (Math.random() - 0.5) * H * 0.010 *
-                        (1 - dieK * 0.6);
+                    e.shakeX = 0; // v146 destruccion por cuadros, sin sacudir imagen
                     e.eye.setAlpha(Math.max(0,
                       0.9 - dieK * 1.4));
                     e.smokeCd = Math.min(e.smokeCd || 0, 120);
@@ -29569,8 +29671,7 @@
                       // nace del canon tras la secuencia
                       e.shieldFormK = 0;
                       if (e.t >= 750 && !reduceMotion) {
-                        e.shakeX = Math.sin(now / 28) *
-                          H * 0.004;
+                        e.shakeX = 0; // v146 sin sacudida senoidal del llamado
                       }
                     }
                     if (warnAtk === 'incinerador' &&
@@ -29593,10 +29694,7 @@
                       e.lean = 0; e.squashX = 1;
                       e.squashY = 1; e.bobY = 0;
                     } else {
-                      e.lean = -e.dir * 0.115 * warnE; // v121 aviso que se lee
-                      e.squashY = 1 - 0.100 * warnE;
-                      e.squashX = 1 + 0.060 * warnE;
-                      e.bobY = H * 0.018 * warnE;
+                      e.lean = 0; e.squashX = 1; e.squashY = 1; e.bobY = 0; // v146 aviso por pose sostenida
                     }
                     e.eye.setAlpha(0.55 + 0.45 *
                       Math.abs(Math.sin(now / 55)));
@@ -29676,33 +29774,12 @@
                   if (e.state === 'attack') {
                     e.patrolV = 0;
                     e.eye.setAlpha(0.9);
+                    // v146 anticipacion/impacto/recuperacion
+                    // por TIEMPOS de cuadro (nbReyPoseKey),
+                    // nunca inclinando/aplastando la imagen
                     var bxAnt = function (t0, t1, t2) {
-                      if (reduceMotion) {
-                        e.lean = 0; e.squashX = 1;
-                        e.squashY = 1; e.bobY = 0;
-                        return;
-                      }
-                      if (e.t < t0) {
-                        var k0 = bxSmooth(e.t / t0);
-                        e.lean = -e.dir * 0.10 * k0;
-                        e.squashY = 1 - 0.075 * k0;
-                        e.squashX = 1 + 0.045 * k0;
-                        e.bobY = H * 0.016 * k0;
-                      } else if (e.t < t1) {
-                        var k1 = bxSmooth(
-                          (e.t - t0) / (t1 - t0));
-                        e.lean = e.dir * (-0.10 + 0.25 * k1);
-                        e.squashY = 0.925 + 0.125 * k1;
-                        e.squashX = 1.045 - 0.075 * k1;
-                        e.bobY = H * (0.016 - 0.014 * k1);
-                      } else {
-                        var k2 = bxSmooth(Math.min(1,
-                          (e.t - t1) / Math.max(1, t2 - t1)));
-                        e.lean = e.dir * 0.15 * (1 - k2);
-                        e.squashY = 1 + 0.05 * (1 - k2);
-                        e.squashX = 1 - 0.03 * (1 - k2);
-                        e.bobY = H * 0.002 * (1 - k2);
-                      }
+                      e.lean = 0; e.squashX = 1;
+                      e.squashY = 1; e.bobY = 0;
                     };
                     var bxEndAtk = function (cd, coreMs) {
                       e.nbPhase = 'recover'; // v115 recuperacion
@@ -29915,14 +29992,8 @@
                         e.lean = 0; e.squashX = 1;
                         e.squashY = 1; e.bobY = 0;
                       } else {
-                        var pasoArc = Math.abs(Math.sin(
-                          Math.PI * pasoRaw * 2));
-                        e.lean = -e.dir * 0.09 * pasoArc +
-                          0.05 * Math.sin(
-                            Math.PI * pasoRaw * 2);
-                        e.squashY = 1 - 0.085 * pasoArc;
-                        e.squashX = 1 + 0.05 * pasoArc;
-                        e.bobY = H * 0.020 * pasoArc;
+                        e.lean = 0; e.squashX = 1;
+                        e.squashY = 1; e.bobY = 0; // v146 paso por cuadros y planta
                       }
                       if (!e.pasoFxMid && e.t >= 380) {
                         e.pasoFxMid = true;
@@ -29971,35 +30042,20 @@
                     // por impulsos (levanta, empuja,
                     // planta y asienta), no a velocidad
                     // pareja como un sprite deslizandose
-                    var bxLift = Math.max(0,
-                      Math.sin(e.stepPhase));
+                    // v146 avance por fases del paso:
+                    // planta (quieto) -> empuja -> planta,
+                    // sin velocidad senoidal de vaiven
+                    var bxPh = (((e.stepPhase /
+                      (Math.PI * 2)) % 1) + 1) % 1;
+                    var bxPush = (bxPh < 0.20 ||
+                      (bxPh >= 0.50 && bxPh < 0.70))
+                      ? 0.06 : 1.55;
                     e.x += bxStepDir * 0.050 *
-                      (0.04 + 1.95 * bxLift * bxLift) * dt;
+                      bxPush * dt;
                     e.x = Math.max(2.86,
                       Math.min(3.90, e.x));
-                    if (reduceMotion) {
-                      e.lean = 0; e.squashX = 1;
-                      e.squashY = 1; e.bobY = 0;
-                    } else {
-                      var stSin = Math.sin(e.stepPhase);
-                      var stPlant = (e.plantT || 0) / 180;
-                      // v133 paso con peso sin sentirse
-                      // calcomania: menos aplastado/balanceo
-                      // forzado, el peso lo dan la sombra de
-                      // contacto, el polvo al plantar y el
-                      // avance por impulsos de siempre
-                      e.lean = bxStepDir * 0.030 +
-                        0.028 * stSin;
-                      e.squashY = 1 - 0.028 *
-                        Math.abs(stSin) -
-                        0.034 * stPlant;
-                      e.squashX = 1 + 0.016 *
-                        Math.abs(stSin) +
-                        0.020 * stPlant;
-                      e.bobY = H * (0.009 *
-                        Math.abs(Math.cos(e.stepPhase)) +
-                        0.007 * stPlant);
-                    }
+                    e.lean = 0; e.squashX = 1;
+                    e.squashY = 1; e.bobY = 0; // v146 peso por pausa al plantar, sombra y polvo
                     // planta la suela: polvo y metal
                     if (Math.floor(e.stepPhase / Math.PI) !==
                         Math.floor(bxPrevPhase / Math.PI)) {
@@ -30028,12 +30084,8 @@
                   } else {
                     var coreK = (e.coreT || 0) > 0 ? 1 : 0;
                     bxBreathe(1);
-                    if (!reduceMotion && coreK) {
-                      e.lean += e.dir * 0.075;
-                      e.squashY -= 0.075;
-                      e.squashX += 0.045;
-                      e.bobY += H * 0.015;
-                    }
+                    // v146 nucleo expuesto se lee por la
+                    // barra y el brillo, sin encoger imagen
                   }
                   e.eye.setAlpha(canAct ? 0.55 : 0.15);
                   // con escudo no ataca: el foco son los
@@ -33673,7 +33725,7 @@
                       0.72 * H);
                     // v133 capullo de cables de Mauri en la
                     // arena; abierto tras soltar invocadas
-                    var arenaKey = s.queenArenaLock &&
+                    var arenaKey = c.used &&
                       s.textures.exists('capullo-abierto')
                       ? 'capullo-abierto'
                       : s.textures.exists('capullo-cable')
@@ -44259,15 +44311,6 @@
           setTimeout(start, 1500);
         });
       })();
-    </script>
-  <script>
-      if (/^https?:$/.test(location.protocol) && 'serviceWorker' in navigator) {
-        window.addEventListener('load', function () {
-          navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
-            .then(function (reg) { reg.update().catch(function () {}); setInterval(function () { reg.update().catch(function () {}); }, 3600000); })
-            .catch(function () {});
-        });
-      }
     </script>
   </body>
 </html>
